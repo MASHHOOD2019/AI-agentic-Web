@@ -61,6 +61,7 @@ export function Header({
                 AI-Enabled
               </span>
             </div>
+            <span className="hidden sm:inline-block text-[11px] font-bold tracking-wide text-slate-900">MASHHOOD ALI</span>
             <span className="hidden lg:block text-[11px] text-slate-500 whitespace-nowrap truncate max-w-[230px]">
               {tagline}
             </span>
