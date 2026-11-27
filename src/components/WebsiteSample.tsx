@@ -1168,7 +1168,10 @@ export function WebsiteSample({
             <p>
               Universal demo sample. Built to show website design, AI automations, and agentic
               workflows for {sample.category}.
+              Built by Mashhood Ali
             </p>
+          
+          
             <p className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Demo mode active</span>
