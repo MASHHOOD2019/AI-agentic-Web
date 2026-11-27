@@ -45,6 +45,7 @@ export interface AuditFinding {
   whereItIs: string;
   whyItMatters: string;
   howToFix: string;
+  preventionNote: string;
   codeSnippet?: string;
   aiSummary: string;
 }
@@ -63,6 +64,7 @@ export interface SampleConfig {
   businessType: string;
   brandName: string;
   tagline: string;
+  aiAgentJob: string;
   primaryColor: string;
   secondaryColor: string;
   accentLightBg: string;
@@ -82,6 +84,7 @@ export interface SampleConfig {
   contactSummary: string;
   ownerOneLiner: string;
   // Dashboard-only fields (Categories 10, 12, 15)
+  auditChecks?: string[];
   auditSections?: string[];
   auditSummaryText?: string;
   findings?: AuditFinding[];

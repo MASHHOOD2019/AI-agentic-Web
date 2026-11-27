@@ -33,6 +33,7 @@ export function AuditDashboardSample({
   onCallDemoClick,
 }: AuditDashboardSampleProps) {
   const [severityFilter, setSeverityFilter] = useState<FilterOption>('All');
+  const [checkFilter, setCheckFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
   const allFindings = sample.findings || [];
@@ -51,6 +52,8 @@ export function AuditDashboardSample({
     return allFindings.filter((item) => {
       const matchesSeverity = severityFilter === 'All' || item.severity === severityFilter;
       if (!matchesSeverity) return false;
+      const matchesCheck = checkFilter === 'All' || item.category === checkFilter;
+      if (!matchesCheck) return false;
       if (!q) return true;
       const haystack = [
         item.id,
@@ -59,12 +62,13 @@ export function AuditDashboardSample({
         applyCity(item.whereItIs, city),
         item.whyItMatters,
         item.howToFix,
+        item.preventionNote,
       ]
         .join(' ')
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [allFindings, severityFilter, searchQuery, city]);
+  }, [allFindings, severityFilter, checkFilter, searchQuery, city]);
 
   const renderSeverityLabel = (severity: FindingSeverity) => {
     if (severity === 'High') {
@@ -199,6 +203,45 @@ export function AuditDashboardSample({
             </div>
           </div>
 
+          {/* 6 Category Audit Checks Filter Bar */}
+          {sample.auditChecks && sample.auditChecks.length > 0 && (
+            <div className="px-4 sm:px-5 py-3 border-b border-slate-200 bg-slate-50/80 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCheckFilter('All')}
+                className={`px-2.5 py-1 text-xs font-medium rounded-md border cursor-pointer transition-colors whitespace-nowrap ${
+                  checkFilter === 'All'
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
+                }`}
+              >
+                All Checks
+              </button>
+              {sample.auditChecks.map((checkName) => {
+                const active = checkFilter === checkName;
+                return (
+                  <button
+                    key={checkName}
+                    type="button"
+                    onClick={() => setCheckFilter(active ? 'All' : checkName)}
+                    style={
+                      active
+                        ? {backgroundColor: sample.primaryColor, borderColor: sample.primaryColor}
+                        : undefined
+                    }
+                    className={`px-2.5 py-1 text-xs font-medium rounded-md border cursor-pointer transition-colors whitespace-nowrap ${
+                      active
+                        ? 'text-white'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+                    }`}
+                  >
+                    {checkName}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           {/* Findings List */}
           {filteredFindings.length === 0 ? (
             <div className="p-10 text-center">
@@ -212,6 +255,7 @@ export function AuditDashboardSample({
                 type="button"
                 onClick={() => {
                   setSeverityFilter('All');
+                  setCheckFilter('All');
                   setSearchQuery('');
                 }}
                 className="px-4 py-2 text-xs font-semibold text-slate-800 border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer"
@@ -277,6 +321,11 @@ export function AuditDashboardSample({
                         {applyCity(finding.howToFix, city)}
                       </p>
                     </div>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600">
+                    <span className="font-semibold text-slate-800">How AI workflow prevents it: </span>
+                    {applyCity(finding.preventionNote, city)}
                   </div>
 
                   {finding.codeSnippet && (
@@ -369,14 +418,14 @@ export function AuditDashboardSample({
                 className="h-10 px-4 text-sm font-semibold text-slate-200 border border-slate-700 rounded-lg hover:bg-slate-800 inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5" />
-                <span>Call Demo (555-000-0000)</span>
+                <span>Demo Call: 555-000-0000</span>
               </button>
             </div>
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
             <p>
-              Universal demo sample. Built to show audit reporting and AI agent quality for{' '}
+              Universal demo sample. Built to show website, booking, and AI agent capability for{' '}
               {sample.category}.
             </p>
             <p className="flex items-center gap-1.5">

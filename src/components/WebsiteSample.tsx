@@ -26,10 +26,9 @@ interface WebsiteSampleProps {
 }
 
 const TIMING_OPTIONS = [
-  'Today (Urgent / Same-day)',
-  'Tomorrow Morning',
+  'Today',
   'This Week',
-  'Flexible / Next Week',
+  'Flexible',
 ];
 
 const TIME_WINDOWS = [
@@ -229,7 +228,7 @@ export function WebsiteSample({
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-500 mb-8">
-                  Licensed and insured · Same-day available · No waiting on hold
+                  Licensed &amp; insured · Fast response · No waiting on hold
                 </p>
               </div>
 
@@ -291,10 +290,10 @@ export function WebsiteSample({
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
             {[
-              'Licensed and Insured',
-              'Same-Day Service',
-              'Upfront Quote',
-              `Local Team in ${city}`,
+              'Licensed & Insured',
+              'Fast Turnaround',
+              'Clear Next Steps',
+              `Serving ${city}`,
             ].map((item) => (
               <div key={item} className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-800">
                 <CheckCircle2
@@ -314,23 +313,23 @@ export function WebsiteSample({
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="max-w-2xl mb-9">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight text-balance">
-              Most customers leave in 60 seconds if no one answers.
+              Most customers move on in 60 seconds when nobody answers.
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
-                title: 'Missed call = lost job',
+                title: 'Missed Call = Lost Inquiry',
                 detail:
                   'When you are busy with a customer, callers rarely leave a voicemail. They call the next listing right away.',
               },
               {
-                title: 'Form with no reply = lost job',
+                title: 'Slow Form Reply = Lost Deal',
                 detail:
                   'Waiting hours for a callback leaves customers guessing. Instant answers keep them from looking elsewhere.',
               },
               {
-                title: 'No online booking = customer books the next company',
+                title: 'No Instant Booking = Competitor Wins',
                 detail:
                   'People want to pick a time on their phone at night or during lunch without waiting for office hours.',
               },
@@ -427,18 +426,18 @@ export function WebsiteSample({
                 {[
                   {
                     step: '01',
-                    title: 'Tell us the problem in 30 seconds',
+                    title: 'Share what you need in 30 seconds',
                     desc: 'Select your service and share a short note on your phone or in the chat.',
                   },
                   {
                     step: '02',
-                    title: 'Pick a time that works for you',
-                    desc: 'Choose an open same-day or next-day slot without waiting on hold.',
+                    title: 'Pick a time or request option that fits',
+                    desc: 'Choose an open same-day or upcoming slot without waiting on hold.',
                   },
                   {
                     step: '03',
-                    title: 'We confirm in minutes and show up on time',
-                    desc: 'You get an instant booking confirmation plus a day-before text reminder.',
+                    title: 'Get fast confirmation and clear next steps',
+                    desc: 'Receive quick confirmation details plus a reminder ahead of your scheduled time.',
                   },
                 ].map((item) => (
                   <div key={item.step} className="flex items-start gap-4 pb-6 border-b border-slate-100 last:border-b-0 last:pb-0">
@@ -589,7 +588,8 @@ export function WebsiteSample({
                 className="mt-5 p-4 rounded-lg border border-slate-200"
               >
                 <p className="text-sm font-medium text-slate-900 mb-3">
-                  Your quote range will be confirmed after a quick check. Book now to lock your slot.
+                  Your personalized quote range will be confirmed after a quick check. Lock in your
+                  preferred slot below.
                 </p>
                 <p className="text-xs text-slate-600 mb-4">
                   Selected: {quoteService} · {quoteWhen} · {quoteArea}
@@ -635,7 +635,7 @@ export function WebsiteSample({
                   />
                   <div>
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-1">
-                      Booked. We will confirm in 15 minutes. You will get a text reminder.
+                      Booked in demo mode. We will confirm within 15 minutes and send a reminder.
                     </h3>
                     <p className="text-sm text-slate-600">
                       Summary for {customerName} ({customerPhone})
@@ -680,14 +680,14 @@ export function WebsiteSample({
                       htmlFor="book-name"
                       className="block text-xs font-semibold text-slate-700 mb-1.5"
                     >
-                      Name
+                      Full Name
                     </label>
                     <input
                       id="book-name"
                       type="text"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="Your name"
+                      placeholder="Your full name"
                       className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
                     />
                   </div>
@@ -696,7 +696,7 @@ export function WebsiteSample({
                       htmlFor="book-phone"
                       className="block text-xs font-semibold text-slate-700 mb-1.5"
                     >
-                      Phone
+                      Phone Number
                     </label>
                     <input
                       id="book-phone"
@@ -759,7 +759,7 @@ export function WebsiteSample({
                       htmlFor="book-date"
                       className="block text-xs font-semibold text-slate-700 mb-1.5"
                     >
-                      Preferred date
+                      Preferred Date
                     </label>
                     <input
                       id="book-date"
@@ -775,7 +775,7 @@ export function WebsiteSample({
                       htmlFor="book-time"
                       className="block text-xs font-semibold text-slate-700 mb-1.5"
                     >
-                      Preferred time
+                      Preferred Time
                     </label>
                     <select
                       id="book-time"
@@ -797,7 +797,7 @@ export function WebsiteSample({
                     htmlFor="book-notes"
                     className="block text-xs font-semibold text-slate-700 mb-1.5"
                   >
-                    Short description of the job
+                    Short Notes on What You Need
                   </label>
                   <textarea
                     id="book-notes"
@@ -837,26 +837,26 @@ export function WebsiteSample({
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="max-w-2xl mb-9">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight text-balance">
-              What changes with online booking and an AI agent
+              What changes with instant booking and an AI workflow
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
-                topic: 'Phone Calls & After Hours',
-                before: 'Missed calls go to voicemail while your team is busy or closed.',
-                after: 'Instant booking stays open day and night so every visit is captured.',
+                topic: 'Missed Calls & Intake',
+                before: 'Missed calls go to voicemail and unanswered forms leave buyers waiting.',
+                after: 'Instant responses and structured intake capture inquiries 24/7.',
               },
               {
-                topic: 'Quote & Service Questions',
-                before: 'Slow contact forms leave customers waiting hours for basic answers.',
-                after: 'Instant answers explain your services, areas, and quote steps in seconds.',
+                topic: 'Manual Back-and-Forth',
+                before: 'Hours spent playing phone tag over service scope, hours, and coverage.',
+                after: 'AI answers routine questions in seconds and routes visitors straight to booking.',
               },
               {
-                topic: 'Confirmations & Reminders',
-                before: 'Manual follow-up gets forgotten and no-shows waste open slots.',
-                after: 'Automatic follow-up confirms every slot and sends day-before reminders.',
+                topic: 'Forgotten Follow-Ups',
+                before: 'Forgotten reminders and unconfirmed slots cause avoidable no-shows.',
+                after: 'Automated reminders and clear next steps create smoother conversions.',
               },
             ].map((col) => (
               <div
@@ -927,7 +927,8 @@ export function WebsiteSample({
                 Serving neighborhoods across {city}
               </h2>
               <p className="text-sm text-slate-600">
-                Not sure if we cover you? Ask the chat, it will check in seconds.
+                Checking a nearby spot around {city}? Ask the AI assistant to check coverage in
+                seconds.
               </p>
               {checkedArea && (
                 <p className="mt-3 text-xs sm:text-sm font-medium text-slate-900 flex items-center gap-1.5">
@@ -1038,8 +1039,8 @@ export function WebsiteSample({
               </p>
               <div className="text-xs text-slate-300 space-y-1">
                 <p className="font-semibold text-white">Hours</p>
-                <p>Mon-Sat 8am-6pm</p>
-                <p>After-hours bookings online 24/7</p>
+                <p>Mon to Sat, 8am to 6pm</p>
+                <p>AI booking &amp; intake active 24/7</p>
               </div>
             </div>
 
@@ -1075,7 +1076,7 @@ export function WebsiteSample({
                 onClick={() => scrollToSection('quote')}
                 className="h-10 px-4 text-sm font-semibold text-white bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 cursor-pointer"
               >
-                Get Quote
+                Get Instant Quote
               </button>
               <button
                 type="button"
@@ -1083,14 +1084,15 @@ export function WebsiteSample({
                 className="h-10 px-4 text-sm font-semibold text-slate-200 border border-slate-700 rounded-lg hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5" />
-                <span>Call Demo (555-000-0000)</span>
+                <span>Demo Call: 555-000-0000</span>
               </button>
             </div>
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
             <p>
-              Universal demo sample. Built to show booking and AI agent quality for {sample.category}.
+              Universal demo sample. Built to show website, booking, and AI agent capability for{' '}
+              {sample.category}.
             </p>
             <p className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />

@@ -67,8 +67,8 @@ export function AiAgentWidget({
       {
         id: 'welcome',
         sender: 'agent',
-        text: 'Hi, I can book your visit, give you a quote range, and answer questions. What do you need help with?',
-        quickReplies: [...topServices, 'Quote / Pricing', 'Hours & Timing', 'Service Area'],
+        text: 'Hi. I can help match what you need, answer common questions, and set up a booking. Where would you like to start?',
+        quickReplies: [...topServices, 'Pricing / Quotes', 'Hours & Timing', 'Service Area'],
         timestamp: nowTime(),
       },
     ];
@@ -99,7 +99,7 @@ export function AiAgentWidget({
       const agentMsg: ChatMessage = {
         id: `a-${Date.now() + 1}`,
         sender: 'agent',
-        text: `${applyCity(f.aiSummary, city)} Recommended fix: ${applyCity(f.howToFix, city)}`,
+        text: `${applyCity(f.aiSummary, city)} Recommended fix: ${applyCity(f.howToFix, city)} How automation prevents it: ${applyCity(f.preventionNote, city)}`,
         quickReplies: ['Which high severity item should we fix first?', 'Show next steps'],
         timestamp: nowTime(),
       };
@@ -212,14 +212,14 @@ export function AiAgentWidget({
         setStage('completed');
         appendPair(
           text,
-          'Set. You will get a text reminder the day before your visit. Anything else I can help with?',
-          ['Book another visit', 'Quote / Pricing', 'Hours & Timing']
+          'Noted. In a live setup, your reminder is scheduled ahead of your slot. Anything else I can help with?',
+          ['Book another visit', 'Pricing / Quotes', 'Hours & Timing']
         );
       } else {
         setStage('completed');
         appendPair(
           text,
-          'No problem, no extra reminder will be sent. Let me know anytime if you want to adjust your slot.',
+          'No problem, no extra reminder will be added. Let me know anytime if you want to adjust your slot.',
           ['Book another visit', 'Service Area']
         );
       }
@@ -327,7 +327,7 @@ export function AiAgentWidget({
       setStage('ask_reminder');
       appendPair(
         text,
-        `Confirmed for ${updated.service} (${updated.slotAndArea}). Booked. We will confirm shortly. Want a reminder the day before?`,
+        `Summary: ${updated.service} (${updated.slotAndArea}). Request noted. In a live setup, this confirms right away. Would you like a reminder before your scheduled time?`,
         ['Yes, send reminder', 'No thanks']
       );
     }
@@ -359,10 +359,13 @@ export function AiAgentWidget({
             style={{backgroundColor: sample.primaryColor}}
             className="px-4 py-3 text-white flex items-center justify-between gap-2 shrink-0"
           >
-            <div className="min-w-0">
+            <div className="min-w-0 flex items-center gap-2">
               <h2 className="font-display text-sm font-bold truncate">
-                {brandName} Assistant - answers in seconds
+                {brandName} AI Assistant
               </h2>
+              <span className="text-[11px] font-medium text-white/90 bg-white/15 px-2 py-0.5 rounded whitespace-nowrap shrink-0">
+                Instant reply
+              </span>
             </div>
             <div className="flex items-center gap-1 shrink-0">
               <button
@@ -458,7 +461,7 @@ export function AiAgentWidget({
               </button>
             </form>
             <p className="text-[11px] text-slate-500 text-center mt-2">
-              Demo agent - replies instantly, even after hours
+              Interactive demo assistant. Built to show how an AI agent captures leads 24/7.
             </p>
           </div>
         </section>

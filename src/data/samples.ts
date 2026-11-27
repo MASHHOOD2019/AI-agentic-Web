@@ -39,13 +39,14 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Home Services',
     businessType: 'Plumbing, HVAC, Electrical, and Cleaning',
     brandName: 'Prime Home Services',
-    tagline: 'Plumbing, HVAC, and Home Repair in {CITY}',
+    tagline: 'Trusted {CITY} Home Repairs',
+    aiAgentJob: 'Capture urgent/routine jobs, estimate quote flow, book slots, send reminders',
     primaryColor: '#1D4ED8',
     secondaryColor: '#F97316',
     accentLightBg: '#EFF6FF',
-    heroHeadline: 'Booked in 60 seconds, even after hours.',
+    heroHeadline: 'Booked in 60 seconds, after hours.',
     heroSubheadline:
-      'Reliable plumbing, cooling, heating, and electrical repairs across {CITY}. Pick your time online and get an instant confirmation without waiting on hold.',
+      'Reliable plumbing, cooling, heating, electrical, and cleaning services across {CITY}. Pick your slot online and lock in fast help without waiting on hold.',
     heroImage: '/src/assets/images/hero_home_services_1795797273795.jpg',
     heroVisualKind: 'photo',
     todaySlots: ['Today, 1:30 PM', 'Today, 4:00 PM', 'Tomorrow, 9:00 AM'],
@@ -53,7 +54,7 @@ export const SAMPLES: SampleConfig[] = [
       {
         id: 'plumbing',
         title: 'Plumbing Repair',
-        benefit: 'Fast leak, pipe, and fixture repairs done neatly on the first visit.',
+        benefit: 'Fast leak, pipe, and fixture repairs completed neatly on the first visit.',
         icon: 'wrench',
         jobHint: 'Leaking pipe under kitchen sink or running toilet.',
       },
@@ -94,47 +95,47 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     reviews: [
-      'Booked a leak repair at 9pm on a Sunday and got a confirmed morning slot in minutes. The technician arrived on time and fixed it cleanly.',
-      'No phone tag or waiting around all day. I picked a two-hour window online, got a text reminder, and the AC was cooling again the same afternoon.',
+      'Booked a leak repair at 9pm on a Sunday and got a confirmed morning slot right away. The technician arrived on time and fixed it cleanly.',
+      'No phone tag or waiting around all day. I picked a two-hour window online, got a reminder, and the AC was cooling again the same afternoon.',
       'Clear communication from start to finish. I knew when the crew was on the way and received a clear quote range before any work started.',
     ],
     faqQuickAnswers: {
       price:
-        'We provide an upfront quote range based on your issue before work begins. Share what you need and we can lock a visit time.',
+        'We provide an upfront quote range after checking your job details before any work starts. Share what you need and we can lock a slot.',
       timing:
-        'Same-day slots are often open Monday to Saturday from 8am to 6pm, and you can book online 24/7 including after hours.',
-      area: 'We serve homes and small offices across {CITY} and nearby neighborhoods. Tell me your neighborhood and I will confirm coverage.',
+        'Same-day and next-day slots run Monday to Saturday from 8am to 6pm, and online AI intake stays active 24/7.',
+      area: 'We serve homes and small offices across {CITY} and nearby neighborhoods. Tell me your area and I will check coverage.',
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
           'Same-day and next-day appointments are available across {CITY}. Urgent leaks and cooling issues receive priority dispatch windows.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
-          'You answer three quick questions online to request an estimate range. Your technician confirms exact scope in person before starting any work.',
+          'Answer three quick questions online to preview your estimate flow. Your technician confirms exact scope on site before starting any work.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'Our live booking calendar and AI assistant take requests 24/7, including evenings and weekends. Regular service runs Monday to Saturday, 8am to 6pm.',
+          'Yes. Online booking and our AI assistant capture requests 24/7, including evenings and weekends, while crews run Monday to Saturday.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
-          'You can change your appointment window anytime from your confirmation text or right inside our chat assistant without penalty.',
+          'You can change your appointment window or update job notes anytime from your confirmation notice or right inside the chat.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
-          'Yes. Every technician is background-checked, licensed for their trade, and covered by full liability insurance for residential work.',
+          'Yes. Every technician is background-checked, licensed for their trade, and covered by full residential liability insurance.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -149,7 +150,8 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Dental / Medical Clinic',
     businessType: 'Dental and Medical Clinic',
     brandName: 'BrightCare Clinic',
-    tagline: 'Gentle Dental and Family Care in {CITY}',
+    tagline: 'Gentle {CITY} Dental Care',
+    aiAgentJob: 'Book visits, answer hours/insurance FAQs, send reminders',
     primaryColor: '#0F766E',
     secondaryColor: '#0284C7',
     accentLightBg: '#F0FDFA',
@@ -206,45 +208,45 @@ export const SAMPLES: SampleConfig[] = [
     reviews: [
       'I booked an emergency toothache visit late at night and walked in at 8:30 the next morning. The whole visit felt calm and organized.',
       'Scheduling for my kids used to mean three phone calls. Here I picked two back-to-back afternoon slots in less than a minute.',
-      'Everything was explained clearly before my cleaning started, and the reminder text the day before kept me right on schedule.',
+      'Everything was explained clearly before my cleaning started, and the reminder kept me right on schedule.',
     ],
     faqQuickAnswers: {
       price:
         'We share a clear quote range once we know the type of visit and your coverage details. Tell me which service you need to check options.',
       timing:
-        'Same-day emergency slots and routine visits are open Monday to Saturday, 8am to 6pm. Online booking stays open 24/7.',
+        'Same-day emergency slots and routine visits are open Monday to Saturday, 8am to 6pm. Online booking stays active 24/7.',
       area: 'Our clinic welcomes patients from across {CITY} and surrounding neighborhoods. Share your area to check travel convenience.',
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
           'We hold daily openings for urgent tooth pain and offer routine checkups within days across {CITY}.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
-          'Select your visit type in our quick tool to request a range. Your dentist reviews exact treatment options with you before anything starts.',
+          'Select your visit type in our quick tool to preview estimate options. Your dentist reviews exact treatment details with you before care begins.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'Patients can request urgent or routine appointments online 24/7. Clinic hours run Monday to Saturday from 8am to 6pm.',
+          'Yes. Patients can request urgent or routine appointments online 24/7 while clinic hours run Monday to Saturday, 8am to 6pm.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
-          'Reply to your reminder text or message our assistant anytime to move your appointment to a better slot.',
+          'Update your booking anytime from your confirmation notice or message our assistant to move your slot.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
           'Yes. All clinicians hold active state dental licenses, full malpractice coverage, and follow strict clinical hygiene protocols.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -259,7 +261,8 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Real Estate Agency',
     businessType: 'Residential and Commercial Real Estate Agency',
     brandName: 'Prime Homes Agency',
-    tagline: 'Buy, Sell, and View Homes Across {CITY}',
+    tagline: 'Trusted {CITY} Property Advisors',
+    aiAgentJob: 'Qualify buyers/renters, book viewings, answer area/process FAQs',
     primaryColor: '#1E3A8A',
     secondaryColor: '#D97706',
     accentLightBg: '#EFF6FF',
@@ -327,34 +330,34 @@ export const SAMPLES: SampleConfig[] = [
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
           'We arrange same-day or next-day private viewings and seller walkthroughs across {CITY}.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
           'Tell us whether you are buying, selling, or requesting a valuation and we prepare a clear service scope during your consult.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'Our online booking calendar and AI assistant answer listing questions and reserve viewing times 24/7.',
+          'Yes. Our online booking calendar and AI assistant answer listing questions and reserve viewing times 24/7.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
-          'Tap the link in your text reminder or message the assistant anytime to shift your viewing window.',
+          'Use your confirmation notice or message the assistant anytime to shift your viewing window or add properties.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
           'Yes. Every advisor is a licensed real estate professional operating under full brokerage compliance and insurance.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -369,7 +372,8 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Big Retailer',
     businessType: 'Neighborhood Supermarket and General Retailer',
     brandName: 'Prime Mart',
-    tagline: 'Fresh Groceries and Everyday Essentials in {CITY}',
+    tagline: 'Fresh {CITY} Retail & Pickup',
+    aiAgentJob: 'Help locate items, check pickup/delivery flow, answer store FAQs',
     primaryColor: '#166534',
     secondaryColor: '#EA580C',
     accentLightBg: '#F0FDF4',
@@ -423,47 +427,47 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     reviews: [
-      'Reserved a curbside pickup window on my lunch break and my groceries were loaded into the trunk in under three minutes.',
+      'Reserved a curbside pickup window on my lunch break and my groceries were loaded into the trunk promptly.',
       'I asked the chat assistant if a specific item was in stock before driving over, got an immediate answer, and saved a wasted trip.',
       'Same-day delivery arrived right inside the afternoon window with fresh produce packed neatly.',
     ],
     faqQuickAnswers: {
       price:
-        'Order totals and delivery options are confirmed when your basket or request is reviewed. Ask what you need and we can reserve a slot.',
+        'Order estimates and delivery options are confirmed after reviewing your item list. Ask what you need and we can reserve a slot.',
       timing:
         'Pickup and delivery windows run Monday to Saturday from 8am to 6pm, with 24/7 online slot booking.',
       area: 'We deliver across {CITY} neighborhoods and offer curbside pickup at our central store.',
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
-          'Same-day delivery and two-hour curbside pickup windows are open daily across {CITY}.',
+          'Same-day delivery and curbside pickup windows are open daily across {CITY}.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
-          'Tell us which items or order type you need and our team confirms availability and order total before dispatch.',
+          'Share which items or bulk order type you need and our team confirms availability and scope before dispatch.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'You can submit orders, check stock, and book next-morning delivery slots online 24/7.',
+          'Yes. You can submit orders, check item options, and book next-morning delivery slots online 24/7.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
-          'Use the chat assistant or your confirmation message to switch your pickup or delivery time slot anytime.',
+          'Use the chat assistant or your confirmation message to switch your pickup or delivery slot anytime.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
-          'Yes. All food handling, cold-chain storage, and delivery drivers follow full local health and safety compliance.',
+          'Yes. All food handling, cold-chain storage, and delivery operations follow full local health and safety compliance.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -478,11 +482,12 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Restaurant / Cafe',
     businessType: 'Neighborhood Restaurant and Cafe',
     brandName: 'The Daily Table',
-    tagline: 'Fresh Kitchen, Tables, and Catering in {CITY}',
+    tagline: 'Fresh {CITY} Kitchen & Tables',
+    aiAgentJob: 'Book tables, guide orders/catering, answer menu/hours questions',
     primaryColor: '#92400E',
     secondaryColor: '#B45309',
     accentLightBg: '#FFFBEB',
-    heroHeadline: 'Order in 60 seconds. Table ready when you arrive.',
+    heroHeadline: 'Order in 60 seconds. Table ready.',
     heroSubheadline:
       'Warm neighborhood dining, quick takeaway, and group catering in {CITY}. Reserve your table or place a pickup request without calling during dinner rush.',
     heroImage: '/src/assets/images/hero_restaurant_table_1795797274492.jpg',
@@ -494,14 +499,14 @@ export const SAMPLES: SampleConfig[] = [
         title: 'Dine-In Booking',
         benefit: 'Reserve your booth or patio table instantly with zero wait at the host stand.',
         icon: 'utensils',
-        jobHint: 'Dinner table for 4 guests near the patio.',
+        jobHint: 'Dinner table for a group near the patio.',
       },
       {
         id: 'takeaway',
         title: 'Takeaway Order',
         benefit: 'Freshly packed meals timed so they are hot when you walk in.',
         icon: 'shopping-bag',
-        jobHint: 'Lunch pickup for two, ready at 12:30 PM.',
+        jobHint: 'Lunch pickup ready right at noon.',
       },
       {
         id: 'delivery',
@@ -515,65 +520,65 @@ export const SAMPLES: SampleConfig[] = [
         title: 'Catering',
         benefit: 'Office lunches and event platters delivered on schedule.',
         icon: 'briefcase',
-        jobHint: 'Team lunch platters for 15 people.',
+        jobHint: 'Team lunch platters for an afternoon meeting.',
       },
       {
         id: 'weekend-brunch',
         title: 'Weekend Brunch',
         benefit: 'Lock in popular morning coffee and brunch seating ahead of the crowd.',
         icon: 'clock',
-        jobHint: 'Saturday morning brunch table for 6.',
+        jobHint: 'Weekend morning brunch table request.',
       },
       {
         id: 'private-events',
         title: 'Private Events',
         benefit: 'Dedicated dining room bookings for birthdays and team dinners.',
         icon: 'calendar',
-        jobHint: 'Evening private dining space for a group celebration.',
+        jobHint: 'Evening private dining space for a celebration.',
       },
     ],
     reviews: [
-      'Booked a table for six on a busy Friday evening in under a minute. Our seats were ready the moment we walked in.',
+      'Booked a table on a busy Friday evening in under a minute. Our seats were ready the moment we walked in.',
       'Used the chat assistant to ask about nut-free brunch options and reserve a morning table. Fast, clear, and helpful.',
       'Ordered office catering online without playing phone tag during lunch prep. Everything arrived hot and right on time.',
     ],
     faqQuickAnswers: {
       price:
-        'Menu and catering quotes depend on party size and dishes selected. Share your group size and timing to get a clear estimate.',
+        'Menu and catering quotes depend on party size and dishes selected. Share your group details and timing to get a clear estimate.',
       timing:
-        'Kitchen and dining bookings are open Monday to Saturday, 8am to 6pm in this demo, with 24/7 online table requests.',
+        'Kitchen and dining bookings run Monday to Saturday, 8am to 6pm in this demo, with 24/7 online table requests.',
       area: 'Our dining room is central to {CITY} and our delivery and catering vans serve surrounding neighborhoods.',
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
-          'Tables and takeaway orders are confirmed within minutes, and local delivery runs throughout open kitchen hours in {CITY}.',
+          'Tables and takeaway requests are confirmed within minutes, and local delivery runs throughout open kitchen hours in {CITY}.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
-          'For catering and private events, tell us your headcount and date to receive a custom menu range right away.',
+          'For catering and private events, tell us your headcount and date to preview scope options right away.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'Guests can book tables, request catering, and ask allergy questions online 24/7 even when the kitchen is closed.',
+          'Yes. Guests can book tables, request catering, and ask allergy questions online 24/7 even when the kitchen is closed.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
           'Update your table time or party size anytime via your confirmation reminder or inside the chat assistant.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
           'Yes. Our kitchen holds full municipal food safety certification and commercial liability coverage.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -588,7 +593,8 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Law / Accountant / Financial Advisor',
     businessType: 'Legal, Tax, and Financial Advisory Practice',
     brandName: 'ClearPath Legal and Finance',
-    tagline: 'Practical Legal, Tax, and Advisory Counsel in {CITY}',
+    tagline: 'Trusted {CITY} Advisory Counsel',
+    aiAgentJob: 'Book consults, prep intake checklists, answer process/timing FAQs',
     primaryColor: '#1E293B',
     secondaryColor: '#475569',
     accentLightBg: '#F8FAFC',
@@ -601,7 +607,7 @@ export const SAMPLES: SampleConfig[] = [
       {
         id: 'free-consult',
         title: 'Free Consult',
-        benefit: 'A focused 20-minute intake call to map your options clearly.',
+        benefit: 'A focused intake call to map your options clearly.',
         icon: 'calendar',
         jobHint: 'Initial consult to review my situation and next steps.',
       },
@@ -650,39 +656,39 @@ export const SAMPLES: SampleConfig[] = [
       price:
         'We share a transparent fee range after a quick intake review of your matter. Tell me what you need help with to schedule a consult.',
       timing:
-        'Consultations run Monday to Saturday from 8am to 6pm, and online booking is open 24/7.',
+        'Consultations run Monday to Saturday from 8am to 6pm, and online booking stays active 24/7.',
       area: 'We meet clients in {CITY} in person or over secure video across the state.',
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
-          'Initial consultations are usually available within 24 hours across {CITY} or via secure video call.',
+          'Initial consultations are usually available within a day across {CITY} or via secure video call.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
-          'Share your topic in the quick quote tool and we provide a scope range during your intake call before engagement.',
+          'Share your topic in the quick quote tool and we provide a clear scope range during your intake call before engagement.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'Clients can submit intake notes and lock consultation slots online 24/7, including evenings and weekends.',
+          'Yes. Clients can submit intake notes and lock consultation slots online 24/7, including evenings and weekends.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
-          'Use your confirmation link or the chat assistant anytime to move your meeting to another slot.',
+          'Use your confirmation notice or the chat assistant anytime to move your meeting to another slot.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
           'Yes. Our advisors hold active state credentials and carry full professional liability coverage.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -697,7 +703,8 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Specialty Shop',
     businessType: 'Neighborhood Boutique and Specialty Store',
     brandName: 'The Corner Shop',
-    tagline: 'Curated Goods, Repairs, and Local Pickup in {CITY}',
+    tagline: 'Curated {CITY} Goods & Holds',
+    aiAgentJob: 'Check item options, reserve pickup/orders, answer shop FAQs',
     primaryColor: '#7F1D1D',
     secondaryColor: '#B45309',
     accentLightBg: '#FEF2F2',
@@ -758,41 +765,41 @@ export const SAMPLES: SampleConfig[] = [
     ],
     faqQuickAnswers: {
       price:
-        'Item prices and repair estimates are confirmed as soon as we verify stock or inspect the item. Tell me what you are looking for.',
+        'Item ranges and repair estimates are confirmed as soon as we verify stock or inspect the item. Tell me what you are looking for.',
       timing:
         'In-store pickup and consultations run Monday to Saturday, 8am to 6pm, with 24/7 online reservations.',
       area: 'Our shop serves all of {CITY} with same-day local courier delivery.',
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
           'Items in stock can be held within minutes for pickup or dispatched same day across {CITY}.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
-          'For custom orders and repairs, send a short note in the quote tool and our staff confirms an estimate right away.',
+          'For custom orders and repairs, send a short note in the quote tool and our staff confirms scope right away.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'Our online reserve tool and AI assistant answer stock questions and hold items 24/7.',
+          'Yes. Our online reserve tool and AI assistant answer stock questions and hold items 24/7.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
-          'Message the assistant or tap your reminder link anytime to extend your pickup hold.',
+          'Message the assistant or use your confirmation notice anytime to extend or adjust your pickup hold.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
           'Yes. Our shop is fully registered, insured, and stands behind every item and repair.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -807,7 +814,8 @@ export const SAMPLES: SampleConfig[] = [
     category: 'E-commerce / Shopify Store',
     businessType: 'Direct-to-Consumer Online Store',
     brandName: 'Prime Store',
-    tagline: 'Everyday Essentials Shipped Fast from {CITY}',
+    tagline: 'Fast {CITY} Order Dispatch',
+    aiAgentJob: 'Guide product/size choices, explain order/return steps, answer FAQs',
     primaryColor: '#111827',
     secondaryColor: '#2563EB',
     accentLightBg: '#F1F5F9',
@@ -841,7 +849,7 @@ export const SAMPLES: SampleConfig[] = [
       {
         id: 'returns',
         title: 'Returns',
-        benefit: 'Simple 30-day exchanges and return label scheduling.',
+        benefit: 'Simple exchanges and return label scheduling with zero hassle.',
         icon: 'clock',
         jobHint: 'Exchange an item for a different size.',
       },
@@ -863,45 +871,45 @@ export const SAMPLES: SampleConfig[] = [
     reviews: [
       'Asked the assistant for sizing help at midnight, got a clear answer in seconds, and my order fit right out of the box.',
       'Needed to swap a delivery window while traveling and handled the whole update inside the chat without waiting for email support.',
-      'Fast dispatch and clear updates from checkout to doorstep delivery.',
+      'Fast dispatch and clear updates from confirmation to doorstep delivery.',
     ],
     faqQuickAnswers: {
       price:
-        'Item pricing, bundle options, and shipping quotes are confirmed before checkout. Tell me which product or service you want help with.',
+        'Item ranges, bundle options, and shipping quotes are confirmed once you choose what you need. Ask about any item to get started.',
       timing:
         'Orders placed before cutoff ship same day Monday to Saturday, and our support assistant replies 24/7.',
       area: 'We offer same-day local dispatch across {CITY} plus tracked nationwide shipping.',
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
           'Local {CITY} couriers deliver same day on in-stock essentials, and tracked parcels leave our warehouse daily.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
           'For bundle or custom orders, share what you need in the quick quote tool and receive an instant range confirmation.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'Our storefront and AI shopping assistant help with sizing, order tracking, and reservations 24/7.',
+          'Yes. Our storefront and AI shopping assistant help with sizing, order tracking, and reservations 24/7.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
-          'Update your delivery slot or exchange preference anytime through your confirmation text or chat.',
+          'Update your delivery slot or exchange preference anytime through your confirmation notice or chat.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
-          'Yes. Every shipment is insured in transit and backed by our straightforward 30-day return policy.',
+          'Yes. Every shipment is insured in transit and backed by a straightforward return and exchange guarantee.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -916,11 +924,12 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Single Real Estate Agent',
     businessType: 'Dedicated Local Real Estate Advisor',
     brandName: 'Your Local Agent - Prime Homes',
-    tagline: 'Personal Buying and Selling Guidance in {CITY}',
+    tagline: 'Personal {CITY} Home Advisor',
+    aiAgentJob: 'Match buyer/seller needs, schedule viewings, answer neighborhood FAQs',
     primaryColor: '#0F766E',
     secondaryColor: '#1E293B',
     accentLightBg: '#F0FDFA',
-    heroHeadline: 'Your home search, handled for you.',
+    heroHeadline: 'Your home search, handled smoothly.',
     heroSubheadline:
       'One dedicated local advisor guiding your purchase or sale in {CITY}. Schedule a private tour, area briefing, or home valuation in 60 seconds.',
     heroImage: '/src/assets/images/hero_real_estate_home_1795797274827.jpg',
@@ -932,7 +941,7 @@ export const SAMPLES: SampleConfig[] = [
         title: 'Buyers Guide',
         benefit: 'Step-by-step tour planning, offer prep, and inspection checklists.',
         icon: 'home',
-        jobHint: 'Planning to buy in the next 60 to 90 days.',
+        jobHint: 'Planning to buy a home in the coming months.',
       },
       {
         id: 'sellers-guide',
@@ -953,14 +962,14 @@ export const SAMPLES: SampleConfig[] = [
         title: 'Private Viewings',
         benefit: 'One-on-one property tours scheduled around your calendar.',
         icon: 'calendar',
-        jobHint: 'Tour two homes in my target neighborhood.',
+        jobHint: 'Tour homes in my target neighborhood.',
       },
       {
         id: 'area-guide',
         title: 'Area Guide',
         benefit: 'Honest insights on commute times, parks, and neighborhood blocks.',
         icon: 'briefcase',
-        jobHint: 'Comparing three neighborhoods in {CITY}.',
+        jobHint: 'Comparing neighborhoods across {CITY}.',
       },
       {
         id: 'mortgage-intro',
@@ -972,7 +981,7 @@ export const SAMPLES: SampleConfig[] = [
     ],
     reviews: [
       'Working with a single dedicated agent who actually responded in minutes made relocating to {CITY} completely stress-free.',
-      'I booked a neighborhood tour from my phone while at work and walked through three matched homes the very next morning.',
+      'I booked a neighborhood tour from my phone while at work and walked through matched homes the very next morning.',
       'Clear updates at every step, automatic viewing reminders, and honest advice on every property we toured.',
     ],
     faqQuickAnswers: {
@@ -984,34 +993,34 @@ export const SAMPLES: SampleConfig[] = [
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
-          'Private tours and home valuation walkthroughs are typically scheduled within 24 hours across {CITY}.',
+          'Private tours and home valuation walkthroughs are typically scheduled within a day across {CITY}.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
           'Request your valuation or buyer consult in 30 seconds and receive a straightforward breakdown during your call.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
           'Yes. My online calendar and assistant capture tour requests and answer neighborhood questions 24/7.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
-          'Reply to your reminder text or message the chat assistant anytime to adjust your tour slot.',
+          'Use your confirmation notice or message the chat assistant anytime to adjust your tour slot.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
           'Yes. Fully licensed local real estate agent backed by state brokerage compliance and insurance.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -1026,11 +1035,12 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Boutique / Salon / Spa',
     businessType: 'Hair Salon and Wellness Spa',
     brandName: 'Glow Studio',
-    tagline: 'Hair, Skin, and Self-Care Appointments in {CITY}',
+    tagline: 'Modern {CITY} Salon & Spa',
+    aiAgentJob: 'Book sessions, match service/treatment options, answer prep/hours FAQs',
     primaryColor: '#BE185D',
     secondaryColor: '#DB2777',
     accentLightBg: '#FDF2F8',
-    heroHeadline: 'Book your glow in 60 seconds.',
+    heroHeadline: 'Book your appointment in 60 seconds.',
     heroSubheadline:
       'Precision haircuts, color, facials, and relaxing spa care in {CITY}. Pick your treatment and stylist time online without waiting for a front-desk callback.',
     heroImage: '/src/assets/images/hero_salon_studio_1795797275028.jpg',
@@ -1042,7 +1052,7 @@ export const SAMPLES: SampleConfig[] = [
         title: 'Haircut and Colour',
         benefit: 'Tailored cuts, dimensional color, and healthy gloss treatments.',
         icon: 'sparkles',
-        jobHint: 'Women or men haircut with root touch-up or gloss.',
+        jobHint: 'Haircut with root touch-up or gloss treatment.',
       },
       {
         id: 'facial',
@@ -1063,7 +1073,7 @@ export const SAMPLES: SampleConfig[] = [
         title: 'Massage',
         benefit: 'Targeted deep-tissue or relaxation massage to ease tight shoulders.',
         icon: 'shield',
-        jobHint: '60-minute relaxation massage session.',
+        jobHint: 'Relaxation massage session for neck and back.',
       },
       {
         id: 'bridal',
@@ -1083,7 +1093,7 @@ export const SAMPLES: SampleConfig[] = [
     reviews: [
       'Booked a Friday afternoon facial while waiting for coffee. Three taps, instant confirmation, and zero front-desk phone tag.',
       'The assistant helped me match the right color service and locked my Saturday slot in under a minute.',
-      'Clean studio, friendly stylists, and the day-before text reminder made rescheduling effortless once when work ran late.',
+      'Clean studio, friendly stylists, and the day-before reminder made rescheduling effortless once when work ran late.',
     ],
     faqQuickAnswers: {
       price:
@@ -1094,34 +1104,34 @@ export const SAMPLES: SampleConfig[] = [
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
           'Same-day openings are often available for cuts, nails, and facials across {CITY}.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
-          'Choose your treatment in the quick quote tool to see next steps. Your stylist confirms exact timing and quote before starting.',
+          'Choose your treatment in the quick tool to preview options. Your stylist confirms exact timing and quote before starting.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'Guests can book appointments, ask service questions, and adjust slots online 24/7 even when stylists are with clients.',
+          'Yes. Guests can book appointments, ask service questions, and adjust slots online 24/7 even when stylists are with clients.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
-          'Tap your reminder text or message our chat assistant anytime to move your appointment smoothly.',
+          'Use your confirmation notice or message our chat assistant anytime to move your appointment smoothly.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
           'Yes. All stylists, estheticians, and therapists are state-licensed and follow strict studio sanitation standards.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -1136,11 +1146,12 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Gym / Fitness',
     businessType: 'Strength, Conditioning, and Personal Training Club',
     brandName: 'Prime Fitness Club',
-    tagline: 'Coaching, Group Classes, and Strength in {CITY}',
+    tagline: 'Coaching & Classes in {CITY}',
+    aiAgentJob: 'Book trial/intro sessions, answer schedule/plan FAQs, prompt reminders',
     primaryColor: '#111827',
     secondaryColor: '#65A30D',
     accentLightBg: '#F7FEE7',
-    heroHeadline: 'Your first class is free. Book it now.',
+    heroHeadline: 'Start your trial in 60 seconds.',
     heroSubheadline:
       'Coach-led group classes, personal training, and clean recovery spaces in {CITY}. Claim your trial class or coaching consult online in seconds.',
     heroVisualKind: 'fitness',
@@ -1186,51 +1197,51 @@ export const SAMPLES: SampleConfig[] = [
         title: 'Membership',
         benefit: 'Flexible access options starting with a no-pressure trial visit.',
         icon: 'key',
-        jobHint: 'Tour the gym and try a first free class.',
+        jobHint: 'Tour the gym and try an introductory class.',
       },
     ],
     reviews: [
-      'Claimed my free trial class at 10pm after work and walked into a welcoming, well-organized session the next afternoon.',
+      'Claimed my intro class at 10pm after work and walked into a welcoming, well-organized session the next afternoon.',
       'The chat answered my beginner questions right away without pushy sales calls, so I actually showed up.',
-      'Clean equipment, supportive coaches, and text reminders that keep my training week consistent.',
+      'Clean equipment, supportive coaches, and reminders that keep my training week consistent.',
     ],
     faqQuickAnswers: {
       price:
-        'Your first trial class is free, and membership or coaching options are shared clearly during your visit with zero pressure.',
+        'Trial visits let you experience a session first, and membership or coaching options are shared clearly during your visit with zero pressure.',
       timing:
         'Classes and coaching intros run Monday to Saturday, 8am to 6pm in this demo, with 24/7 online class booking.',
       area: 'Our club serves members across {CITY} with dedicated parking and shower suites.',
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
           'You can join a trial class or book a coach intro today or tomorrow across open {CITY} club slots.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
           'Pick your training interest in the quick tool and we match you with the right trial or coaching option.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'Our class calendar and AI assistant are live 24/7 so you can lock your spot whenever motivation strikes.',
+          'Yes. Our class calendar and AI assistant are live 24/7 so you can lock your spot whenever motivation strikes.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
-          'Switch your class or intro session anytime via your confirmation text or chat assistant.',
+          'Switch your class or intro session anytime via your confirmation notice or chat assistant.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
           'Yes. Every coach holds accredited training certifications and the facility carries full liability insurance.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -1245,11 +1256,12 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Car Dealership / Auto Service',
     businessType: 'Auto Service Center and Vehicle Sales',
     brandName: 'Prime Auto',
-    tagline: 'Trusted Auto Service and Vehicle Inspections in {CITY}',
+    tagline: 'Trusted {CITY} Auto Service',
+    aiAgentJob: 'Book service/test-drive slots, answer maintenance/inventory FAQs',
     primaryColor: '#991B1B',
     secondaryColor: '#374151',
     accentLightBg: '#FEF2F2',
-    heroHeadline: 'Book your service. Drive away same day.',
+    heroHeadline: 'Book your service. Drive same day.',
     heroSubheadline:
       'Honest maintenance, brake checks, tire service, and vetted vehicles in {CITY}. Lock a service bay or test drive online in 60 seconds.',
     heroVisualKind: 'auto',
@@ -1300,7 +1312,7 @@ export const SAMPLES: SampleConfig[] = [
     ],
     reviews: [
       'Booked a brake check on my phone when a warning light came on, dropped the car off at 1pm, and drove home before dinner.',
-      'No endless hold music just to schedule an oil change. Got a clear quote range and an exact pickup text.',
+      'No endless hold music just to schedule an oil change. Got a clear quote range and an exact pickup notice.',
       'Booked a test drive and trade-in check together in one slot. Straightforward team from arrival to handoff.',
     ],
     faqQuickAnswers: {
@@ -1312,34 +1324,34 @@ export const SAMPLES: SampleConfig[] = [
     },
     faqs: [
       {
-        question: 'How fast can you come?',
+        question: 'How fast can I get scheduled or a response?',
         answer:
           'Same-day service bays are often open for oil changes, brake checks, and tire work in {CITY}.',
       },
       {
-        question: 'How does the quote work?',
+        question: 'How do quotes and estimates work?',
         answer:
-          'Answer three quick questions to request an estimate range. Your advisor confirms exact parts and labor before touching the car.',
+          'Answer three quick questions to preview your estimate flow. Your advisor confirms exact parts and labor before touching the car.',
       },
       {
-        question: 'Do you work after hours?',
+        question: 'Can customers reach you after hours or on weekends?',
         answer:
-          'You can book a service bay, request a quote, or schedule a test drive online 24/7.',
+          'Yes. You can book a service bay, request a quote, or schedule a test drive online 24/7.',
       },
       {
-        question: 'What if I need to reschedule?',
+        question: 'What if I need to reschedule or change details?',
         answer:
           'Use your confirmation message or chat assistant anytime to move your drop-off window.',
       },
       {
-        question: 'Are you licensed and insured?',
+        question: 'Are you licensed, insured, and qualified for this work?',
         answer:
           'Yes. All mechanics are certified technicians and our facility carries full garage-keeper insurance.',
       },
       {
-        question: 'How do I pay?',
+        question: 'How and when is payment handled?',
         answer:
-          'Payment is discussed after you confirm the job. No payment is taken in this demo.',
+          'Payment terms are shared after scope confirmation. No payment or deposit is collected on this demo.',
       },
     ],
     contactSummary:
@@ -1355,11 +1367,12 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Big Retailer / Supermarket Audit',
     businessType: 'Retail Operations and Catalog Audit',
     brandName: 'Prime Mart Audit Dashboard',
-    tagline: 'Catalog, Pricing, and Stock Audit for {CITY} Stores',
+    tagline: 'Catalog & Pricing Audit ({CITY})',
+    aiAgentJob: 'Filter findings by High/Medium/Low & search; explain any finding on click',
     primaryColor: '#14532D',
     secondaryColor: '#65A30D',
     accentLightBg: '#F7FEE7',
-    heroHeadline: 'Every product, price, and stock issue in one place.',
+    heroHeadline: 'Catch pricing, stock, and listing gaps fast.',
     heroSubheadline:
       'Live retail audit workspace highlighting pricing mismatches, out-of-stock shelf gaps, and incomplete product listings across {CITY} store channels.',
     heroVisualKind: 'retail',
@@ -1368,7 +1381,7 @@ export const SAMPLES: SampleConfig[] = [
     reviews: [],
     faqQuickAnswers: {
       price:
-        'Select any finding row and ask the assistant to break down what caused the mismatch and how to fix it.',
+        'Click any finding row to ask the AI assistant what caused the mismatch, how to fix it, and how automation prevents it.',
       timing:
         'Audit checks run ahead of daily store restocks and online catalog syncs.',
       area: 'Covers online storefront listings and regional store inventory across {CITY}.',
@@ -1378,92 +1391,112 @@ export const SAMPLES: SampleConfig[] = [
       'Actionable store catalog and pricing audit built for supermarket and multi-aisle retail teams.',
     ownerOneLiner:
       'Shows retail owners every pricing error, stock gap, and missing listing with instant AI fix guidance.',
+    auditChecks: [
+      'Price Mismatch Check',
+      'Stockout Risk Check',
+      'Missing Spec Check',
+      'Category Health Check',
+      'Promo Sync Check',
+      'Reorder Queue Check',
+    ],
     auditSections: [
-      'Price errors list',
-      'Stock gaps list',
-      'Missing product info list',
-      'Top fixes this week',
+      'Price Mismatch Check',
+      'Stockout Risk Check',
+      'Missing Spec Check',
+      'Top Fixes This Week',
     ],
     auditSummaryText:
-      'Review active catalog issues prioritized by severity. Filter by High, Medium, or Low, search any SKU or aisle, and click Ask AI to inspect the exact fix.',
+      'Review active catalog issues prioritized by severity. Filter by High, Medium, or Low, search any SKU or aisle, and click any finding to inspect root cause and prevention steps.',
     findings: [
       {
         id: 'RM-101',
         severity: 'High',
-        category: 'Price Error',
+        category: 'Price Mismatch Check',
         whatIsWrong: 'Online unit price differs from shelf tag at checkout.',
-        whereItIs: 'Produce Aisle, Organic Avocado 4-Pack (SKU-4410)',
+        whereItIs: 'Produce Aisle, Organic Avocado Pack (SKU-4410)',
         whyItMatters:
           'Customers abandon pickup baskets or dispute charges at the register when online and shelf prices conflict.',
         howToFix:
           'Sync POS master price table to the web storefront feed and lock automatic nightly reconciliation.',
+        preventionNote:
+          'An automated nightly price-parity check flags any POS vs storefront delta before store opening.',
         aiSummary:
-          'This price error happens when store POS promotions update locally without pushing to the online pickup feed. Re-sync the POS price rule and enable a pre-checkout price check.',
+          'This price error happens when store POS promotions update locally without pushing to the online pickup feed. Re-syncing the POS price rule resolves checkout conflicts immediately.',
       },
       {
         id: 'RM-102',
         severity: 'High',
-        category: 'Stock Gap',
+        category: 'Stockout Risk Check',
         whatIsWrong: 'Top-selling milk SKU shows Available online while backroom count is zero.',
         whereItIs: 'Dairy Cooler, Whole Milk Gallon (SKU-1082)',
         whyItMatters:
           'Pickers must substitute or cancel items after the customer already booked a delivery slot.',
         howToFix:
           'Set a safety buffer threshold on fast-moving dairy items and auto-hide online once shelf count drops below buffer.',
+        preventionNote:
+          'Low-stock automation pauses online ordering automatically as soon as cooler inventory crosses your reserve limit.',
         aiSummary:
           'Fast-moving perishables need a safety stock buffer. Setting an automatic reserve threshold prevents customers from ordering out-of-stock gallons during peak hours.',
       },
       {
         id: 'RM-103',
         severity: 'High',
-        category: 'Price Error',
+        category: 'Promo Sync Check',
         whatIsWrong: 'Multi-buy bundle discount fails to apply on mobile pickup checkout.',
-        whereItIs: 'Beverages, Sparkling Water 12-Pack Bundle (SKU-2914)',
+        whereItIs: 'Beverages, Sparkling Water Pack Bundle (SKU-2914)',
         whyItMatters:
           'Shoppers remove items from their cart when advertised weekly deal savings fail to appear.',
         howToFix:
-          'Map the weekly circular promo ID directly to the mobile cart discount engine and test a 2-pack checkout.',
+          'Map the weekly circular promo ID directly to the mobile cart discount engine and test a multi-pack checkout.',
+        preventionNote:
+          'A pre-publish promo validation check tests every weekly circular item against live cart rules before flyers go live.',
         aiSummary:
-          'The weekly deal tag is displaying on the product card, but the promo ID was never linked to the mobile cart rule. Linking the promo rule fixes checkout instantly.',
+          'The weekly deal tag displays on the product card, but the promo ID was never linked to the mobile cart rule. Linking the promo rule fixes checkout savings instantly.',
       },
       {
         id: 'RM-104',
         severity: 'Medium',
-        category: 'Missing Info',
+        category: 'Missing Spec Check',
         whatIsWrong: 'Allergen and ingredient table missing on bakery product pages.',
         whereItIs: 'In-Store Bakery, Sourdough Country Loaf (SKU-3120)',
         whyItMatters:
           'Customers with dietary restrictions skip purchasing when gluten or nut details are missing.',
         howToFix:
           'Import standardized bakery nutrition labels into the catalog CMS and require allergen fields before publishing.',
+        preventionNote:
+          'Catalog validation blocks incomplete fresh-bakery drafts from publishing until allergen fields are populated.',
         aiSummary:
-          'Shoppers rely on allergen tags before adding fresh bakery items to pickup orders. Adding the nutrition block from your bakery supplier sheet resolves compliance and buyer hesitation.',
+          'Shoppers rely on allergen tags before adding fresh bakery items to pickup orders. Importing the nutrition block from your bakery supplier sheet resolves buyer hesitation.',
       },
       {
         id: 'RM-105',
         severity: 'Medium',
-        category: 'Stock Gap',
+        category: 'Category Health Check',
         whatIsWrong: 'Weekend grill charcoal stocked in aisle display but unmapped in pickup system.',
         whereItIs: 'Seasonal Endcap, Hardwood Briquettes (SKU-7741)',
         whyItMatters:
           'Online shoppers search for seasonal items and assume the store does not carry them.',
         howToFix:
           'Assign seasonal endcap bin locations to the picker app so online inventory reflects floor stock.',
+        preventionNote:
+          'Weekly endcap scans ensure promotional floor displays automatically sync with pickup picker maps.',
         aiSummary:
           'Seasonal endcaps often bypass main aisle mapping. Adding the endcap bin code makes the item searchable online and gives pickers the exact shelf location.',
       },
       {
         id: 'RM-106',
         severity: 'Low',
-        category: 'Missing Info',
+        category: 'Reorder Queue Check',
         whatIsWrong: 'Unit weight missing from fresh herb product titles.',
         whereItIs: 'Produce Aisle, Fresh Cilantro & Basil Bunches (SKU-4590)',
         whyItMatters:
           'Shoppers cannot tell whether they are ordering a single bunch or a bulk pack.',
         howToFix:
           'Standardize product titles to include pack weight or bunch count across all fresh produce items.',
+        preventionNote:
+          'Title templates enforce unit labels on every new produce SKU added to the catalog.',
         aiSummary:
-          'Adding clear unit labels like "1 bunch" eliminates guesswork for pickup shoppers and reduces support messages.',
+          'Adding clear unit labels eliminates guesswork for pickup shoppers and reduces support messages.',
       },
     ],
     secondaryRows: {
@@ -1483,11 +1516,12 @@ export const SAMPLES: SampleConfig[] = [
     category: 'SaaS QA / Docs Audit',
     businessType: 'Product QA and Documentation Audit',
     brandName: 'ClearDocs Audit',
-    tagline: 'End-to-End User Flow and Documentation Audit',
+    tagline: 'QA & Docs Flow Audit ({CITY})',
+    aiAgentJob: 'Filter findings by High/Medium/Low & search; explain reproduction & fix on click',
     primaryColor: '#4338CA',
     secondaryColor: '#4F46E5',
     accentLightBg: '#EEF2FF',
-    heroHeadline: 'Your docs, tested like a real user.',
+    heroHeadline: 'Spot broken flows and doc gaps early.',
     heroSubheadline:
       'Every broken onboarding flow, stale code example, and documentation gap surfaced in one structured audit with exact reproduction steps and fixes.',
     heroVisualKind: 'legal',
@@ -1496,9 +1530,9 @@ export const SAMPLES: SampleConfig[] = [
     reviews: [],
     faqQuickAnswers: {
       price:
-        'Click Ask AI on any finding row to walk through reproduction steps, user impact, and the recommended fix.',
+        'Click any finding row to inspect reproduction steps, user impact, the recommended fix, and how automated QA checks prevent regressions.',
       timing:
-        'Each audit runs against live onboarding, API quickstarts, and billing docs.',
+        'Each audit runs against live onboarding, API quickstarts, and account setup flows.',
       area: 'Covers web app onboarding, developer docs, webhook guides, and account settings.',
     },
     faqs: [],
@@ -1506,25 +1540,35 @@ export const SAMPLES: SampleConfig[] = [
       'Hands-on QA and developer documentation audit built for SaaS product and engineering teams.',
     ownerOneLiner:
       'Shows SaaS founders exact broken user flows and stale docs costing them trial activations.',
+    auditChecks: [
+      'Onboarding Flow Check',
+      'API/Docs Sync Check',
+      'Pricing Page Check',
+      'Checkout/Signup Check',
+      'Edge-Case QA Check',
+      'Release Readiness Check',
+    ],
     auditSections: [
-      'Top 3 broken flows',
-      'Docs gaps list',
-      'Fix list with code snippets',
-      'Priority table',
+      'Onboarding Flow Check',
+      'API/Docs Sync Check',
+      'Checkout/Signup Check',
+      'Release Readiness Check',
     ],
     auditSummaryText:
-      'Inspect findings tested from a first-time user perspective. Filter by High, Medium, or Low severity, search by endpoint or screen, and click Ask AI for exact reproduction steps.',
+      'Inspect findings tested from a first-time user perspective. Filter by High, Medium, or Low severity, search by endpoint or screen, and click any finding for reproduction steps and prevention.',
     findings: [
       {
         id: 'QA-201',
         severity: 'High',
-        category: 'Broken Flow',
+        category: 'API/Docs Sync Check',
         whatIsWrong: 'Quickstart cURL example uses deprecated auth header and returns Unauthorized.',
         whereItIs: 'Docs / Getting Started / First API Request',
         whyItMatters:
           'New developers fail on step two of onboarding and leave before testing the product.',
         howToFix:
           'Update the snippet to pass Bearer authentication and add an inline verification response example.',
+        preventionNote:
+          'Automated CI doc-tests execute every quickstart cURL snippet against staging before each release.',
         codeSnippet:
           'curl -X POST https://api.example.com/v2/projects \\\n  -H "Authorization: Bearer $API_TOKEN" \\\n  -H "Content-Type: application/json"',
         aiSummary:
@@ -1533,13 +1577,15 @@ export const SAMPLES: SampleConfig[] = [
       {
         id: 'QA-202',
         severity: 'High',
-        category: 'Broken Flow',
+        category: 'Onboarding Flow Check',
         whatIsWrong: 'Team invite button stays disabled after typing a valid email with uppercase letters.',
         whereItIs: 'App / Workspace Settings / Invite Teammates',
         whyItMatters:
           'Admins trying to onboard teammates hit a silent dead end with no error message.',
         howToFix:
           'Normalize email input to lowercase before validation and display a clear inline hint if format is invalid.',
+        preventionNote:
+          'End-to-end Playwright onboarding tests cover mixed-case emails and whitespace inputs on every pull request.',
         codeSnippet:
           'const normalizedEmail = emailInput.trim().toLowerCase();\nconst isValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail);',
         aiSummary:
@@ -1548,13 +1594,15 @@ export const SAMPLES: SampleConfig[] = [
       {
         id: 'QA-203',
         severity: 'High',
-        category: 'Broken Flow',
+        category: 'Edge-Case QA Check',
         whatIsWrong: 'Webhook signature guide omits raw request body requirement.',
         whereItIs: 'Docs / Webhooks / Verifying Signatures',
         whyItMatters:
           'Developers parse JSON first, causing every webhook signature check to fail in production.',
         howToFix:
           'Document raw body middleware explicitly with a working Node.js Express example.',
+        preventionNote:
+          'A runnable webhook verification smoke test keeps docs synced whenever middleware signatures change.',
         codeSnippet:
           'app.post("/webhooks", express.raw({ type: "application/json" }), (req, res) => {\n  const valid = verifySignature(req.body, req.headers["x-signature"]);\n  res.sendStatus(valid ? 200 : 400);\n});',
         aiSummary:
@@ -1563,41 +1611,47 @@ export const SAMPLES: SampleConfig[] = [
       {
         id: 'QA-204',
         severity: 'Medium',
-        category: 'Docs Gap',
+        category: 'API/Docs Sync Check',
         whatIsWrong: 'Pagination cursor parameter documented as "page_token" instead of "cursor".',
         whereItIs: 'Docs / API Reference / List Events',
         whyItMatters:
           'Integrations silently receive page one repeatedly when passing the wrong query parameter.',
         howToFix:
           'Update parameter table and TypeScript SDK example to use "cursor".',
+        preventionNote:
+          'Generating API reference tables directly from OpenAPI schemas eliminates manual parameter drift.',
         aiSummary:
           'When testing List Events beyond the first batch, passing page_token is ignored by the API. Renaming the documented parameter to cursor matches live server behavior.',
       },
       {
         id: 'QA-205',
         severity: 'Medium',
-        category: 'Docs Gap',
+        category: 'Release Readiness Check',
         whatIsWrong: 'Missing screenshot and role permissions table for SSO configuration.',
         whereItIs: 'Docs / Security / SAML Single Sign-On',
         whyItMatters:
           'Enterprise IT admins open support tickets because field names do not match the current UI.',
         howToFix:
           'Replace outdated setup steps with current Identity Provider field mapping and annotated screen callouts.',
+        preventionNote:
+          'Release checklists link UI label changes in settings screens directly to documentation review tasks.',
         aiSummary:
           'The SSO screen was redesigned recently, leaving three field labels out of sync with the docs. Updating the field table removes common IT setup friction.',
       },
       {
         id: 'QA-206',
         severity: 'Low',
-        category: 'Docs Gap',
+        category: 'Checkout/Signup Check',
         whatIsWrong: 'Rate limit retry guide lacks recommended backoff interval explanation.',
         whereItIs: 'Docs / Guides / Rate Limits and Retries',
         whyItMatters:
           'Clients retry immediately in tight loops instead of reading the Retry-After header.',
         howToFix:
           'Add a short Retry-After header snippet and recommended exponential delay pattern.',
+        preventionNote:
+          'Standardized API guide templates ensure every rate-limit section ships with copy-ready retry helpers.',
         aiSummary:
-          'Adding a five-line retry helper prevents client scripts from hammering the endpoint during bursts.',
+          'Adding a short retry helper prevents client scripts from hammering the endpoint during bursts.',
       },
     ],
     secondaryRows: {
@@ -1606,7 +1660,7 @@ export const SAMPLES: SampleConfig[] = [
         {label: 'New User Quickstart', detail: 'Auth header snippet update needed', status: 'Attention'},
         {label: 'Team Member Invites', detail: 'Uppercase email validation blocker', status: 'Delayed'},
         {label: 'Webhook Verification', detail: 'Raw body middleware note missing', status: 'Attention'},
-        {label: 'Billing & Plan Upgrade', detail: 'Flows tested cleanly end to end', status: 'On Track'},
+        {label: 'Signup & Plan Selection', detail: 'Flows tested cleanly end to end', status: 'On Track'},
       ],
     },
   },
@@ -1617,11 +1671,12 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Wholesaler / Distributor Dashboard',
     businessType: 'Wholesale Inventory and Fulfillment Operations',
     brandName: 'Prime Supply Dashboard',
-    tagline: 'Inventory, Orders, and Supplier Tracking for {CITY} Distribution',
+    tagline: 'Stock & Fulfillment Ops ({CITY})',
+    aiAgentJob: 'Filter findings by High/Medium/Low & search; explain stock/order risks on click',
     primaryColor: '#1E3A8A',
-    secondaryColor: '#0EA5E9',
+    secondaryColor: '#0284C7',
     accentLightBg: '#F0F9FF',
-    heroHeadline: 'Stock, orders, and deliveries in one view.',
+    heroHeadline: 'Track stock, orders, and delays clearly.',
     heroSubheadline:
       'Monitor low-stock warehouse alerts, delayed wholesale shipments, and supplier lead times across {CITY} routes in a single operational view.',
     heroVisualKind: 'retail',
@@ -1630,7 +1685,7 @@ export const SAMPLES: SampleConfig[] = [
     reviews: [],
     faqQuickAnswers: {
       price:
-        'Click Ask AI on any low-stock or late-order row to review reorder suggestions and delivery follow-up steps.',
+        'Click any watchlist or delay row to inspect root cause, reorder steps, and automated alert prevention.',
       timing:
         'Warehouse stock counts and route dispatch alerts update ahead of daily truck loading.',
       area: 'Covers central warehouse bays and regional wholesale delivery routes around {CITY}.',
@@ -1640,90 +1695,110 @@ export const SAMPLES: SampleConfig[] = [
       'Wholesale distribution control view built for warehouse managers and supply teams.',
     ownerOneLiner:
       'Gives distributors instant visibility into low stock, late deliveries, and automated reorder actions.',
+    auditChecks: [
+      'Low-Stock Watchlist',
+      'Order Delay Tracker',
+      'Catalog Completeness',
+      'Customer Order Flow',
+      'Dispatch Queue',
+      'Supplier Lead-Time Check',
+    ],
     auditSections: [
-      'Low stock alerts',
-      'Late orders list',
-      'Order tracking',
-      'Supplier list',
+      'Low-Stock Watchlist',
+      'Order Delay Tracker',
+      'Dispatch Queue',
+      'Supplier Lead-Time Check',
     ],
     auditSummaryText:
-      'Track active fulfillment exceptions across warehouse bins and delivery routes. Filter by High, Medium, or Low priority, search by SKU or route, and click Ask AI for reorder or dispatch actions.',
+      'Track active fulfillment exceptions across warehouse bins and delivery routes. Filter by High, Medium, or Low priority, search by SKU or route, and click any row for reorder or dispatch guidance.',
     findings: [
       {
         id: 'WS-301',
         severity: 'High',
-        category: 'Low Stock',
+        category: 'Low-Stock Watchlist',
         whatIsWrong: 'Heavy-duty shipping cartons below minimum warehouse reorder threshold.',
-        whereItIs: 'Bay A-14, Corrugated Carton 18x14x12 (SKU-BOX-18)',
+        whereItIs: 'Bay A-14, Corrugated Carton (SKU-BOX-18)',
         whyItMatters:
           'Packing lines stall when standard box sizes run out mid-shift.',
         howToFix:
           'Trigger purchase order with primary packaging supplier for next-morning dock delivery.',
+        preventionNote:
+          'Automated reorder triggers draft a supplier PO whenever bin counts cross the safety buffer.',
         aiSummary:
           'Recommended action: Issue a priority replenishment order with Midwest Packaging Supply today so morning packing shifts are not interrupted.',
       },
       {
         id: 'WS-302',
         severity: 'High',
-        category: 'Late Order',
+        category: 'Order Delay Tracker',
         whatIsWrong: 'Route 4 wholesale pallet shipment missed scheduled morning dock departure.',
         whereItIs: 'Order #ORD-8824, North {CITY} Commercial Route',
         whyItMatters:
           'Receiving docks at retail accounts close early afternoon, risking a full-day delivery delay.',
         howToFix:
           'Reassign pallet to afternoon express van and send updated ETA notice to the receiving manager.',
+        preventionNote:
+          'Dock departure timers alert dispatch automatically if a staged pallet misses scan-out.',
         aiSummary:
           'Order #ORD-8824 is staged at Loading Door 3 waiting on carrier pickup. Moving it to the afternoon van preserves same-day delivery before the buyer dock closes.',
       },
       {
         id: 'WS-303',
         severity: 'High',
-        category: 'Low Stock',
+        category: 'Low-Stock Watchlist',
         whatIsWrong: 'Food-grade nitrile gloves down to emergency reserve pallet.',
         whereItIs: 'Bay C-04, Disposable Gloves Case Pack (SKU-GLV-09)',
         whyItMatters:
           'Repeat restaurant and clinic accounts order this case pack weekly.',
         howToFix:
           'Split reorder between backup regional distributor and standing weekly supplier.',
+        preventionNote:
+          'Standing account demand forecasting reserves weekly case allocations ahead of supplier cutoffs.',
         aiSummary:
-          'Lead time from the primary supplier is four days. Placing a bridge order with your secondary regional supplier covers standing weekly customer accounts.',
+          'Lead time from the primary supplier is several days. Placing a bridge order with your secondary regional supplier covers standing weekly customer accounts.',
       },
       {
         id: 'WS-304',
         severity: 'Medium',
-        category: 'Late Order',
+        category: 'Supplier Lead-Time Check',
         whatIsWrong: 'Supplier inbound shipment delayed at regional freight hub.',
         whereItIs: 'Inbound PO-419, Harbor Paper Products',
         whyItMatters:
-          'Two pending customer backorders depend on this inbound pallet.',
+          'Pending customer backorders depend on this inbound pallet.',
         howToFix:
           'Hold partial fulfillment notice for affected accounts and offer split shipment on in-stock items.',
+        preventionNote:
+          'Carrier delay alerts trigger proactive customer split-ship notifications before promised ship dates.',
         aiSummary:
-          'PO-419 is held at the regional hub. Notifying the two affected customers with an automatic split-ship option prevents order cancellations.',
+          'PO-419 is held at the regional hub. Notifying affected customers with an automatic split-ship option prevents order cancellations.',
       },
       {
         id: 'WS-305',
         severity: 'Medium',
-        category: 'Order Tracking',
+        category: 'Dispatch Queue',
         whatIsWrong: 'Delivery signature scan missing from completed drop-off.',
         whereItIs: 'Order #ORD-8791, Central {CITY} Kitchen Supply',
         whyItMatters:
           'Invoice reconciliation waits until proof of delivery is attached.',
         howToFix:
           'Request driver photo confirmation upload before end-of-shift route closeout.',
+        preventionNote:
+          'Route closeout rules require a proof-of-delivery photo or signature scan before marking a stop complete.',
         aiSummary:
           'The route driver completed the stop, but the tablet did not sync the signature image. Prompting a quick photo sync closes out the order record.',
       },
       {
         id: 'WS-306',
         severity: 'Low',
-        category: 'Supplier Review',
+        category: 'Catalog Completeness',
         whatIsWrong: 'Backup cold-pack supplier contact sheet needs quarterly lead-time check.',
         whereItIs: 'Supplier Directory, Insulated Cold Packs',
         whyItMatters:
           'Verified lead times prevent last-minute scrambling during warm weather spikes.',
         howToFix:
           'Confirm updated lead times and minimum order rules with supplier rep this week.',
+        preventionNote:
+          'Quarterly supplier check-in reminders keep backup lead times accurate inside reorder workflows.',
         aiSummary:
           'Routine directory review: verifying seasonal lead times keeps automated reorder suggestions accurate.',
       },

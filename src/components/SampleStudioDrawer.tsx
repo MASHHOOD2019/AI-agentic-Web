@@ -25,13 +25,13 @@ export function SampleStudioDrawer({
   onEnablePitchMode,
 }: SampleStudioDrawerProps) {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'link' | 'brief' | null>(null);
 
   if (pitchMode) {
     return null;
   }
 
-  const handleCopyLink = async () => {
+  const buildShareUrl = () => {
     const url = new URL(window.location.href);
     url.searchParams.set('cat', activeSample.id);
     url.searchParams.set('city', city);
@@ -41,13 +41,32 @@ export function SampleStudioDrawer({
     } else {
       url.searchParams.delete('brand');
     }
+    return url.toString();
+  };
 
+  const handleCopyLink = async () => {
     try {
-      await navigator.clipboard.writeText(url.toString());
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(buildShareUrl());
+      setCopied('link');
+      setTimeout(() => setCopied(null), 2000);
     } catch {
-      setCopied(false);
+      setCopied(null);
+    }
+  };
+
+  const handleCopyPitchBrief = async () => {
+    const brief = [
+      `Sample Category: ${activeSample.category} (${activeSample.brandName} in ${city})`,
+      `What changes for the owner: ${activeSample.ownerOneLiner}`,
+      `AI Agent Role: ${activeSample.aiAgentJob}`,
+      `Live Sample Link: ${buildShareUrl()}`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(brief);
+      setCopied('brief');
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      setCopied(null);
     }
   };
 
@@ -96,14 +115,24 @@ export function SampleStudioDrawer({
             </div>
 
             <div className="flex-1 overflow-y-auto p-5 space-y-6">
-              {/* Owner 1-Line Summary */}
-              <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5">
-                <p className="text-[11px] font-semibold text-slate-500 mb-1">
-                  What changes for the owner
-                </p>
-                <p className="text-xs text-slate-800 leading-relaxed">
-                  {activeSample.ownerOneLiner}
-                </p>
+              {/* Owner 1-Line Summary + AI Agent Job */}
+              <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+                <div>
+                  <p className="text-[11px] font-semibold text-slate-500 mb-0.5">
+                    What changes for the owner
+                  </p>
+                  <p className="text-xs text-slate-800 leading-relaxed">
+                    {activeSample.ownerOneLiner}
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-slate-200">
+                  <p className="text-[11px] font-semibold text-slate-500 mb-0.5">
+                    Primary AI agent role
+                  </p>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    {activeSample.aiAgentJob}
+                  </p>
+                </div>
               </div>
 
               {/* City Selector */}
@@ -211,14 +240,24 @@ export function SampleStudioDrawer({
 
             {/* Footer Actions */}
             <div className="p-4 border-t border-slate-200 bg-slate-50 space-y-2">
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                className="w-full h-10 px-4 rounded-lg bg-slate-900 text-white text-xs font-semibold flex items-center justify-center gap-2 hover:bg-slate-800 cursor-pointer"
-              >
-                {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Pitch link copied' : 'Copy Shareable Pitch Link'}</span>
-              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className="h-10 px-3 rounded-lg bg-slate-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-800 cursor-pointer"
+                >
+                  {copied === 'link' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copied === 'link' ? 'Link copied' : 'Copy Pitch Link'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyPitchBrief}
+                  className="h-10 px-3 rounded-lg bg-white text-slate-800 border border-slate-300 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-100 cursor-pointer"
+                >
+                  {copied === 'brief' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copied === 'brief' ? 'Brief copied' : 'Copy Pitch Brief'}</span>
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => {

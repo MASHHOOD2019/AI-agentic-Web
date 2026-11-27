@@ -73,7 +73,7 @@ export function Header({
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Demo: 555-000-0000</span>
+              <span>Call 555-000-0000 (Demo)</span>
             </button>
             <button
               type="button"
@@ -95,7 +95,7 @@ export function Header({
           className="flex-1 h-10 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-800 border border-slate-300 rounded-lg bg-white active:bg-slate-50 whitespace-nowrap"
         >
           <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Call Demo</span>
+          <span>Call (Demo)</span>
         </button>
         <button
           type="button"
