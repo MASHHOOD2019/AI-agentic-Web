@@ -1,0 +1,6 @@
+{
+  "name": "Universal Sample Booking & AI Agent",
+  "description": "Conversion-ready universal business website and audit dashboard demo with interactive instant quote, booking flow, and AI booking assistant across 15 categories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
