@@ -26,6 +26,7 @@ export interface ServiceItem {
   id: string;
   title: string;
   benefit: string;
+  automationTag: string;
   icon: ServiceIconKey;
   jobHint: string;
 }
@@ -45,6 +46,7 @@ export interface AuditFinding {
   whereItIs: string;
   whyItMatters: string;
   howToFix: string;
+  agentAction: string;
   preventionNote: string;
   codeSnippet?: string;
   aiSummary: string;
@@ -56,6 +58,14 @@ export interface DashboardPanelRow {
   status: 'Attention' | 'Delayed' | 'On Track';
 }
 
+export interface AutomationSimulation {
+  sampleInput: string;
+  triageSummary: string;
+  slotMatchSummary: string;
+  reminderSummary: string;
+  handoffSummary: string;
+}
+
 export interface SampleConfig {
   id: string;
   number: number;
@@ -65,6 +75,7 @@ export interface SampleConfig {
   brandName: string;
   tagline: string;
   aiAgentJob: string;
+  agenticAutomations: string;
   primaryColor: string;
   secondaryColor: string;
   accentLightBg: string;
@@ -74,6 +85,7 @@ export interface SampleConfig {
   heroVisualKind: 'photo' | 'auto' | 'fitness' | 'legal' | 'retail' | 'ecommerce';
   todaySlots: string[];
   services: ServiceItem[];
+  simulation: AutomationSimulation;
   reviews: string[];
   faqQuickAnswers: {
     price: string;
@@ -106,6 +118,7 @@ export interface ChatMessage {
   id: string;
   sender: 'agent' | 'user';
   text: string;
+  stepBadge?: string;
   quickReplies?: string[];
   timestamp: string;
 }

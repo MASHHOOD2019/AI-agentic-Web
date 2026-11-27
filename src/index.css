@@ -5,10 +5,10 @@
     --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --ios-curve: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
-    scroll-behavior: smooth;
     font-family: var(--font-body);
   }
 
@@ -30,8 +30,21 @@
   font-variant-numeric: tabular-nums;
 }
 
+.ios-transition {
+  transition-property: transform, opacity, background-color, border-color, color;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ios-curve);
+}
+
+.ios-press:active {
+  transform: scale(0.97);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .ios-transition {
+    transition-duration: 0ms;
+  }
+  .ios-press:active {
+    transform: none;
   }
 }

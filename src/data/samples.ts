@@ -40,13 +40,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Plumbing, HVAC, Electrical, and Cleaning',
     brandName: 'Prime Home Services',
     tagline: 'Trusted {CITY} Home Repairs',
-    aiAgentJob: 'Capture urgent/routine jobs, estimate quote flow, book slots, send reminders',
+    aiAgentJob:
+      'Agent scores emergency vs. routine jobs, matches local slots, drafts quote prep & runs reminder automation',
+    agenticAutomations:
+      'Urgency triage, local zone slot matching, quote-range prep, and automated pre-visit reminders',
     primaryColor: '#1D4ED8',
     secondaryColor: '#F97316',
     accentLightBg: '#EFF6FF',
     heroHeadline: 'Booked in 60 seconds, after hours.',
     heroSubheadline:
-      'Reliable plumbing, cooling, heating, electrical, and cleaning services across {CITY}. Pick your slot online and lock in fast help without waiting on hold.',
+      'Reliable plumbing, cooling, heating, electrical, and cleaning across {CITY}. Our built-in AI agent qualifies your request, matches open slots, and schedules reminders 24/7.',
     heroImage: '/src/assets/images/hero_home_services_1795797273795.jpg',
     heroVisualKind: 'photo',
     todaySlots: ['Today, 1:30 PM', 'Today, 4:00 PM', 'Tomorrow, 9:00 AM'],
@@ -55,6 +58,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'plumbing',
         title: 'Plumbing Repair',
         benefit: 'Fast leak, pipe, and fixture repairs completed neatly on the first visit.',
+        automationTag: 'AI triage flags active leaks for priority dispatch',
         icon: 'wrench',
         jobHint: 'Leaking pipe under kitchen sink or running toilet.',
       },
@@ -62,6 +66,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'ac-repair',
         title: 'AC Repair and Install',
         benefit: 'Keep your home cool with same-day diagnostics and system tune-ups.',
+        automationTag: 'Auto-matches HVAC crew by zone & urgency',
         icon: 'thermometer',
         jobHint: 'AC blowing warm air or thermostat not responding.',
       },
@@ -69,6 +74,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'heating-repair',
         title: 'Heating Repair',
         benefit: 'Safe furnace and heat pump inspections before cold nights arrive.',
+        automationTag: 'Pre-visit system check notes prepared for tech',
         icon: 'shield',
         jobHint: 'Heater making noise or not turning on.',
       },
@@ -76,6 +82,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'electrical',
         title: 'Electrical Repair',
         benefit: 'Panel checks, outlet replacements, and safe lighting installations.',
+        automationTag: 'Safety-priority screening routes urgent breaker issues',
         icon: 'zap',
         jobHint: 'Tripping breaker or flickering hallway lights.',
       },
@@ -83,6 +90,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'drain-cleaning',
         title: 'Drain Cleaning',
         benefit: 'Clear slow kitchen, bath, and main line clogs without harsh chemicals.',
+        automationTag: 'Instant slot matching + pre-arrival text reminder',
         icon: 'droplet',
         jobHint: 'Slow shower drain or backed-up kitchen sink.',
       },
@@ -90,47 +98,60 @@ export const SAMPLES: SampleConfig[] = [
         id: 'home-cleaning',
         title: 'Home Cleaning',
         benefit: 'Deep kitchen, bath, and move-out cleaning scheduled on your terms.',
+        automationTag: 'Automated scope checklist & follow-up nudge',
         icon: 'sparkles',
         jobHint: 'Full home deep clean or move-out refresh.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Kitchen pipe is dripping fast under the sink in Downtown {CITY}, can someone come today?"',
+      triageSummary:
+        'Detected Plumbing Repair · Priority: Urgent active leak · Location matched: Downtown {CITY}.',
+      slotMatchSummary:
+        'Matched next open technician window (Today, 1:30 PM) and prepared preliminary quote-range intake.',
+      reminderSummary:
+        'Confirmation notice queued immediately; pre-visit reminder scheduled and auto-stops on reschedule.',
+      handoffSummary:
+        'Structured dispatch brief created with issue notes and sent for technician approval.',
+    },
     reviews: [
-      'Booked a leak repair at 9pm on a Sunday and got a confirmed morning slot right away. The technician arrived on time and fixed it cleanly.',
-      'No phone tag or waiting around all day. I picked a two-hour window online, got a reminder, and the AC was cooling again the same afternoon.',
-      'Clear communication from start to finish. I knew when the crew was on the way and received a clear quote range before any work started.',
+      'Booked a leak repair at 9pm on a Sunday and the AI assistant locked a morning slot in seconds. The technician arrived on time with full notes.',
+      'No phone tag or waiting around all day. I picked a two-hour window online, got an automatic reminder, and the AC was cooling the same afternoon.',
+      'Clear communication from start to finish. I knew when the crew was arriving and received a clear quote check before any work started.',
     ],
     faqQuickAnswers: {
       price:
-        'We provide an upfront quote range after checking your job details before any work starts. Share what you need and we can lock a slot.',
+        'We provide a personalized quote range after checking your job details before any work starts. Share what you need and we can lock a slot.',
       timing:
-        'Same-day and next-day slots run Monday to Saturday from 8am to 6pm, and online AI intake stays active 24/7.',
+        'Same-day and next-day slots run Monday to Saturday from 8am to 6pm, and our AI intake stays active 24/7.',
       area: 'We serve homes and small offices across {CITY} and nearby neighborhoods. Tell me your area and I will check coverage.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'Same-day and next-day appointments are available across {CITY}. Urgent leaks and cooling issues receive priority dispatch windows.',
+          'The AI assistant replies in seconds 24/7 to qualify your job and match open slots. Our {CITY} dispatch team confirms details promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
         answer:
-          'Answer three quick questions online to preview your estimate flow. Your technician confirms exact scope on site before starting any work.',
+          'Answer three quick questions online to preview your estimate range flow. Your technician confirms exact scope on site before starting work.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. Online booking and our AI assistant capture requests 24/7, including evenings and weekends, while crews run Monday to Saturday.',
+          'Evenings and weekends, the agent captures job urgency, checks {CITY} zone coverage, locks an open morning slot, and prepares a crew brief.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
-          'You can change your appointment window or update job notes anytime from your confirmation notice or right inside the chat.',
+          'Update your time window or job notes anytime inside the chat assistant or via your confirmation notice without extra fees.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. Every technician is background-checked, licensed for their trade, and covered by full residential liability insurance.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -139,9 +160,9 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     contactSummary:
-      'Dependable home repair and maintenance across {CITY} with instant online scheduling.',
+      'Dependable home repair and maintenance across {CITY} powered by 24/7 AI intake and instant scheduling.',
     ownerOneLiner:
-      'Captures missed after-hours calls and turns website visitors into confirmed home service visits automatically.',
+      'Captures missed after-hours calls, scores job urgency, and turns visitors into confirmed visits automatically.',
   },
   {
     id: 'dental-clinic',
@@ -151,13 +172,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Dental and Medical Clinic',
     brandName: 'BrightCare Clinic',
     tagline: 'Gentle {CITY} Dental Care',
-    aiAgentJob: 'Book visits, answer hours/insurance FAQs, send reminders',
+    aiAgentJob:
+      'Agent triages urgency & insurance questions, matches open slots, runs auto-reminders & intake prep',
+    agenticAutomations:
+      'Symptom urgency triage, chair-slot matching, intake prep checklists, and automated reminders',
     primaryColor: '#0F766E',
     secondaryColor: '#0284C7',
     accentLightBg: '#F0FDFA',
     heroHeadline: 'Book your visit in 60 seconds.',
     heroSubheadline:
-      'Modern dental checkups, emergency relief, and family care in {CITY}. Choose your preferred time online with zero phone hold times.',
+      'Modern dental checkups, emergency relief, and family care in {CITY}. Our AI assistant triages urgent care, answers questions, and reserves open slots 24/7.',
     heroImage: '/src/assets/images/hero_dental_clinic_1795797274286.jpg',
     heroVisualKind: 'photo',
     todaySlots: ['Today, 11:00 AM', 'Today, 3:15 PM', 'Tomorrow, 8:30 AM'],
@@ -166,6 +190,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'checkup-cleaning',
         title: 'Checkup and Cleaning',
         benefit: 'Thorough exam, gentle polishing, and preventive care in one visit.',
+        automationTag: 'Automated 6-month recall & pre-visit intake prep',
         icon: 'heart',
         jobHint: 'Routine six-month dental exam and cleaning.',
       },
@@ -173,6 +198,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'tooth-pain',
         title: 'Tooth Pain and Emergency',
         benefit: 'Same-day relief slots reserved for sudden toothaches or chipped teeth.',
+        automationTag: 'AI urgency check unlocks reserved emergency slots',
         icon: 'clock',
         jobHint: 'Sharp tooth pain or broken filling needing urgent care.',
       },
@@ -180,6 +206,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'whitening',
         title: 'Whitening',
         benefit: 'Safe in-clinic brightening tailored to minimize tooth sensitivity.',
+        automationTag: 'Sensitivity pre-check & shade-consult scheduling',
         icon: 'sparkles',
         jobHint: 'In-office whitening consultation.',
       },
@@ -187,6 +214,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'fillings',
         title: 'Fillings',
         benefit: 'Natural tooth-colored restorations completed comfortably and quickly.',
+        automationTag: 'Matches treatment length to open chair windows',
         icon: 'shield',
         jobHint: 'Cavity check or replacement of an old filling.',
       },
@@ -194,6 +222,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'kids-checkup',
         title: 'Kids Checkup',
         benefit: 'Calm, friendly visits built around keeping children comfortable.',
+        automationTag: 'Pairs back-to-back family slots automatically',
         icon: 'calendar',
         jobHint: 'First visit or school dental checkup for a child.',
       },
@@ -201,47 +230,60 @@ export const SAMPLES: SampleConfig[] = [
         id: 'implants-consult',
         title: 'Implants Consult',
         benefit: 'Clear treatment options and imaging review with zero pressure.',
+        automationTag: 'Prepares consultation checklist & human handoff',
         icon: 'search',
         jobHint: 'Consultation to discuss replacing a missing tooth.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Woke up with sharp tooth pain on my back molar near {CITY}, can I get seen today?"',
+      triageSummary:
+        'Detected Tooth Pain and Emergency · Urgency: High · Flagged for same-day exam window.',
+      slotMatchSummary:
+        'Matched open relief slot (Today, 11:00 AM) and prepared new-patient intake checklist.',
+      reminderSummary:
+        'Confirmation note queued with clinic arrival prep; automated reminder set ahead of visit.',
+      handoffSummary:
+        'Front-desk brief prepared with symptom notes for dentist review before arrival.',
+    },
     reviews: [
-      'I booked an emergency toothache visit late at night and walked in at 8:30 the next morning. The whole visit felt calm and organized.',
-      'Scheduling for my kids used to mean three phone calls. Here I picked two back-to-back afternoon slots in less than a minute.',
-      'Everything was explained clearly before my cleaning started, and the reminder kept me right on schedule.',
+      'I messaged about a sudden toothache late at night and locked an 8:30 morning slot immediately. The clinic already had my notes ready.',
+      'Scheduling for my kids used to mean three phone calls. Here the assistant paired two afternoon slots in less than a minute.',
+      'Everything was explained clearly before my cleaning started, and the automated reminder kept me right on schedule.',
     ],
     faqQuickAnswers: {
       price:
         'We share a clear quote range once we know the type of visit and your coverage details. Tell me which service you need to check options.',
       timing:
-        'Same-day emergency slots and routine visits are open Monday to Saturday, 8am to 6pm. Online booking stays active 24/7.',
+        'Same-day emergency slots and routine visits run Monday to Saturday, 8am to 6pm, with 24/7 AI booking.',
       area: 'Our clinic welcomes patients from across {CITY} and surrounding neighborhoods. Share your area to check travel convenience.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'We hold daily openings for urgent tooth pain and offer routine checkups within days across {CITY}.',
+          'Our AI assistant answers instantly 24/7 to triage urgent pain or routine visits. Clinic staff confirm final slot details promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
         answer:
-          'Select your visit type in our quick tool to preview estimate options. Your dentist reviews exact treatment details with you before care begins.',
+          'Select your visit type in our quick tool to preview estimate options. Your dentist reviews exact treatment details before care begins.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. Patients can request urgent or routine appointments online 24/7 while clinic hours run Monday to Saturday, 8am to 6pm.',
+          'After hours, the assistant screens symptom urgency, checks open next-morning chairs, and queues an intake brief for the front desk.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
-          'Update your booking anytime from your confirmation notice or message our assistant to move your slot.',
+          'Update your appointment anytime from your confirmation notice or inside the chat assistant.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. All clinicians hold active state dental licenses, full malpractice coverage, and follow strict clinical hygiene protocols.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -250,9 +292,9 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     contactSummary:
-      'Patient-first dental and family clinic in {CITY} with instant online scheduling.',
+      'Patient-first dental and family clinic in {CITY} with 24/7 AI intake and fast scheduling.',
     ownerOneLiner:
-      'Fills open chair time and converts late-night patient searches into confirmed clinic visits.',
+      'Fills open chair time and turns late-night urgent searches into triaged, confirmed clinic visits.',
   },
   {
     id: 'real-estate-agency',
@@ -262,13 +304,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Residential and Commercial Real Estate Agency',
     brandName: 'Prime Homes Agency',
     tagline: 'Trusted {CITY} Property Advisors',
-    aiAgentJob: 'Qualify buyers/renters, book viewings, answer area/process FAQs',
+    aiAgentJob:
+      'Agent qualifies buyer/seller criteria, matches listings, schedules viewings & triggers follow-up sequences',
+    agenticAutomations:
+      'Buyer/seller intent scoring, neighborhood matching, viewing calendar sync, and follow-up sequences',
     primaryColor: '#1E3A8A',
     secondaryColor: '#D97706',
     accentLightBg: '#EFF6FF',
     heroHeadline: 'Find your home. Book a viewing today.',
     heroSubheadline:
-      'Guided home buying, selling, and private property tours in {CITY}. Schedule a viewing or valuation online in seconds with a local advisor.',
+      'Guided buying, selling, and private tours in {CITY}. Our AI agent qualifies criteria, matches neighborhoods, and books viewing slots 24/7.',
     heroImage: '/src/assets/images/hero_real_estate_home_1795797274827.jpg',
     heroVisualKind: 'photo',
     todaySlots: ['Today, 2:00 PM', 'Today, 5:00 PM', 'Tomorrow, 10:30 AM'],
@@ -276,7 +321,8 @@ export const SAMPLES: SampleConfig[] = [
       {
         id: 'buy-home',
         title: 'Buy a Home',
-        benefit: 'Matched property tours tailored to your neighborhood and budget goals.',
+        benefit: 'Matched property tours tailored to your neighborhood and timeline goals.',
+        automationTag: 'AI qualifies criteria & matches local neighborhoods',
         icon: 'home',
         jobHint: 'Looking for a 3-bedroom home near good schools.',
       },
@@ -284,6 +330,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'sell-home',
         title: 'Sell a Home',
         benefit: 'Clear pricing strategy, staging guidance, and qualified buyer tours.',
+        automationTag: 'Automated seller intake & walkthrough scheduling',
         icon: 'key',
         jobHint: 'Planning to list a single-family home this season.',
       },
@@ -291,6 +338,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'rent-home',
         title: 'Rent a Home',
         benefit: 'Fast viewing coordination for move-in ready houses and apartments.',
+        automationTag: 'Instant move-in timeline & pet-policy screening',
         icon: 'calendar',
         jobHint: 'Need a pet-friendly rental starting next month.',
       },
@@ -298,6 +346,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'home-valuation',
         title: 'Home Valuation',
         benefit: 'Local comparable analysis based on recent sales on your street.',
+        automationTag: 'Collects property details for agent comp prep',
         icon: 'search',
         jobHint: 'Want an updated valuation for my current property.',
       },
@@ -305,6 +354,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'viewing-booking',
         title: 'Viewing Booking',
         benefit: 'Lock private in-person or live video walkthrough slots immediately.',
+        automationTag: 'Automated viewing reminders & route coordination',
         icon: 'clock',
         jobHint: 'Schedule a private walkthrough for this weekend.',
       },
@@ -312,27 +362,40 @@ export const SAMPLES: SampleConfig[] = [
         id: 'mortgage-guidance',
         title: 'Mortgage Guidance',
         benefit: 'Clear pre-approval checklist and introductions to local lenders.',
+        automationTag: 'Prepares buyer readiness brief & lender handoff',
         icon: 'briefcase',
         jobHint: 'First-time buyer seeking mortgage step guidance.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Moving to {CITY} next month, need a 3-bedroom home viewing this Friday afternoon."',
+      triageSummary:
+        'Detected Buy a Home + Viewing Booking · Timeline: Next month · Zone: {CITY} residential.',
+      slotMatchSummary:
+        'Matched advisor availability (Today, 2:00 PM / Friday slot) and prepared neighborhood brief.',
+      reminderSummary:
+        'Tour confirmation queued; day-before reminder and check-in sequence scheduled automatically.',
+      handoffSummary:
+        'Qualified buyer profile routed to local advisor with preferred neighborhoods attached.',
+    },
     reviews: [
-      'We booked three neighborhood viewings on a Friday night and had a full Saturday tour schedule confirmed before breakfast.',
-      'Getting a local valuation was simple and pressure-free. Our advisor answered every question clearly without endless follow-up spam.',
-      'Scheduling a private walkthrough took three taps on my phone. The reminders kept everyone coordinated right up to closing.',
+      'We booked three neighborhood viewings on a Friday night and had a full tour schedule ready before breakfast.',
+      'Getting a local valuation was simple and pressure-free. The AI collected our home details before our advisor even called.',
+      'Scheduling a private walkthrough took three taps on my phone. Automatic reminders kept everyone coordinated.',
     ],
     faqQuickAnswers: {
       price:
         'Buyer consultations and home valuations come with clear terms explained upfront before any agreement. Ask about your goal to book a slot.',
       timing:
-        'Private property viewings run Monday to Saturday from 8am to 6pm, and you can reserve tour times online 24/7.',
+        'Private property viewings run Monday to Saturday from 8am to 6pm, and AI viewing capture works 24/7.',
       area: 'Our agents cover neighborhoods throughout {CITY}. Let me know which area you are exploring.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'We arrange same-day or next-day private viewings and seller walkthroughs across {CITY}.',
+          'The AI assistant responds instantly 24/7 to capture your search criteria and match viewing times. Advisors confirm routes promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
@@ -340,19 +403,19 @@ export const SAMPLES: SampleConfig[] = [
           'Tell us whether you are buying, selling, or requesting a valuation and we prepare a clear service scope during your consult.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. Our online booking calendar and AI assistant answer listing questions and reserve viewing times 24/7.',
+          'Late-night inquiries are qualified automatically by timeline, area, and property type so an advisor wakes up to a booked tour.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
           'Use your confirmation notice or message the assistant anytime to shift your viewing window or add properties.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. Every advisor is a licensed real estate professional operating under full brokerage compliance and insurance.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -361,9 +424,9 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     contactSummary:
-      'Local property advisors serving buyers, sellers, and renters across {CITY}.',
+      'Local property advisors serving buyers, sellers, and renters across {CITY} with 24/7 AI qualification.',
     ownerOneLiner:
-      'Captures high-intent property inquiries after hours and schedules qualified viewings automatically.',
+      'Qualifies high-intent buyers and sellers after hours and converts inquiries into scheduled property viewings.',
   },
   {
     id: 'big-retailer',
@@ -373,13 +436,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Neighborhood Supermarket and General Retailer',
     brandName: 'Prime Mart',
     tagline: 'Fresh {CITY} Retail & Pickup',
-    aiAgentJob: 'Help locate items, check pickup/delivery flow, answer store FAQs',
+    aiAgentJob:
+      'Agent resolves item/stock/order/return queries, routes fulfillment checks & escalates exceptions',
+    agenticAutomations:
+      'Stock lookup simulation, pickup bay reservation, order exception routing, and delivery alerts',
     primaryColor: '#166534',
     secondaryColor: '#EA580C',
     accentLightBg: '#F0FDF4',
     heroHeadline: 'Shop, order, and get it today.',
     heroSubheadline:
-      'Fresh produce, pantry staples, and household goods ready for fast pickup or same-day delivery across {CITY}. Reserve your slot in seconds.',
+      'Fresh produce, pantry staples, and household goods across {CITY}. Our AI assistant resolves stock questions, reserves pickup bays, and routes delivery requests 24/7.',
     heroVisualKind: 'retail',
     todaySlots: ['Pickup Today, 1:00 PM', 'Delivery Today, 4:00 PM', 'Pickup Tomorrow, 9:00 AM'],
     services: [
@@ -387,6 +453,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'same-day-delivery',
         title: 'Same-Day Delivery',
         benefit: 'Doorstep delivery windows scheduled around your workday.',
+        automationTag: 'AI matches delivery slots & sends arrival alerts',
         icon: 'truck',
         jobHint: 'Weekly grocery delivery for a family household.',
       },
@@ -394,6 +461,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'in-store-pickup',
         title: 'In-Store Pickup',
         benefit: 'Order ahead and pull up to dedicated curbside pickup bays.',
+        automationTag: 'Curbside bay scheduling & ready-to-load prompts',
         icon: 'shopping-bag',
         jobHint: 'Curbside pickup order ready before dinner.',
       },
@@ -401,6 +469,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'weekly-deals',
         title: 'Weekly Deals',
         benefit: 'Seasonal bundles on pantry essentials, snacks, and household goods.',
+        automationTag: 'Matches shopper needs to active store bundles',
         icon: 'tag',
         jobHint: 'Looking for current bundle specials and family packs.',
       },
@@ -408,6 +477,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'fresh-produce',
         title: 'Fresh Produce',
         benefit: 'Hand-picked fruit, vegetables, and bakery items packed to order.',
+        automationTag: 'Logs ripeness/substitution notes for pickers',
         icon: 'sparkles',
         jobHint: 'Fresh produce box and bakery items.',
       },
@@ -415,6 +485,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'home-essentials',
         title: 'Home Essentials',
         benefit: 'Cleaning supplies, paper goods, and daily care stocked year-round.',
+        automationTag: 'Instant aisle & stock availability lookup',
         icon: 'home',
         jobHint: 'Household paper and cleaning supply restock.',
       },
@@ -422,27 +493,40 @@ export const SAMPLES: SampleConfig[] = [
         id: 'customer-help',
         title: 'Customer Help',
         benefit: 'Fast item checks, return support, and bulk order coordination.',
+        automationTag: 'Routes bulk orders & exceptions to store desk',
         icon: 'search',
         jobHint: 'Check aisle stock or arrange a bulk order.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Need curbside pickup for weekly produce and paper essentials around 4pm in {CITY}."',
+      triageSummary:
+        'Detected In-Store Pickup + Fresh Produce · Fulfillment priority: Same-day afternoon.',
+      slotMatchSummary:
+        'Matched curbside bay window (Today, 4:00 PM) and verified cold-chain packing notes.',
+      reminderSummary:
+        'Pickup readiness notification queued; automated check-in sent ahead of arrival.',
+      handoffSummary:
+        'Order summary routed to store picker queue with substitution preferences attached.',
+    },
     reviews: [
       'Reserved a curbside pickup window on my lunch break and my groceries were loaded into the trunk promptly.',
-      'I asked the chat assistant if a specific item was in stock before driving over, got an immediate answer, and saved a wasted trip.',
+      'I asked the AI assistant if an item was stocked before driving over, got an instant check, and booked pickup.',
       'Same-day delivery arrived right inside the afternoon window with fresh produce packed neatly.',
     ],
     faqQuickAnswers: {
       price:
         'Order estimates and delivery options are confirmed after reviewing your item list. Ask what you need and we can reserve a slot.',
       timing:
-        'Pickup and delivery windows run Monday to Saturday from 8am to 6pm, with 24/7 online slot booking.',
+        'Pickup and delivery windows run Monday to Saturday from 8am to 6pm, with 24/7 AI slot booking.',
       area: 'We deliver across {CITY} neighborhoods and offer curbside pickup at our central store.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'Same-day delivery and curbside pickup windows are open daily across {CITY}.',
+          'The AI assistant checks item options and pickup slots in seconds 24/7. Store pickers confirm fulfillment windows promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
@@ -450,19 +534,19 @@ export const SAMPLES: SampleConfig[] = [
           'Share which items or bulk order type you need and our team confirms availability and scope before dispatch.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. You can submit orders, check item options, and book next-morning delivery slots online 24/7.',
+          'Overnight orders and stock questions are captured cleanly and queued for first-wave morning picking.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
           'Use the chat assistant or your confirmation message to switch your pickup or delivery slot anytime.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. All food handling, cold-chain storage, and delivery operations follow full local health and safety compliance.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -473,7 +557,7 @@ export const SAMPLES: SampleConfig[] = [
     contactSummary:
       'Everyday groceries, fresh food, and fast neighborhood delivery across {CITY}.',
     ownerOneLiner:
-      'Turns stock questions into reserved pickup slots and same-day delivery orders around the clock.',
+      'Turns stock questions into reserved pickup bays and same-day delivery slots automatically.',
   },
   {
     id: 'restaurant-cafe',
@@ -483,13 +567,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Neighborhood Restaurant and Cafe',
     brandName: 'The Daily Table',
     tagline: 'Fresh {CITY} Kitchen & Tables',
-    aiAgentJob: 'Book tables, guide orders/catering, answer menu/hours questions',
+    aiAgentJob:
+      'Agent handles table/event inquiries, checks dietary/menu rules, logs orders & sends confirmation steps',
+    agenticAutomations:
+      'Dietary & seating rules check, table/catering triage, auto-confirmation, and event handoff',
     primaryColor: '#92400E',
     secondaryColor: '#B45309',
     accentLightBg: '#FFFBEB',
     heroHeadline: 'Order in 60 seconds. Table ready.',
     heroSubheadline:
-      'Warm neighborhood dining, quick takeaway, and group catering in {CITY}. Reserve your table or place a pickup request without calling during dinner rush.',
+      'Warm neighborhood dining, quick takeaway, and group catering in {CITY}. Our AI assistant checks seating and dietary notes and confirms bookings 24/7.',
     heroImage: '/src/assets/images/hero_restaurant_table_1795797274492.jpg',
     heroVisualKind: 'photo',
     todaySlots: ['Table Today, 12:30 PM', 'Table Today, 6:30 PM', 'Brunch Tomorrow, 10:00 AM'],
@@ -498,6 +585,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'dine-in',
         title: 'Dine-In Booking',
         benefit: 'Reserve your booth or patio table instantly with zero wait at the host stand.',
+        automationTag: 'Checks party size, seating zone & allergy notes',
         icon: 'utensils',
         jobHint: 'Dinner table for a group near the patio.',
       },
@@ -505,6 +593,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'takeaway',
         title: 'Takeaway Order',
         benefit: 'Freshly packed meals timed so they are hot when you walk in.',
+        automationTag: 'Syncs kitchen prep window to arrival time',
         icon: 'shopping-bag',
         jobHint: 'Lunch pickup ready right at noon.',
       },
@@ -512,6 +601,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'delivery',
         title: 'Delivery',
         benefit: 'Carefully packed local delivery directly from our kitchen.',
+        automationTag: 'Validates {CITY} drop zone & dispatch timing',
         icon: 'truck',
         jobHint: 'Family dinner delivered to our home.',
       },
@@ -519,6 +609,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'catering',
         title: 'Catering',
         benefit: 'Office lunches and event platters delivered on schedule.',
+        automationTag: 'Extracts headcount & dietary rules for chef brief',
         icon: 'briefcase',
         jobHint: 'Team lunch platters for an afternoon meeting.',
       },
@@ -526,6 +617,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'weekend-brunch',
         title: 'Weekend Brunch',
         benefit: 'Lock in popular morning coffee and brunch seating ahead of the crowd.',
+        automationTag: 'Automated waitlist & table-ready reminders',
         icon: 'clock',
         jobHint: 'Weekend morning brunch table request.',
       },
@@ -533,27 +625,40 @@ export const SAMPLES: SampleConfig[] = [
         id: 'private-events',
         title: 'Private Events',
         benefit: 'Dedicated dining room bookings for birthdays and team dinners.',
+        automationTag: 'Routes custom group menus to event manager',
         icon: 'calendar',
         jobHint: 'Evening private dining space for a celebration.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Dinner table for 6 tonight at 6:30 PM in {CITY}, one guest is gluten-free."',
+      triageSummary:
+        'Detected Dine-In Booking · Party: 6 guests · Dietary flag: Gluten-free prep noted.',
+      slotMatchSummary:
+        'Matched indoor/patio table availability (Today, 6:30 PM) and attached allergy rule check.',
+      reminderSummary:
+        'Table confirmation queued; polite arrival reminder scheduled ahead of seating time.',
+      handoffSummary:
+        'Host stand & kitchen note generated with party size and gluten-free flag.',
+    },
     reviews: [
       'Booked a table on a busy Friday evening in under a minute. Our seats were ready the moment we walked in.',
-      'Used the chat assistant to ask about nut-free brunch options and reserve a morning table. Fast, clear, and helpful.',
+      'Used the AI assistant to check gluten-free brunch options and reserve a morning table. Fast, clear, and helpful.',
       'Ordered office catering online without playing phone tag during lunch prep. Everything arrived hot and right on time.',
     ],
     faqQuickAnswers: {
       price:
         'Menu and catering quotes depend on party size and dishes selected. Share your group details and timing to get a clear estimate.',
       timing:
-        'Kitchen and dining bookings run Monday to Saturday, 8am to 6pm in this demo, with 24/7 online table requests.',
+        'Kitchen and dining bookings run Monday to Saturday, 8am to 6pm in this demo, with 24/7 AI table capture.',
       area: 'Our dining room is central to {CITY} and our delivery and catering vans serve surrounding neighborhoods.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'Tables and takeaway requests are confirmed within minutes, and local delivery runs throughout open kitchen hours in {CITY}.',
+          'The AI assistant answers menu, allergy, and table questions in seconds 24/7. Kitchen and host teams confirm group requests promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
@@ -561,19 +666,19 @@ export const SAMPLES: SampleConfig[] = [
           'For catering and private events, tell us your headcount and date to preview scope options right away.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. Guests can book tables, request catering, and ask allergy questions online 24/7 even when the kitchen is closed.',
+          'Late-night table bookings and next-day catering inquiries are logged automatically so nothing is missed during rush or closed hours.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
           'Update your table time or party size anytime via your confirmation reminder or inside the chat assistant.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. Our kitchen holds full municipal food safety certification and commercial liability coverage.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -584,7 +689,7 @@ export const SAMPLES: SampleConfig[] = [
     contactSummary:
       'Neighborhood kitchen in {CITY} for dine-in reservations, takeaway, and team catering.',
     ownerOneLiner:
-      'Stops missed dinner-rush calls by letting guests book tables and ask menu questions instantly.',
+      'Stops missed dinner-rush calls by letting an AI host book tables and log dietary notes 24/7.',
   },
   {
     id: 'law-finance',
@@ -594,13 +699,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Legal, Tax, and Financial Advisory Practice',
     brandName: 'ClearPath Legal and Finance',
     tagline: 'Trusted {CITY} Advisory Counsel',
-    aiAgentJob: 'Book consults, prep intake checklists, answer process/timing FAQs',
+    aiAgentJob:
+      'Agent screens matter type & urgency, collects document checklist, books consults & routes complex cases',
+    agenticAutomations:
+      'Matter triage, document checklist extraction, consult slot matching, and advisor handoff brief',
     primaryColor: '#1E293B',
     secondaryColor: '#475569',
     accentLightBg: '#F8FAFC',
     heroHeadline: 'Clear answers. Book a consult today.',
     heroSubheadline:
-      'Straightforward guidance on contracts, taxes, business setup, and personal planning in {CITY}. Book a confidential consult online in under a minute.',
+      'Straightforward counsel on contracts, taxes, business setup, and planning in {CITY}. Our AI intake screens your matter, prepares document checklists, and books consults 24/7.',
     heroVisualKind: 'legal',
     todaySlots: ['Today, 2:00 PM', 'Tomorrow, 10:00 AM', 'Tomorrow, 3:30 PM'],
     services: [
@@ -608,6 +716,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'free-consult',
         title: 'Free Consult',
         benefit: 'A focused intake call to map your options clearly.',
+        automationTag: 'AI structures intake facts before the call',
         icon: 'calendar',
         jobHint: 'Initial consult to review my situation and next steps.',
       },
@@ -615,6 +724,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'contracts',
         title: 'Contracts',
         benefit: 'Drafting and plain-language reviews for vendor, lease, and client agreements.',
+        automationTag: 'Collects agreement type & deadline urgency',
         icon: 'file-text',
         jobHint: 'Need a service contract or commercial lease reviewed.',
       },
@@ -622,6 +732,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'tax-help',
         title: 'Tax Help',
         benefit: 'Year-round tax planning, filings, and clean bookkeeping reviews.',
+        automationTag: 'Sends tailored tax-document prep checklist',
         icon: 'briefcase',
         jobHint: 'Quarterly tax planning and small business filing.',
       },
@@ -629,6 +740,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'business-setup',
         title: 'Business Setup',
         benefit: 'Entity formation, operating agreements, and compliance checklists.',
+        automationTag: 'Extracts state filing goals & partner structure',
         icon: 'shield',
         jobHint: 'Setting up an LLC and clean accounting structure.',
       },
@@ -636,6 +748,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'wills-family',
         title: 'Wills and Family',
         benefit: 'Structured estate plans, wills, and practical family documentation.',
+        automationTag: 'Prepares confidential family-plan intake summary',
         icon: 'heart',
         jobHint: 'Updating a family will and beneficiary documents.',
       },
@@ -643,27 +756,40 @@ export const SAMPLES: SampleConfig[] = [
         id: 'financial-planning',
         title: 'Financial Planning',
         benefit: 'Long-term cash flow, retirement, and risk planning built around your goals.',
+        automationTag: 'Scores goal horizon & routes to senior advisor',
         icon: 'search',
         jobHint: 'Personal retirement and cash flow planning session.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Need a commercial lease contract reviewed before Friday in {CITY}."',
+      triageSummary:
+        'Detected Contracts · Matter: Commercial lease review · Urgency: Deadline-driven.',
+      slotMatchSummary:
+        'Matched next open consult slot (Today, 2:00 PM) and prepared lease-review doc checklist.',
+      reminderSummary:
+        'Consult confirmation queued with document checklist reminder ahead of meeting.',
+      handoffSummary:
+        'Confidential intake brief routed to licensed advisor for human review and approval.',
+    },
     reviews: [
       'Booked an initial consult online late Tuesday evening and had a clear plan in hand by Wednesday afternoon.',
-      'No confusing jargon or weeks waiting for a callback. The assistant collected our background details before we even met.',
+      'No confusing jargon or weeks waiting for a callback. The AI intake collected our background details and document list before we met.',
       'Having an automatic reminder and checklist ahead of our tax review saved us hours of back-and-forth emails.',
     ],
     faqQuickAnswers: {
       price:
         'We share a transparent fee range after a quick intake review of your matter. Tell me what you need help with to schedule a consult.',
       timing:
-        'Consultations run Monday to Saturday from 8am to 6pm, and online booking stays active 24/7.',
+        'Consultations run Monday to Saturday from 8am to 6pm, and AI intake booking stays active 24/7.',
       area: 'We meet clients in {CITY} in person or over secure video across the state.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'Initial consultations are usually available within a day across {CITY} or via secure video call.',
+          'The AI assistant captures your intake details and locks consult options in seconds 24/7. Advisors review briefs promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
@@ -671,19 +797,19 @@ export const SAMPLES: SampleConfig[] = [
           'Share your topic in the quick quote tool and we provide a clear scope range during your intake call before engagement.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. Clients can submit intake notes and lock consultation slots online 24/7, including evenings and weekends.',
+          'Evening inquiries are triaged by matter type and urgency, matched to an open consult window, and sent with a document prep checklist.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
           'Use your confirmation notice or the chat assistant anytime to move your meeting to another slot.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. Our advisors hold active state credentials and carry full professional liability coverage.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -692,9 +818,9 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     contactSummary:
-      'Trusted legal, tax, and financial advisory in {CITY} with simple online scheduling.',
+      'Trusted legal, tax, and financial advisory in {CITY} with structured AI intake and scheduling.',
     ownerOneLiner:
-      'Turns late-night prospect searches into pre-qualified consultation bookings with full intake notes.',
+      'Turns late-night prospect searches into pre-qualified consult bookings with structured document checklists.',
   },
   {
     id: 'specialty-shop',
@@ -704,13 +830,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Neighborhood Boutique and Specialty Store',
     brandName: 'The Corner Shop',
     tagline: 'Curated {CITY} Goods & Holds',
-    aiAgentJob: 'Check item options, reserve pickup/orders, answer shop FAQs',
+    aiAgentJob:
+      'Agent checks item fit & pickup options, logs special order requests & sends pickup/follow-up prompts',
+    agenticAutomations:
+      'Item fit matching, counter-hold logging, special-order intake, and pickup reminder prompts',
     primaryColor: '#7F1D1D',
     secondaryColor: '#B45309',
     accentLightBg: '#FEF2F2',
     heroHeadline: 'Find it today. Pick it up today.',
     heroSubheadline:
-      'Thoughtful everyday goods, custom orders, and in-store assistance in {CITY}. Check stock, reserve an item, or book a pickup in seconds.',
+      'Thoughtful everyday goods, custom orders, and local repair care in {CITY}. Our AI assistant checks item fit, logs counter holds, and tracks pickup readiness 24/7.',
     heroImage: '/src/assets/images/hero_restaurant_table_1795797274492.jpg',
     heroVisualKind: 'retail',
     todaySlots: ['Pickup Today, 1:00 PM', 'Pickup Today, 4:30 PM', 'Tomorrow, 10:00 AM'],
@@ -719,6 +848,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'in-store-pickup',
         title: 'In-Store Pickup',
         benefit: 'Reserve items online and pick them up wrapped and ready at the counter.',
+        automationTag: 'Auto-logs shelf hold & sends counter-ready notice',
         icon: 'shopping-bag',
         jobHint: 'Hold an item for same-day counter pickup.',
       },
@@ -726,6 +856,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'special-orders',
         title: 'Special Orders',
         benefit: 'Request hard-to-find sizes, colors, or custom seasonal items.',
+        automationTag: 'Extracts color/size specs for supplier check',
         icon: 'tag',
         jobHint: 'Request a specific color or size not on the shelf.',
       },
@@ -733,6 +864,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'gift-wrapping',
         title: 'Gift Wrapping',
         benefit: 'Hand-wrapped gifts with handwritten cards ready for your event.',
+        automationTag: 'Captures gift note & occasion timing upfront',
         icon: 'sparkles',
         jobHint: 'Gift wrapping and card note for an upcoming birthday.',
       },
@@ -740,6 +872,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'product-advice',
         title: 'Product Advice',
         benefit: 'Quick 1-on-1 guidance to match the right item to your needs.',
+        automationTag: 'Guided AI fit & gift matching in seconds',
         icon: 'search',
         jobHint: 'Need help choosing the right gift or tool.',
       },
@@ -747,6 +880,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'repairs',
         title: 'Repairs',
         benefit: 'Careful local tune-ups and small repairs that keep favorites lasting.',
+        automationTag: 'Intake check & automated ready-for-pickup alert',
         icon: 'wrench',
         jobHint: 'Drop off an item for a quick repair check.',
       },
@@ -754,27 +888,40 @@ export const SAMPLES: SampleConfig[] = [
         id: 'delivery',
         title: 'Delivery',
         benefit: 'Same-day courier drop-off within {CITY} neighborhoods.',
+        automationTag: 'Checks {CITY} zone & schedules courier window',
         icon: 'truck',
         jobHint: 'Local gift delivery within the city today.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Can you wrap a housewarming gift set and hold it for counter pickup today at 4:30 PM?"',
+      triageSummary:
+        'Detected In-Store Pickup + Gift Wrapping · Occasion: Housewarming · Priority: Same-day.',
+      slotMatchSummary:
+        'Reserved counter pickup window (Today, 4:30 PM) and logged card message field.',
+      reminderSummary:
+        'Hold confirmation queued; pickup reminder scheduled ahead of store closing.',
+      handoffSummary:
+        'Counter prep ticket created with gift note and wrapping request for staff.',
+    },
     reviews: [
-      'Asked in chat if a gift set was on the shelf, reserved it in two messages, and picked it up wrapped on my way home.',
+      'Asked the AI if a gift set was on the shelf, reserved it in seconds, and picked it up wrapped on my way home.',
       'Love supporting a local shop that feels this effortless to coordinate with. Zero unanswered voicemails.',
-      'Booked a quick drop-off for a repair and got a clear pickup reminder the moment it was ready.',
+      'Booked a quick drop-off for a repair and got an automated pickup notice the moment it was ready.',
     ],
     faqQuickAnswers: {
       price:
         'Item ranges and repair estimates are confirmed as soon as we verify stock or inspect the item. Tell me what you are looking for.',
       timing:
-        'In-store pickup and consultations run Monday to Saturday, 8am to 6pm, with 24/7 online reservations.',
+        'In-store pickup and consultations run Monday to Saturday, 8am to 6pm, with 24/7 AI holds.',
       area: 'Our shop serves all of {CITY} with same-day local courier delivery.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'Items in stock can be held within minutes for pickup or dispatched same day across {CITY}.',
+          'The AI assistant handles item questions and hold requests in seconds 24/7. Store staff verify shelf stock promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
@@ -782,19 +929,19 @@ export const SAMPLES: SampleConfig[] = [
           'For custom orders and repairs, send a short note in the quote tool and our staff confirms scope right away.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. Our online reserve tool and AI assistant answer stock questions and hold items 24/7.',
+          'After hours, the assistant logs special-order specs, reserves morning pickup slots, and prepares a counter ticket.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
           'Message the assistant or use your confirmation notice anytime to extend or adjust your pickup hold.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. Our shop is fully registered, insured, and stands behind every item and repair.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -803,9 +950,9 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     contactSummary:
-      'Independent neighborhood shop in {CITY} offering instant holds, gift prep, and local delivery.',
+      'Independent neighborhood shop in {CITY} offering AI-assisted holds, gift prep, and local delivery.',
     ownerOneLiner:
-      'Answers stock questions after hours and holds in-store items before shoppers buy elsewhere.',
+      'Answers stock questions after hours and locks in-store holds before shoppers buy elsewhere.',
   },
   {
     id: 'ecommerce-store',
@@ -815,13 +962,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Direct-to-Consumer Online Store',
     brandName: 'Prime Store',
     tagline: 'Fast {CITY} Order Dispatch',
-    aiAgentJob: 'Guide product/size choices, explain order/return steps, answer FAQs',
+    aiAgentJob:
+      'Agent guides sizing & product match, automates order/return step lookup & triggers cart/support follow-up',
+    agenticAutomations:
+      'Guided sizing match, order/return workflow lookup, local dispatch scheduling, and support handoff',
     primaryColor: '#111827',
     secondaryColor: '#2563EB',
     accentLightBg: '#F1F5F9',
     heroHeadline: 'Shop smart. Delivered fast.',
     heroSubheadline:
-      'Curated daily gear, clean sizing support, and instant order help in {CITY} and nationwide. Get product recommendations or schedule local pickup in seconds.',
+      'Curated daily gear, clean sizing support, and instant order help in {CITY} and nationwide. Our AI agent matches sizes, looks up order steps, and schedules pickup 24/7.',
     heroVisualKind: 'ecommerce',
     todaySlots: ['Dispatch Today, 2:00 PM', 'Local Pickup, 4:30 PM', 'Priority Next-Day'],
     services: [
@@ -829,6 +979,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'best-sellers',
         title: 'Best Sellers',
         benefit: 'Our most-requested everyday essentials stocked and ready to ship.',
+        automationTag: 'AI matches top picks to customer use case',
         icon: 'sparkles',
         jobHint: 'Looking for top-rated everyday items in stock.',
       },
@@ -836,6 +987,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'new-arrivals',
         title: 'New Arrivals',
         benefit: 'Fresh seasonal releases added with detailed fit and care notes.',
+        automationTag: 'Sends restock & drop alerts automatically',
         icon: 'tag',
         jobHint: 'Want early access or details on new seasonal drops.',
       },
@@ -843,6 +995,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'track-order',
         title: 'Track Order',
         benefit: 'Instant dispatch updates and local delivery window checks.',
+        automationTag: 'Automated order-step lookup & carrier status',
         icon: 'truck',
         jobHint: 'Check dispatch timing on a recent order.',
       },
@@ -850,6 +1003,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'returns',
         title: 'Returns',
         benefit: 'Simple exchanges and return label scheduling with zero hassle.',
+        automationTag: 'Self-serve exchange sizing & label workflow',
         icon: 'clock',
         jobHint: 'Exchange an item for a different size.',
       },
@@ -857,6 +1011,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'size-guide',
         title: 'Size Guide',
         benefit: 'Quick fit guidance so you order the right option the first time.',
+        automationTag: 'Interactive fit recommendation engine',
         icon: 'search',
         jobHint: 'Need sizing advice before placing an order.',
       },
@@ -864,27 +1019,40 @@ export const SAMPLES: SampleConfig[] = [
         id: 'customer-help',
         title: 'Customer Help',
         benefit: 'Real answers on materials, care, and bulk gift orders.',
+        automationTag: 'Escalates complex claims to support specialist',
         icon: 'shopping-bag',
         jobHint: 'Question about bundle options or care instructions.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Need help picking a travel pack size and scheduling same-day local pickup in {CITY}."',
+      triageSummary:
+        'Detected Size Guide + Local Pickup · Use case: Travel pack · Fulfillment: {CITY} pickup.',
+      slotMatchSummary:
+        'Matched sizing recommendation and reserved warehouse pickup slot (Today, 4:30 PM).',
+      reminderSummary:
+        'Order summary & pickup notice queued; follow-up sizing check scheduled post-pickup.',
+      handoffSummary:
+        'Fulfillment ticket drafted with chosen size spec and routed to local dispatch.',
+    },
     reviews: [
-      'Asked the assistant for sizing help at midnight, got a clear answer in seconds, and my order fit right out of the box.',
-      'Needed to swap a delivery window while traveling and handled the whole update inside the chat without waiting for email support.',
-      'Fast dispatch and clear updates from confirmation to doorstep delivery.',
+      'Asked the AI assistant for sizing help at midnight, got a clear answer in seconds, and my order fit right out of the box.',
+      'Needed to swap a delivery window while traveling and handled the whole update inside the chat without waiting on email.',
+      'Fast dispatch and clear automated updates from confirmation to doorstep delivery.',
     ],
     faqQuickAnswers: {
       price:
         'Item ranges, bundle options, and shipping quotes are confirmed once you choose what you need. Ask about any item to get started.',
       timing:
-        'Orders placed before cutoff ship same day Monday to Saturday, and our support assistant replies 24/7.',
+        'Orders placed before cutoff ship same day Monday to Saturday, and our AI support assistant replies 24/7.',
       area: 'We offer same-day local dispatch across {CITY} plus tracked nationwide shipping.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'Local {CITY} couriers deliver same day on in-stock essentials, and tracked parcels leave our warehouse daily.',
+          'The AI assistant resolves sizing, order, and return questions in seconds 24/7. Fulfillment specialists handle exceptions promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
@@ -892,19 +1060,19 @@ export const SAMPLES: SampleConfig[] = [
           'For bundle or custom orders, share what you need in the quick quote tool and receive an instant range confirmation.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. Our storefront and AI shopping assistant help with sizing, order tracking, and reservations 24/7.',
+          'Overnight sizing chats, return requests, and local pickup holds are logged automatically so morning dispatch moves without delay.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
           'Update your delivery slot or exchange preference anytime through your confirmation notice or chat.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. Every shipment is insured in transit and backed by a straightforward return and exchange guarantee.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -913,9 +1081,9 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     contactSummary:
-      'Direct-to-consumer store delivering reliable everyday goods from {CITY}.',
+      'Direct-to-consumer store delivering reliable everyday goods from {CITY} with 24/7 AI support.',
     ownerOneLiner:
-      'Stops cart abandonment by answering sizing, stock, and delivery questions in seconds.',
+      'Stops cart abandonment by resolving sizing, stock, and order-tracking questions in seconds.',
   },
   {
     id: 'single-real-estate-agent',
@@ -925,13 +1093,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Dedicated Local Real Estate Advisor',
     brandName: 'Your Local Agent - Prime Homes',
     tagline: 'Personal {CITY} Home Advisor',
-    aiAgentJob: 'Match buyer/seller needs, schedule viewings, answer neighborhood FAQs',
+    aiAgentJob:
+      'Agent qualifies leads, sends property/area matches, books viewings & runs automated check-in follow-ups',
+    agenticAutomations:
+      'Lead qualification, neighborhood matching, private calendar booking, and automated check-ins',
     primaryColor: '#0F766E',
     secondaryColor: '#1E293B',
     accentLightBg: '#F0FDFA',
     heroHeadline: 'Your home search, handled smoothly.',
     heroSubheadline:
-      'One dedicated local advisor guiding your purchase or sale in {CITY}. Schedule a private tour, area briefing, or home valuation in 60 seconds.',
+      'One dedicated local advisor guiding your purchase or sale in {CITY}. Our AI assistant qualifies criteria, matches areas, and locks private viewings 24/7.',
     heroImage: '/src/assets/images/hero_real_estate_home_1795797274827.jpg',
     heroVisualKind: 'photo',
     todaySlots: ['Today, 1:00 PM', 'Today, 4:30 PM', 'Tomorrow, 10:00 AM'],
@@ -940,6 +1111,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'buyers-guide',
         title: 'Buyers Guide',
         benefit: 'Step-by-step tour planning, offer prep, and inspection checklists.',
+        automationTag: 'Qualifies target beds, commute & timeline',
         icon: 'home',
         jobHint: 'Planning to buy a home in the coming months.',
       },
@@ -947,6 +1119,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'sellers-guide',
         title: 'Sellers Guide',
         benefit: 'Pre-listing prep plan designed to attract serious local buyers.',
+        automationTag: 'Generates pre-listing prep checklist & slot',
         icon: 'key',
         jobHint: 'Preparing my home for market this season.',
       },
@@ -954,6 +1127,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'home-valuation',
         title: 'Home Valuation',
         benefit: 'Street-level market review using current neighborhood comparables.',
+        automationTag: 'Captures property specs for street-comp brief',
         icon: 'search',
         jobHint: 'Request a walkthrough and current market valuation.',
       },
@@ -961,6 +1135,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'private-viewings',
         title: 'Private Viewings',
         benefit: 'One-on-one property tours scheduled around your calendar.',
+        automationTag: 'Auto-syncs private viewing slot & reminders',
         icon: 'calendar',
         jobHint: 'Tour homes in my target neighborhood.',
       },
@@ -968,6 +1143,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'area-guide',
         title: 'Area Guide',
         benefit: 'Honest insights on commute times, parks, and neighborhood blocks.',
+        automationTag: 'Instant neighborhood comparison by lifestyle',
         icon: 'briefcase',
         jobHint: 'Comparing neighborhoods across {CITY}.',
       },
@@ -975,27 +1151,40 @@ export const SAMPLES: SampleConfig[] = [
         id: 'mortgage-intro',
         title: 'Mortgage Intro',
         benefit: 'Warm introductions to responsive local loan officers.',
+        automationTag: 'Pre-screens readiness & prepares lender intro',
         icon: 'file-text',
         jobHint: 'Need a pre-approval intro before touring.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Relocating to {CITY}, want to compare two neighborhoods and tour homes tomorrow."',
+      triageSummary:
+        'Detected Area Guide + Private Viewings · Intent: Relocation buyer · Priority: Active.',
+      slotMatchSummary:
+        'Matched morning viewing window (Tomorrow, 10:00 AM) and prepared neighborhood comparison.',
+      reminderSummary:
+        'Tour briefing queued; automated check-in reminder scheduled ahead of arrival.',
+      handoffSummary:
+        'Lead dossier created with relocation timeline and preferred pockets for personal follow-up.',
+    },
     reviews: [
-      'Working with a single dedicated agent who actually responded in minutes made relocating to {CITY} completely stress-free.',
-      'I booked a neighborhood tour from my phone while at work and walked through matched homes the very next morning.',
+      'Working with a single dedicated agent whose AI assistant responded in minutes made relocating to {CITY} stress-free.',
+      'I booked a neighborhood tour from my phone while at work and walked through matched homes the next morning.',
       'Clear updates at every step, automatic viewing reminders, and honest advice on every property we toured.',
     ],
     faqQuickAnswers: {
       price:
         'Initial buyer tours, area guides, and home valuations have clear terms explained upfront before you commit to anything.',
       timing:
-        'Private tours and calls are available Monday to Saturday, 8am to 6pm, and online booking works 24/7.',
+        'Private tours and calls run Monday to Saturday, 8am to 6pm, and AI booking works 24/7.',
       area: 'I specialize in neighborhoods throughout {CITY}. Tell me which pockets you are considering.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'Private tours and home valuation walkthroughs are typically scheduled within a day across {CITY}.',
+          'The AI assistant answers area questions and books viewing slots in seconds 24/7 while I am with clients.',
       },
       {
         question: 'How do quotes and estimates work?',
@@ -1003,19 +1192,19 @@ export const SAMPLES: SampleConfig[] = [
           'Request your valuation or buyer consult in 30 seconds and receive a straightforward breakdown during your call.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. My online calendar and assistant capture tour requests and answer neighborhood questions 24/7.',
+          'Evening inquiries are qualified by timeline and preferred pockets, then booked straight into open viewing slots.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
           'Use your confirmation notice or message the chat assistant anytime to adjust your tour slot.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. Fully licensed local real estate agent backed by state brokerage compliance and insurance.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -1024,9 +1213,9 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     contactSummary:
-      'Dedicated personal representation for home buyers and sellers across {CITY}.',
+      'Dedicated personal representation for home buyers and sellers across {CITY} backed by 24/7 AI intake.',
     ownerOneLiner:
-      'Lets solo agents capture and book leads instantly even while showing properties.',
+      'Lets solo agents capture, qualify, and book leads automatically even while showing properties.',
   },
   {
     id: 'salon-spa',
@@ -1036,13 +1225,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Hair Salon and Wellness Spa',
     brandName: 'Glow Studio',
     tagline: 'Modern {CITY} Salon & Spa',
-    aiAgentJob: 'Book sessions, match service/treatment options, answer prep/hours FAQs',
+    aiAgentJob:
+      'Agent matches services/add-ons, books appointments, handles rescheduling rules & sends reminders',
+    agenticAutomations:
+      'Treatment matching, duration-aware slot booking, rescheduling rules, and automated reminders',
     primaryColor: '#BE185D',
     secondaryColor: '#DB2777',
     accentLightBg: '#FDF2F8',
     heroHeadline: 'Book your appointment in 60 seconds.',
     heroSubheadline:
-      'Precision haircuts, color, facials, and relaxing spa care in {CITY}. Pick your treatment and stylist time online without waiting for a front-desk callback.',
+      'Precision haircuts, color, facials, and relaxing spa care in {CITY}. Our AI assistant matches treatments, checks stylist windows, and books slots 24/7.',
     heroImage: '/src/assets/images/hero_salon_studio_1795797275028.jpg',
     heroVisualKind: 'photo',
     todaySlots: ['Today, 12:30 PM', 'Today, 3:45 PM', 'Tomorrow, 10:15 AM'],
@@ -1051,6 +1243,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'haircut-colour',
         title: 'Haircut and Colour',
         benefit: 'Tailored cuts, dimensional color, and healthy gloss treatments.',
+        automationTag: 'Matches session length to color & cut combo',
         icon: 'sparkles',
         jobHint: 'Haircut with root touch-up or gloss treatment.',
       },
@@ -1058,6 +1251,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'facial',
         title: 'Facial',
         benefit: 'Custom hydrating and calming facials tailored to your skin goals.',
+        automationTag: 'Screens skin goals & pre-visit care rules',
         icon: 'heart',
         jobHint: 'Deep hydration facial for sensitive skin.',
       },
@@ -1065,6 +1259,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'mani-pedi',
         title: 'Manicure and Pedicure',
         benefit: 'Clean nail shaping, cuticle care, and long-wear polish finishes.',
+        automationTag: 'Pairs nail station timing & add-on notes',
         icon: 'clock',
         jobHint: 'Classic manicure and spa pedicure combo.',
       },
@@ -1072,6 +1267,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'massage',
         title: 'Massage',
         benefit: 'Targeted deep-tissue or relaxation massage to ease tight shoulders.',
+        automationTag: 'Collects pressure preference ahead of arrival',
         icon: 'shield',
         jobHint: 'Relaxation massage session for neck and back.',
       },
@@ -1079,6 +1275,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'bridal',
         title: 'Bridal',
         benefit: 'Trial sessions and calm event-day hair and skin preparation.',
+        automationTag: 'Coordinates bridal trial timeline & stylist handoff',
         icon: 'calendar',
         jobHint: 'Bridal hair and skincare trial consultation.',
       },
@@ -1086,27 +1283,40 @@ export const SAMPLES: SampleConfig[] = [
         id: 'membership',
         title: 'Membership',
         benefit: 'Monthly self-care visits with priority booking windows.',
+        automationTag: 'Automated monthly visit reminder & slot hold',
         icon: 'key',
         jobHint: 'Interested in monthly blowouts or facial visits.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Want a haircut plus gloss refresh this afternoon in {CITY} if a stylist is free."',
+      triageSummary:
+        'Detected Haircut and Colour · Add-on: Gloss refresh · Duration matched to afternoon block.',
+      slotMatchSummary:
+        'Matched stylist chair window (Today, 3:45 PM) and logged color history prep prompt.',
+      reminderSummary:
+        'Confirmation queued with prep note; day-before reminder and easy reschedule link set.',
+      handoffSummary:
+        'Stylist brief prepared with service combo and gloss request before guest arrival.',
+    },
     reviews: [
-      'Booked a Friday afternoon facial while waiting for coffee. Three taps, instant confirmation, and zero front-desk phone tag.',
+      'Booked a Friday afternoon facial while waiting for coffee. The AI matched the right skin treatment and locked my slot.',
       'The assistant helped me match the right color service and locked my Saturday slot in under a minute.',
-      'Clean studio, friendly stylists, and the day-before reminder made rescheduling effortless once when work ran late.',
+      'Clean studio, friendly stylists, and automated reminders made rescheduling effortless once when work ran late.',
     ],
     faqQuickAnswers: {
       price:
         'Treatment quotes depend on hair length, color steps, or session time. Share what you want done and we will provide a clear range.',
       timing:
-        'Studio appointments run Monday to Saturday, 8am to 6pm, and online booking is open 24/7.',
+        'Studio appointments run Monday to Saturday, 8am to 6pm, and AI booking stays active 24/7.',
       area: 'Our studio welcomes guests from across {CITY} with easy neighborhood parking.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'Same-day openings are often available for cuts, nails, and facials across {CITY}.',
+          'The AI assistant matches treatments and open chairs in seconds 24/7. Front-desk coordinators confirm special requests promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
@@ -1114,19 +1324,19 @@ export const SAMPLES: SampleConfig[] = [
           'Choose your treatment in the quick tool to preview options. Your stylist confirms exact timing and quote before starting.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. Guests can book appointments, ask service questions, and adjust slots online 24/7 even when stylists are with clients.',
+          'After hours, guests can match services, pick open next-day chairs, and receive automatic prep reminders.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
           'Use your confirmation notice or message our chat assistant anytime to move your appointment smoothly.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. All stylists, estheticians, and therapists are state-licensed and follow strict studio sanitation standards.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -1135,9 +1345,9 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     contactSummary:
-      'Boutique salon and wellness studio in {CITY} with instant online booking.',
+      'Boutique salon and wellness studio in {CITY} with 24/7 AI treatment matching and booking.',
     ownerOneLiner:
-      'Keeps stylists focused on guests while the AI assistant fills empty chairs and stops no-shows.',
+      'Keeps stylists focused on guests while AI automations fill empty chairs and stop no-shows.',
   },
   {
     id: 'gym-fitness',
@@ -1147,13 +1357,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Strength, Conditioning, and Personal Training Club',
     brandName: 'Prime Fitness Club',
     tagline: 'Coaching & Classes in {CITY}',
-    aiAgentJob: 'Book trial/intro sessions, answer schedule/plan FAQs, prompt reminders',
+    aiAgentJob:
+      'Agent matches fitness goals & class times, books trials/tours & triggers automated visit reminders',
+    agenticAutomations:
+      'Goal-to-class matching, trial slot reservation, coach intro routing, and visit reminder triggers',
     primaryColor: '#111827',
     secondaryColor: '#65A30D',
     accentLightBg: '#F7FEE7',
     heroHeadline: 'Start your trial in 60 seconds.',
     heroSubheadline:
-      'Coach-led group classes, personal training, and clean recovery spaces in {CITY}. Claim your trial class or coaching consult online in seconds.',
+      'Coach-led group classes, personal training, and clean recovery spaces in {CITY}. Our AI assistant matches your goals to classes and books trial sessions 24/7.',
     heroVisualKind: 'fitness',
     todaySlots: ['Class Today, 5:30 PM', 'Intro Today, 6:30 PM', 'Morning Tomorrow, 7:30 AM'],
     services: [
@@ -1161,6 +1374,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'personal-training',
         title: 'Personal Training',
         benefit: 'Structured 1-on-1 coaching built around your strength and mobility.',
+        automationTag: 'Matches goal profile to certified coach slot',
         icon: 'dumbbell',
         jobHint: 'Want a 1-on-1 coaching intro and movement check.',
       },
@@ -1168,6 +1382,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'group-classes',
         title: 'Group Classes',
         benefit: 'Small-group conditioning sessions with coach feedback every rep.',
+        automationTag: 'Live spot matching & pre-class arrival reminder',
         icon: 'clock',
         jobHint: 'Reserve a spot in an evening conditioning class.',
       },
@@ -1175,6 +1390,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'yoga',
         title: 'Yoga',
         benefit: 'Guided mobility and breath sessions to balance heavy training days.',
+        automationTag: 'Recommends recovery classes based on schedule',
         icon: 'heart',
         jobHint: 'Looking for an evening flexibility and recovery class.',
       },
@@ -1182,6 +1398,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'strength',
         title: 'Strength',
         benefit: 'Progressive barbell and kettlebell programs for every fitness level.',
+        automationTag: 'Screens experience level for coach onboarding',
         icon: 'shield',
         jobHint: 'Beginner-friendly strength fundamentals session.',
       },
@@ -1189,6 +1406,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'nutrition-plan',
         title: 'Nutrition Plan',
         benefit: 'Practical daily meal habits tailored to your schedule.',
+        automationTag: 'Captures schedule habits ahead of consult',
         icon: 'sparkles',
         jobHint: 'Nutrition check-in alongside weekly workouts.',
       },
@@ -1196,27 +1414,40 @@ export const SAMPLES: SampleConfig[] = [
         id: 'membership',
         title: 'Membership',
         benefit: 'Flexible access options starting with a no-pressure trial visit.',
+        automationTag: 'Automated tour & trial pass confirmation',
         icon: 'key',
         jobHint: 'Tour the gym and try an introductory class.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Beginner wanting strength fundamentals after work around 5:30 PM in {CITY}."',
+      triageSummary:
+        'Detected Strength + Group Classes · Experience: Beginner · Preferred window: Evening.',
+      slotMatchSummary:
+        'Matched beginner-friendly evening session (Today, 5:30 PM) with coach intro note.',
+      reminderSummary:
+        'Trial pass queued with parking & gear checklist; automated reminder set ahead of class.',
+      handoffSummary:
+        'Coach onboarding card created so trainer greets the member with beginner notes.',
+    },
     reviews: [
       'Claimed my intro class at 10pm after work and walked into a welcoming, well-organized session the next afternoon.',
-      'The chat answered my beginner questions right away without pushy sales calls, so I actually showed up.',
-      'Clean equipment, supportive coaches, and reminders that keep my training week consistent.',
+      'The AI answered my beginner questions right away without pushy sales calls, so I actually showed up.',
+      'Clean equipment, supportive coaches, and automated reminders that keep my training week consistent.',
     ],
     faqQuickAnswers: {
       price:
         'Trial visits let you experience a session first, and membership or coaching options are shared clearly during your visit with zero pressure.',
       timing:
-        'Classes and coaching intros run Monday to Saturday, 8am to 6pm in this demo, with 24/7 online class booking.',
+        'Classes and coaching intros run Monday to Saturday, 8am to 6pm in this demo, with 24/7 AI class booking.',
       area: 'Our club serves members across {CITY} with dedicated parking and shower suites.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'You can join a trial class or book a coach intro today or tomorrow across open {CITY} club slots.',
+          'The AI assistant matches your goals to open trial slots in seconds 24/7. Coaching staff confirm intro details promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
@@ -1224,19 +1455,19 @@ export const SAMPLES: SampleConfig[] = [
           'Pick your training interest in the quick tool and we match you with the right trial or coaching option.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. Our class calendar and AI assistant are live 24/7 so you can lock your spot whenever motivation strikes.',
+          'Late-night trial signups are matched to morning or evening classes immediately and sent with what-to-bring reminders.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
           'Switch your class or intro session anytime via your confirmation notice or chat assistant.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. Every coach holds accredited training certifications and the facility carries full liability insurance.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -1245,9 +1476,9 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     contactSummary:
-      'Supportive strength, conditioning, and personal coaching club in {CITY}.',
+      'Supportive strength, conditioning, and personal coaching club in {CITY} with 24/7 AI trial booking.',
     ownerOneLiner:
-      'Turns late-night fitness signups into booked trial classes with automatic day-before reminders.',
+      'Turns late-night fitness interest into booked trial sessions with automated coach handoffs.',
   },
   {
     id: 'car-auto',
@@ -1257,13 +1488,16 @@ export const SAMPLES: SampleConfig[] = [
     businessType: 'Auto Service Center and Vehicle Sales',
     brandName: 'Prime Auto',
     tagline: 'Trusted {CITY} Auto Service',
-    aiAgentJob: 'Book service/test-drive slots, answer maintenance/inventory FAQs',
+    aiAgentJob:
+      'Agent triages service vs. vehicle/trade-in inquiries, books bay/test-drive slots & sends reminders',
+    agenticAutomations:
+      'Service vs sales triage, bay & test-drive scheduling, symptom intake brief, and pickup alerts',
     primaryColor: '#991B1B',
     secondaryColor: '#374151',
     accentLightBg: '#FEF2F2',
     heroHeadline: 'Book your service. Drive same day.',
     heroSubheadline:
-      'Honest maintenance, brake checks, tire service, and vetted vehicles in {CITY}. Lock a service bay or test drive online in 60 seconds.',
+      'Honest maintenance, brake checks, tire service, and vetted vehicles in {CITY}. Our AI assistant triages service vs. vehicle inquiries and locks bay slots 24/7.',
     heroVisualKind: 'auto',
     todaySlots: ['Bay Today, 1:00 PM', 'Bay Today, 3:30 PM', 'Bay Tomorrow, 8:30 AM'],
     services: [
@@ -1271,6 +1505,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'car-service',
         title: 'Car Service',
         benefit: 'Multi-point factory maintenance to keep your vehicle reliable.',
+        automationTag: 'Logs mileage interval & prepares bay checklist',
         icon: 'car',
         jobHint: 'Scheduled mileage check and fluid inspection.',
       },
@@ -1278,6 +1513,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'oil-change',
         title: 'Oil Change',
         benefit: 'Fast synthetic oil and filter service while you wait.',
+        automationTag: 'Express bay slot matching + ready text alert',
         icon: 'droplet',
         jobHint: 'Full synthetic oil and filter change.',
       },
@@ -1285,6 +1521,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'brake-check',
         title: 'Brake Check',
         benefit: 'Pad, rotor, and fluid safety inspections with clear findings.',
+        automationTag: 'Flags noise/safety symptoms for priority bay',
         icon: 'shield',
         jobHint: 'Squeaking brakes or vibration when stopping.',
       },
@@ -1292,6 +1529,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'tyre-service',
         title: 'Tyre Service',
         benefit: 'Rotations, balancing, alignment checks, and fresh tire fitting.',
+        automationTag: 'Checks tire size & balances workshop load',
         icon: 'wrench',
         jobHint: 'Tire rotation and pressure warning light check.',
       },
@@ -1299,6 +1537,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'buy-car',
         title: 'Buy a Car',
         benefit: 'Inspected pre-owned vehicles with no-pressure test drives.',
+        automationTag: 'Qualifies vehicle type & books test-drive slot',
         icon: 'key',
         jobHint: 'Schedule a test drive for a family SUV.',
       },
@@ -1306,27 +1545,40 @@ export const SAMPLES: SampleConfig[] = [
         id: 'trade-in',
         title: 'Trade-In Valuation',
         benefit: 'Same-day in-person vehicle appraisal with clear terms.',
+        automationTag: 'Collects model/year/mileage for appraisal desk',
         icon: 'search',
         jobHint: 'Appraise my current sedan for a trade-in.',
       },
     ],
+    simulation: {
+      sampleInput:
+        '"Brakes squeaking when stopping in {CITY}, need a safety check and oil change today."',
+      triageSummary:
+        'Detected Brake Check + Oil Change · Safety priority: Elevated · Combined bay job.',
+      slotMatchSummary:
+        'Matched combined service bay (Today, 1:00 PM) and prepared inspection intake sheet.',
+      reminderSummary:
+        'Drop-off confirmation queued; automated status & pickup reminder workflow scheduled.',
+      handoffSummary:
+        'Service advisor brief created with brake symptom notes before keys are handed over.',
+    },
     reviews: [
       'Booked a brake check on my phone when a warning light came on, dropped the car off at 1pm, and drove home before dinner.',
-      'No endless hold music just to schedule an oil change. Got a clear quote range and an exact pickup notice.',
+      'No endless hold music just to schedule an oil change. Got a clear quote check and an exact pickup notice.',
       'Booked a test drive and trade-in check together in one slot. Straightforward team from arrival to handoff.',
     ],
     faqQuickAnswers: {
       price:
         'We provide an upfront service quote range once we know your vehicle and issue, and confirm before any work starts.',
       timing:
-        'Service bays and test drives run Monday to Saturday, 8am to 6pm, with 24/7 online booking.',
+        'Service bays and test drives run Monday to Saturday, 8am to 6pm, with 24/7 AI booking.',
       area: 'Our workshop and showroom serve drivers across {CITY} and surrounding suburbs.',
     },
     faqs: [
       {
-        question: 'How fast can I get scheduled or a response?',
+        question: 'How fast does the AI assistant and team respond?',
         answer:
-          'Same-day service bays are often open for oil changes, brake checks, and tire work in {CITY}.',
+          'The AI assistant books service bays and test drives in seconds 24/7. Service advisors confirm bay readiness promptly.',
       },
       {
         question: 'How do quotes and estimates work?',
@@ -1334,19 +1586,19 @@ export const SAMPLES: SampleConfig[] = [
           'Answer three quick questions to preview your estimate flow. Your advisor confirms exact parts and labor before touching the car.',
       },
       {
-        question: 'Can customers reach you after hours or on weekends?',
+        question: 'How do the AI automations handle after-hours requests?',
         answer:
-          'Yes. You can book a service bay, request a quote, or schedule a test drive online 24/7.',
+          'Overnight breakdown or maintenance requests are triaged by symptom and locked into first-morning service bays.',
       },
       {
-        question: 'What if I need to reschedule or change details?',
+        question: 'What if I need to reschedule or change my request?',
         answer:
           'Use your confirmation message or chat assistant anytime to move your drop-off window.',
       },
       {
-        question: 'Are you licensed, insured, and qualified for this work?',
+        question: 'When does a human step in instead of AI?',
         answer:
-          'Yes. All mechanics are certified technicians and our facility carries full garage-keeper insurance.',
+          'Whenever a request needs custom judgment, special approval, or personal review, the AI prepares a full summary and routes it cleanly to the team.',
       },
       {
         question: 'How and when is payment handled?',
@@ -1355,9 +1607,9 @@ export const SAMPLES: SampleConfig[] = [
       },
     ],
     contactSummary:
-      'Full-service auto workshop and inspected vehicle showroom in {CITY}.',
+      'Full-service auto workshop and inspected vehicle showroom in {CITY} with 24/7 AI bay booking.',
     ownerOneLiner:
-      'Keeps service bays full by letting drivers book repairs and test drives in seconds.',
+      'Keeps service bays and showroom calendars full by triaging drivers and booking visits 24/7.',
   },
   // AUDIT / DASHBOARD SAMPLES (Categories 10, 12, 15)
   {
@@ -1367,21 +1619,36 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Big Retailer / Supermarket Audit',
     businessType: 'Retail Operations and Catalog Audit',
     brandName: 'Prime Mart Audit Dashboard',
-    tagline: 'Catalog & Pricing Audit ({CITY})',
-    aiAgentJob: 'Filter findings by High/Medium/Low & search; explain any finding on click',
+    tagline: 'Agentic Catalog Audit ({CITY})',
+    aiAgentJob:
+      'Agent flags pricing/stock/catalog anomalies, ranks fix impact & explains remediation steps interactively',
+    agenticAutomations:
+      'POS vs web price parity scan, low-stock buffer triggers, and catalog spec validation',
     primaryColor: '#14532D',
     secondaryColor: '#65A30D',
     accentLightBg: '#F7FEE7',
     heroHeadline: 'Catch pricing, stock, and listing gaps fast.',
     heroSubheadline:
-      'Live retail audit workspace highlighting pricing mismatches, out-of-stock shelf gaps, and incomplete product listings across {CITY} store channels.',
+      'Agentic retail audit workspace flagging pricing mismatches, shelf stockout risks, and incomplete listings across {CITY} store channels.',
     heroVisualKind: 'retail',
     todaySlots: [],
     services: [],
+    simulation: {
+      sampleInput:
+        '"Audit flagged SKU-4410 price mismatch and SKU-1082 dairy cooler zero-stock risk."',
+      triageSummary:
+        'Agent scanned POS vs online catalog rules and prioritized High severity revenue-leak SKUs.',
+      slotMatchSummary:
+        'Matched affected SKUs to store aisles and generated exact POS sync & buffer rules.',
+      reminderSummary:
+        'Scheduled nightly price-parity check and instant out-of-stock pause alert.',
+      handoffSummary:
+        'Prepared step-by-step fix queue for store catalog manager approval.',
+    },
     reviews: [],
     faqQuickAnswers: {
       price:
-        'Click any finding row to ask the AI assistant what caused the mismatch, how to fix it, and how automation prevents it.',
+        'Click any finding row to inspect root cause, automated agent action, and step-by-step remediation.',
       timing:
         'Audit checks run ahead of daily store restocks and online catalog syncs.',
       area: 'Covers online storefront listings and regional store inventory across {CITY}.',
@@ -1390,7 +1657,7 @@ export const SAMPLES: SampleConfig[] = [
     contactSummary:
       'Actionable store catalog and pricing audit built for supermarket and multi-aisle retail teams.',
     ownerOneLiner:
-      'Shows retail owners every pricing error, stock gap, and missing listing with instant AI fix guidance.',
+      'Surfaces pricing errors, stockout risks, and missing listings with autonomous AI remediation steps.',
     auditChecks: [
       'Price Mismatch Check',
       'Stockout Risk Check',
@@ -1406,7 +1673,7 @@ export const SAMPLES: SampleConfig[] = [
       'Top Fixes This Week',
     ],
     auditSummaryText:
-      'Review active catalog issues prioritized by severity. Filter by High, Medium, or Low, search any SKU or aisle, and click any finding to inspect root cause and prevention steps.',
+      'Review active catalog issues prioritized by severity. Filter by High, Medium, or Low, search any SKU or aisle, and click Ask AI to inspect agent actions and fixes.',
     findings: [
       {
         id: 'RM-101',
@@ -1418,6 +1685,8 @@ export const SAMPLES: SampleConfig[] = [
           'Customers abandon pickup baskets or dispute charges at the register when online and shelf prices conflict.',
         howToFix:
           'Sync POS master price table to the web storefront feed and lock automatic nightly reconciliation.',
+        agentAction:
+          'Agent flagged POS vs storefront price delta, paused mismatch promotion, and drafted price-sync patch for approval.',
         preventionNote:
           'An automated nightly price-parity check flags any POS vs storefront delta before store opening.',
         aiSummary:
@@ -1433,6 +1702,8 @@ export const SAMPLES: SampleConfig[] = [
           'Pickers must substitute or cancel items after the customer already booked a delivery slot.',
         howToFix:
           'Set a safety buffer threshold on fast-moving dairy items and auto-hide online once shelf count drops below buffer.',
+        agentAction:
+          'Agent detected zero backroom count, queued temporary online hide rule, and alerted dairy lead.',
         preventionNote:
           'Low-stock automation pauses online ordering automatically as soon as cooler inventory crosses your reserve limit.',
         aiSummary:
@@ -1448,6 +1719,8 @@ export const SAMPLES: SampleConfig[] = [
           'Shoppers remove items from their cart when advertised weekly deal savings fail to appear.',
         howToFix:
           'Map the weekly circular promo ID directly to the mobile cart discount engine and test a multi-pack checkout.',
+        agentAction:
+          'Agent simulated mobile cart checkout, caught missing promo mapping, and isolated the circular rule ID.',
         preventionNote:
           'A pre-publish promo validation check tests every weekly circular item against live cart rules before flyers go live.',
         aiSummary:
@@ -1463,6 +1736,8 @@ export const SAMPLES: SampleConfig[] = [
           'Customers with dietary restrictions skip purchasing when gluten or nut details are missing.',
         howToFix:
           'Import standardized bakery nutrition labels into the catalog CMS and require allergen fields before publishing.',
+        agentAction:
+          'Agent scanned published bakery SKUs, identified missing allergen block, and matched supplier sheet.',
         preventionNote:
           'Catalog validation blocks incomplete fresh-bakery drafts from publishing until allergen fields are populated.',
         aiSummary:
@@ -1478,6 +1753,8 @@ export const SAMPLES: SampleConfig[] = [
           'Online shoppers search for seasonal items and assume the store does not carry them.',
         howToFix:
           'Assign seasonal endcap bin locations to the picker app so online inventory reflects floor stock.',
+        agentAction:
+          'Agent cross-checked floor display manifest with picker map and flagged unmapped endcap bin.',
         preventionNote:
           'Weekly endcap scans ensure promotional floor displays automatically sync with pickup picker maps.',
         aiSummary:
@@ -1493,6 +1770,8 @@ export const SAMPLES: SampleConfig[] = [
           'Shoppers cannot tell whether they are ordering a single bunch or a bulk pack.',
         howToFix:
           'Standardize product titles to include pack weight or bunch count across all fresh produce items.',
+        agentAction:
+          'Agent normalized bunch-count title suggestions for produce catalog review.',
         preventionNote:
           'Title templates enforce unit labels on every new produce SKU added to the catalog.',
         aiSummary:
@@ -1516,21 +1795,36 @@ export const SAMPLES: SampleConfig[] = [
     category: 'SaaS QA / Docs Audit',
     businessType: 'Product QA and Documentation Audit',
     brandName: 'ClearDocs Audit',
-    tagline: 'QA & Docs Flow Audit ({CITY})',
-    aiAgentJob: 'Filter findings by High/Medium/Low & search; explain reproduction & fix on click',
+    tagline: 'Agentic QA & Docs Audit ({CITY})',
+    aiAgentJob:
+      'Agent detects flow/doc contradictions, generates repro & fix steps & explains root causes interactively',
+    agenticAutomations:
+      'End-to-end onboarding test runner, OpenAPI-to-docs diff detection, and automated PR fix drafts',
     primaryColor: '#4338CA',
     secondaryColor: '#4F46E5',
     accentLightBg: '#EEF2FF',
     heroHeadline: 'Spot broken flows and doc gaps early.',
     heroSubheadline:
-      'Every broken onboarding flow, stale code example, and documentation gap surfaced in one structured audit with exact reproduction steps and fixes.',
+      'Agentic QA and documentation audit surfacing broken onboarding steps, stale code snippets, and doc contradictions with exact reproduction steps and fixes.',
     heroVisualKind: 'legal',
     todaySlots: [],
     services: [],
+    simulation: {
+      sampleInput:
+        '"Docs quickstart cURL returns Unauthorized and invite modal rejects uppercase emails."',
+      triageSummary:
+        'Agent verified live API auth rules against quickstart docs and reproduced invite validation bug.',
+      slotMatchSummary:
+        'Generated verified Bearer cURL fix and lowercase email normalization patch.',
+      reminderSummary:
+        'Added CI doc-test rule to catch header or parameter drift on future releases.',
+      handoffSummary:
+        'Ready-to-review fix summary prepared with reproduction steps for engineering approval.',
+    },
     reviews: [],
     faqQuickAnswers: {
       price:
-        'Click any finding row to inspect reproduction steps, user impact, the recommended fix, and how automated QA checks prevent regressions.',
+        'Click any finding row to inspect reproduction steps, automated agent action, and recommended fix.',
       timing:
         'Each audit runs against live onboarding, API quickstarts, and account setup flows.',
       area: 'Covers web app onboarding, developer docs, webhook guides, and account settings.',
@@ -1539,7 +1833,7 @@ export const SAMPLES: SampleConfig[] = [
     contactSummary:
       'Hands-on QA and developer documentation audit built for SaaS product and engineering teams.',
     ownerOneLiner:
-      'Shows SaaS founders exact broken user flows and stale docs costing them trial activations.',
+      'Detects broken user flows and stale docs costing trial activations with reproducible AI fix steps.',
     auditChecks: [
       'Onboarding Flow Check',
       'API/Docs Sync Check',
@@ -1555,7 +1849,7 @@ export const SAMPLES: SampleConfig[] = [
       'Release Readiness Check',
     ],
     auditSummaryText:
-      'Inspect findings tested from a first-time user perspective. Filter by High, Medium, or Low severity, search by endpoint or screen, and click any finding for reproduction steps and prevention.',
+      'Inspect findings tested from a first-time user perspective. Filter by High, Medium, or Low severity, search by endpoint or screen, and click Ask AI for reproduction and prevention steps.',
     findings: [
       {
         id: 'QA-201',
@@ -1567,6 +1861,8 @@ export const SAMPLES: SampleConfig[] = [
           'New developers fail on step two of onboarding and leave before testing the product.',
         howToFix:
           'Update the snippet to pass Bearer authentication and add an inline verification response example.',
+        agentAction:
+          'Agent executed quickstart cURL against sandbox, captured 401 mismatch, and generated updated Bearer snippet.',
         preventionNote:
           'Automated CI doc-tests execute every quickstart cURL snippet against staging before each release.',
         codeSnippet:
@@ -1584,6 +1880,8 @@ export const SAMPLES: SampleConfig[] = [
           'Admins trying to onboard teammates hit a silent dead end with no error message.',
         howToFix:
           'Normalize email input to lowercase before validation and display a clear inline hint if format is invalid.',
+        agentAction:
+          'Agent tested mixed-case email edge case, isolated strict regex failure, and drafted normalization patch.',
         preventionNote:
           'End-to-end Playwright onboarding tests cover mixed-case emails and whitespace inputs on every pull request.',
         codeSnippet:
@@ -1601,6 +1899,8 @@ export const SAMPLES: SampleConfig[] = [
           'Developers parse JSON first, causing every webhook signature check to fail in production.',
         howToFix:
           'Document raw body middleware explicitly with a working Node.js Express example.',
+        agentAction:
+          'Agent compared webhook verification middleware to guide snippet and surfaced missing raw-body step.',
         preventionNote:
           'A runnable webhook verification smoke test keeps docs synced whenever middleware signatures change.',
         codeSnippet:
@@ -1618,6 +1918,8 @@ export const SAMPLES: SampleConfig[] = [
           'Integrations silently receive page one repeatedly when passing the wrong query parameter.',
         howToFix:
           'Update parameter table and TypeScript SDK example to use "cursor".',
+        agentAction:
+          'Agent diffed OpenAPI schema against reference docs and flagged parameter name drift.',
         preventionNote:
           'Generating API reference tables directly from OpenAPI schemas eliminates manual parameter drift.',
         aiSummary:
@@ -1633,6 +1935,8 @@ export const SAMPLES: SampleConfig[] = [
           'Enterprise IT admins open support tickets because field names do not match the current UI.',
         howToFix:
           'Replace outdated setup steps with current Identity Provider field mapping and annotated screen callouts.',
+        agentAction:
+          'Agent compared latest UI labels in SSO settings against docs and listed three renamed fields.',
         preventionNote:
           'Release checklists link UI label changes in settings screens directly to documentation review tasks.',
         aiSummary:
@@ -1648,6 +1952,8 @@ export const SAMPLES: SampleConfig[] = [
           'Clients retry immediately in tight loops instead of reading the Retry-After header.',
         howToFix:
           'Add a short Retry-After header snippet and recommended exponential delay pattern.',
+        agentAction:
+          'Agent drafted copy-ready Retry-After helper snippet for developer guide.',
         preventionNote:
           'Standardized API guide templates ensure every rate-limit section ships with copy-ready retry helpers.',
         aiSummary:
@@ -1671,21 +1977,36 @@ export const SAMPLES: SampleConfig[] = [
     category: 'Wholesaler / Distributor Dashboard',
     businessType: 'Wholesale Inventory and Fulfillment Operations',
     brandName: 'Prime Supply Dashboard',
-    tagline: 'Stock & Fulfillment Ops ({CITY})',
-    aiAgentJob: 'Filter findings by High/Medium/Low & search; explain stock/order risks on click',
+    tagline: 'Agentic Ops & Stock ({CITY})',
+    aiAgentJob:
+      'Agent monitors low-stock/delay flags, drafts reorder/escalation steps & answers ops questions live',
+    agenticAutomations:
+      'Safety-buffer PO drafting, late-pallet dispatch reassignment, and supplier lead-time checks',
     primaryColor: '#1E3A8A',
     secondaryColor: '#0284C7',
     accentLightBg: '#F0F9FF',
     heroHeadline: 'Track stock, orders, and delays clearly.',
     heroSubheadline:
-      'Monitor low-stock warehouse alerts, delayed wholesale shipments, and supplier lead times across {CITY} routes in a single operational view.',
+      'Agentic wholesale operations view monitoring low-stock warehouse alerts, delayed shipments, and supplier lead times across {CITY} routes.',
     heroVisualKind: 'retail',
     todaySlots: [],
     services: [],
+    simulation: {
+      sampleInput:
+        '"Bay A-14 cartons hit reorder threshold and Route 4 pallet missed morning departure."',
+      triageSummary:
+        'Agent flagged High priority stockout & route delay risks across active {CITY} fulfillment.',
+      slotMatchSummary:
+        'Drafted supplier carton PO and matched Route 4 pallet to afternoon express van.',
+      reminderSummary:
+        'Receiving dock ETA update queued; dock departure scan timer armed.',
+      handoffSummary:
+        'Warehouse manager approval card prepared with PO draft and van reassignment.',
+    },
     reviews: [],
     faqQuickAnswers: {
       price:
-        'Click any watchlist or delay row to inspect root cause, reorder steps, and automated alert prevention.',
+        'Click any watchlist or delay row to inspect automated agent actions, reorder steps, and prevention rules.',
       timing:
         'Warehouse stock counts and route dispatch alerts update ahead of daily truck loading.',
       area: 'Covers central warehouse bays and regional wholesale delivery routes around {CITY}.',
@@ -1694,7 +2015,7 @@ export const SAMPLES: SampleConfig[] = [
     contactSummary:
       'Wholesale distribution control view built for warehouse managers and supply teams.',
     ownerOneLiner:
-      'Gives distributors instant visibility into low stock, late deliveries, and automated reorder actions.',
+      'Monitors low stock and late deliveries automatically and drafts reorder or dispatch actions for approval.',
     auditChecks: [
       'Low-Stock Watchlist',
       'Order Delay Tracker',
@@ -1710,7 +2031,7 @@ export const SAMPLES: SampleConfig[] = [
       'Supplier Lead-Time Check',
     ],
     auditSummaryText:
-      'Track active fulfillment exceptions across warehouse bins and delivery routes. Filter by High, Medium, or Low priority, search by SKU or route, and click any row for reorder or dispatch guidance.',
+      'Track active fulfillment exceptions across warehouse bins and delivery routes. Filter by High, Medium, or Low priority, search by SKU or route, and click Ask AI for agent actions and reorder steps.',
     findings: [
       {
         id: 'WS-301',
@@ -1722,6 +2043,8 @@ export const SAMPLES: SampleConfig[] = [
           'Packing lines stall when standard box sizes run out mid-shift.',
         howToFix:
           'Trigger purchase order with primary packaging supplier for next-morning dock delivery.',
+        agentAction:
+          'Agent detected bin drop below threshold and drafted supplier replenishment PO ready for human approval.',
         preventionNote:
           'Automated reorder triggers draft a supplier PO whenever bin counts cross the safety buffer.',
         aiSummary:
@@ -1737,6 +2060,8 @@ export const SAMPLES: SampleConfig[] = [
           'Receiving docks at retail accounts close early afternoon, risking a full-day delivery delay.',
         howToFix:
           'Reassign pallet to afternoon express van and send updated ETA notice to the receiving manager.',
+        agentAction:
+          'Agent spotted missed departure scan, checked express van capacity, and drafted ETA alert.',
         preventionNote:
           'Dock departure timers alert dispatch automatically if a staged pallet misses scan-out.',
         aiSummary:
@@ -1752,6 +2077,8 @@ export const SAMPLES: SampleConfig[] = [
           'Repeat restaurant and clinic accounts order this case pack weekly.',
         howToFix:
           'Split reorder between backup regional distributor and standing weekly supplier.',
+        agentAction:
+          'Agent matched standing account demand and queued split-supplier bridge order.',
         preventionNote:
           'Standing account demand forecasting reserves weekly case allocations ahead of supplier cutoffs.',
         aiSummary:
@@ -1767,6 +2094,8 @@ export const SAMPLES: SampleConfig[] = [
           'Pending customer backorders depend on this inbound pallet.',
         howToFix:
           'Hold partial fulfillment notice for affected accounts and offer split shipment on in-stock items.',
+        agentAction:
+          'Agent linked delayed PO-419 to affected buyer orders and prepared split-ship notice.',
         preventionNote:
           'Carrier delay alerts trigger proactive customer split-ship notifications before promised ship dates.',
         aiSummary:
@@ -1782,6 +2111,8 @@ export const SAMPLES: SampleConfig[] = [
           'Invoice reconciliation waits until proof of delivery is attached.',
         howToFix:
           'Request driver photo confirmation upload before end-of-shift route closeout.',
+        agentAction:
+          'Agent flagged missing POD scan at route check-in and sent tablet upload prompt to driver.',
         preventionNote:
           'Route closeout rules require a proof-of-delivery photo or signature scan before marking a stop complete.',
         aiSummary:
@@ -1797,6 +2128,8 @@ export const SAMPLES: SampleConfig[] = [
           'Verified lead times prevent last-minute scrambling during warm weather spikes.',
         howToFix:
           'Confirm updated lead times and minimum order rules with supplier rep this week.',
+        agentAction:
+          'Agent scheduled routine quarterly lead-time verification prompt for buyer desk.',
         preventionNote:
           'Quarterly supplier check-in reminders keep backup lead times accurate inside reorder workflows.',
         aiSummary:

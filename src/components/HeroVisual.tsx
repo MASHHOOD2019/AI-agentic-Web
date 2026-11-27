@@ -16,11 +16,12 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
     return (
       <div className="relative w-full h-full min-h-[300px] lg:min-h-[420px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
         <img
+          data-hero-media
           src={sample.heroImage}
           alt={`${brandName} serving customers in ${city}`}
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center will-change-transform"
         />
         <div
           aria-hidden="true"

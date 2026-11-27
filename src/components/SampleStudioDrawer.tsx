@@ -58,7 +58,8 @@ export function SampleStudioDrawer({
     const brief = [
       `Sample Category: ${activeSample.category} (${activeSample.brandName} in ${city})`,
       `What changes for the owner: ${activeSample.ownerOneLiner}`,
-      `AI Agent Role: ${activeSample.aiAgentJob}`,
+      `Agentic AI Role: ${activeSample.aiAgentJob}`,
+      `Website AI Automations: ${activeSample.agenticAutomations}`,
       `Live Sample Link: ${buildShareUrl()}`,
     ].join('\n');
     try {
@@ -77,7 +78,7 @@ export function SampleStudioDrawer({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="h-11 px-3.5 rounded-xl bg-slate-900 text-white border border-slate-700 shadow-lg flex items-center gap-2 text-xs font-semibold hover:bg-slate-800 transition-colors cursor-pointer"
+          className="h-11 px-3.5 rounded-xl bg-slate-900 text-white border border-slate-700 shadow-lg flex items-center gap-2 text-xs font-semibold hover:bg-slate-800 ios-transition ios-press cursor-pointer"
         >
           <Layers className="w-3.5 h-3.5 text-slate-300" />
           <span className="whitespace-nowrap">
@@ -115,7 +116,7 @@ export function SampleStudioDrawer({
             </div>
 
             <div className="flex-1 overflow-y-auto p-5 space-y-6">
-              {/* Owner 1-Line Summary + AI Agent Job */}
+              {/* Owner 1-Line Summary + Agentic AI Job & Automations */}
               <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
                 <div>
                   <p className="text-[11px] font-semibold text-slate-500 mb-0.5">
@@ -127,10 +128,18 @@ export function SampleStudioDrawer({
                 </div>
                 <div className="pt-2 border-t border-slate-200">
                   <p className="text-[11px] font-semibold text-slate-500 mb-0.5">
-                    Primary AI agent role
+                    Primary Agentic AI role
                   </p>
                   <p className="text-xs text-slate-700 leading-relaxed">
                     {activeSample.aiAgentJob}
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-slate-200">
+                  <p className="text-[11px] font-semibold text-slate-500 mb-0.5">
+                    Embedded website AI automations
+                  </p>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    {activeSample.agenticAutomations}
                   </p>
                 </div>
               </div>
@@ -205,7 +214,7 @@ export function SampleStudioDrawer({
                             onSelectSample(item.id);
                             setOpen(false);
                           }}
-                          className={`w-full px-3 py-2.5 rounded-lg border text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                          className={`w-full px-3 py-2.5 rounded-lg border text-left flex items-center justify-between gap-3 ios-transition ios-press cursor-pointer ${
                             active
                               ? 'bg-slate-900 text-white border-slate-900'
                               : 'bg-white text-slate-800 border-slate-200 hover:border-slate-400'
@@ -244,7 +253,7 @@ export function SampleStudioDrawer({
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="h-10 px-3 rounded-lg bg-slate-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-800 cursor-pointer"
+                  className="h-10 px-3 rounded-lg bg-slate-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-800 ios-transition ios-press cursor-pointer"
                 >
                   {copied === 'link' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied === 'link' ? 'Link copied' : 'Copy Pitch Link'}</span>
@@ -252,7 +261,7 @@ export function SampleStudioDrawer({
                 <button
                   type="button"
                   onClick={handleCopyPitchBrief}
-                  className="h-10 px-3 rounded-lg bg-white text-slate-800 border border-slate-300 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-100 cursor-pointer"
+                  className="h-10 px-3 rounded-lg bg-white text-slate-800 border border-slate-300 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-100 ios-transition ios-press cursor-pointer"
                 >
                   {copied === 'brief' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied === 'brief' ? 'Brief copied' : 'Copy Pitch Brief'}</span>
@@ -264,7 +273,7 @@ export function SampleStudioDrawer({
                   setOpen(false);
                   onEnablePitchMode();
                 }}
-                className="w-full h-9 px-4 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-slate-100 cursor-pointer"
+                className="w-full h-9 px-4 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-slate-100 ios-transition ios-press cursor-pointer"
               >
                 <EyeOff className="w-3.5 h-3.5" />
                 <span>Hide switcher for clean client view</span>

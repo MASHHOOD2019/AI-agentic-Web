@@ -11,6 +11,7 @@ import {Header} from './components/Header';
 import {SampleStudioDrawer} from './components/SampleStudioDrawer';
 import {WebsiteSample} from './components/WebsiteSample';
 import {applyCity, getSampleById} from './data/samples';
+import {useNikeLenisMotion} from './hooks/useNikeLenisMotion';
 import {AuditFinding} from './types';
 
 function readInitialParam(key: string): string | null {
@@ -41,6 +42,8 @@ export default function App() {
   const sample = getSampleById(sampleId);
   const effectiveCity = city.trim() || 'Austin';
   const effectiveBrand = customBrandName.trim() || sample.brandName;
+
+  const {scrollToId} = useNikeLenisMotion(`${sample.id}-${effectiveCity}`);
 
   useEffect(() => {
     document.title = `${effectiveBrand} | ${sample.category} Demo`;
@@ -73,10 +76,7 @@ export default function App() {
       return;
     }
 
-    const el = document.getElementById('book');
-    if (el) {
-      el.scrollIntoView({behavior: 'smooth', block: 'start'});
-    }
+    scrollToId('#book');
   };
 
   const handleOpenChatWithPrompt = (text?: string) => {
@@ -99,11 +99,11 @@ export default function App() {
     setSampleId(id);
     setCustomBrandName('');
     setCallBannerOpen(false);
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    scrollToId('#top');
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div id="top" className="min-h-screen bg-white text-slate-900">
       <Header
         brandName={effectiveBrand}
         tagline={applyCity(sample.tagline, effectiveCity)}
@@ -111,13 +111,15 @@ export default function App() {
         mode={sample.mode}
         onBookClick={handleBookClick}
         onCallDemoClick={() => setCallBannerOpen(true)}
+        onOpenChat={() => setChatOpen(true)}
+        onNavigate={scrollToId}
       />
 
       {/* Non-blocking Demo Call Notification */}
       {callBannerOpen && (
         <div
           role="status"
-          className="fixed top-20 right-4 z-50 max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-lg"
+          className="fixed top-20 right-4 z-50 max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-lg ios-transition"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
@@ -130,8 +132,8 @@ export default function App() {
               <div>
                 <p className="text-xs font-bold text-slate-900">Demo Phone Line: 555-000-0000</p>
                 <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                  This is a placeholder number for demo mode. Use online booking or the live chat
-                  assistant to test an instant booking.
+                  This is a placeholder number for demo mode. Use online booking or the Agentic AI
+                  assistant to test an instant multi-step booking.
                 </p>
                 <div className="mt-2.5 flex items-center gap-3">
                   <button
@@ -141,9 +143,9 @@ export default function App() {
                       handleOpenChatWithPrompt();
                     }}
                     style={{color: sample.primaryColor}}
-                    className="text-xs font-semibold hover:underline cursor-pointer"
+                    className="text-xs font-semibold hover:underline cursor-pointer ios-transition ios-press"
                   >
-                    Open Chat Assistant
+                    Open AI Assistant
                   </button>
                   {sample.mode === 'website' && (
                     <button
@@ -152,7 +154,7 @@ export default function App() {
                         setCallBannerOpen(false);
                         handleBookClick();
                       }}
-                      className="text-xs font-semibold text-slate-700 hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-slate-700 hover:underline cursor-pointer ios-transition ios-press"
                     >
                       Go to Booking Form
                     </button>
@@ -164,7 +166,7 @@ export default function App() {
               type="button"
               onClick={() => setCallBannerOpen(false)}
               aria-label="Dismiss call notice"
-              className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+              className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer ios-transition"
             >
               <X className="w-4 h-4" />
             </button>
@@ -179,6 +181,7 @@ export default function App() {
           brandName={effectiveBrand}
           onOpenChatWithPrompt={handleOpenChatWithPrompt}
           onCallDemoClick={() => setCallBannerOpen(true)}
+          onNavigate={scrollToId}
           bookingTargetRef={bookingTargetRef}
         />
       ) : (
