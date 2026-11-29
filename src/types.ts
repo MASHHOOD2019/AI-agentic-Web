@@ -96,6 +96,32 @@ export interface ContactConfig {
   addressNote: string;
 }
 
+export type AgentActionPermission =
+  | 'info'
+  | 'hours'
+  | 'services'
+  | 'availability'
+  | 'booking'
+  | 'quote'
+  | 'faq'
+  | 'audit'
+  | 'handoff';
+
+export interface ProactiveSuggestion {
+  id: string;
+  headline: string;
+  prompt: string;
+  actionLabel: string;
+  targetSection?: string;
+}
+
+export interface VerifiedPricingRule {
+  mode: 'custom-review-required' | 'diagnostic-fee-illustrative';
+  summary: string;
+  assumptions: string[];
+  illustrativeBaseNote?: string;
+}
+
 export interface SampleConfig {
   id: string;
   number: number;
@@ -125,6 +151,11 @@ export interface SampleConfig {
   bookingSettings: BookingSettings;
   chatbotInstructions: ChatbotInstructions;
   contactConfig: ContactConfig;
+  agentPersonality: string;
+  allowedActions: AgentActionPermission[];
+  proactiveSuggestions: ProactiveSuggestion[];
+  emergencyKeywords: string[];
+  pricingRule: VerifiedPricingRule;
   faqQuickAnswers: {
     price: string;
     timing: string;
@@ -152,6 +183,30 @@ export interface BookingDraft {
   notes: string;
 }
 
+export interface SessionMemoryContext {
+  sessionId: string;
+  customerName?: string;
+  customerPhone?: string;
+  customerEmail?: string;
+  selectedService?: string;
+  preferredDate?: string;
+  preferredTime?: string;
+  location?: string;
+  quoteRequirements?: string;
+  unresolvedRequests?: string[];
+  privacyConsent?: boolean;
+  lastUpdated?: string;
+}
+
+export interface PendingActionDraft {
+  kind: 'booking' | 'quote' | 'handoff';
+  title: string;
+  statusLabel: string;
+  summary: string;
+  requiresConfirmation: boolean;
+  payload: Record<string, unknown>;
+}
+
 export interface ChatMessage {
   id: string;
   sender: 'agent' | 'user';
@@ -159,6 +214,8 @@ export interface ChatMessage {
   stepBadge?: string;
   responseMode?: 'live-ai' | 'demo-scripted' | 'handoff';
   needsHumanHandoff?: boolean;
+  executedTools?: string[];
+  pendingAction?: PendingActionDraft | null;
   quickReplies?: string[];
   timestamp: string;
 }

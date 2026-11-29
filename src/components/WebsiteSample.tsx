@@ -66,7 +66,10 @@ export function WebsiteSample({
   const [quoteName, setQuoteName] = useState<string>('');
   const [quoteContact, setQuoteContact] = useState<string>('');
   const [quoteError, setQuoteError] = useState<string>('');
+  const [quoteSubmitting, setQuoteSubmitting] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
+  const [quoteRefId, setQuoteRefId] = useState('');
+  const [quoteStatus, setQuoteStatus] = useState('pending_business_review');
   const [copiedQuote, setCopiedQuote] = useState(false);
 
   // Booking Form state
@@ -81,7 +84,10 @@ export function WebsiteSample({
   const [customerPhone, setCustomerPhone] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
   const [formError, setFormError] = useState('');
+  const [bookingSubmitting, setBookingSubmitting] = useState(false);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [bookingRefId, setBookingRefId] = useState('');
+  const [bookingStatus, setBookingStatus] = useState('requested');
   const [copiedBooking, setCopiedBooking] = useState(false);
 
   // Service Area interactive check state
@@ -104,7 +110,10 @@ export function WebsiteSample({
     setQuoteArea(updatedAreas[0] || city);
     setQuoteNotes('');
     setQuoteError('');
+    setQuoteSubmitting(false);
     setQuoteSubmitted(false);
+    setQuoteRefId('');
+    setQuoteStatus('pending_business_review');
     setDraft({
       service: firstService,
       date: getTodayIsoDate(),
@@ -113,7 +122,10 @@ export function WebsiteSample({
       notes: '',
     });
     setFormError('');
+    setBookingSubmitting(false);
     setBookingConfirmed(false);
+    setBookingRefId('');
+    setBookingStatus('requested');
     setCheckedArea(null);
     setOpenFaqIndex(0);
     setHowImgError(false);
@@ -158,7 +170,7 @@ export function WebsiteSample({
     onNavigate('#book');
   };
 
-  const handleQuoteSubmit = (e: FormEvent) => {
+  const handleQuoteSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const cleanNotes = quoteNotes.trim();
     const cleanName = quoteName.trim();
@@ -171,7 +183,7 @@ export function WebsiteSample({
       return;
     }
     if (cleanName.length < 2) {
-      setQuoteError('Please enter your name for the quotation summary.');
+      setQuoteError('Please enter your name for the quotation request.');
       return;
     }
     if (!isEmail && digits.length < 7) {
@@ -180,7 +192,47 @@ export function WebsiteSample({
     }
 
     setQuoteError('');
-    setQuoteSubmitted(true);
+    setQuoteSubmitting(true);
+
+    try {
+      const response = await fetch('/api/submissions', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          type: 'quote',
+          sampleId: sample.id,
+          brandName,
+          city,
+          service: quoteService,
+          detailOption: quoteDetail,
+          requirements: cleanNotes,
+          timeframe: quoteWhen,
+          area: sample.bookingSettings.requiresLocation ? quoteArea : undefined,
+          customerName: cleanName,
+          customerContact: cleanContact,
+          source: 'website-form',
+        }),
+      });
+      const data = (await response.json()) as {
+        ok?: boolean;
+        referenceId?: string;
+        status?: string;
+        message?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setQuoteError(data.message || 'Unable to log quote request. Please check your details.');
+        return;
+      }
+
+      setQuoteRefId(data.referenceId || '');
+      setQuoteStatus(data.status || 'pending_business_review');
+      setQuoteSubmitted(true);
+    } catch {
+      setQuoteError('Network error while submitting quote request. Please try again.');
+    } finally {
+      setQuoteSubmitting(false);
+    }
   };
 
   const handleLockSlotFromQuote = () => {
@@ -217,7 +269,7 @@ export function WebsiteSample({
     onNavigate('#book');
   };
 
-  const handleBookingSubmit = (e: FormEvent) => {
+  const handleBookingSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const cleanName = customerName.trim();
     const digits = customerPhone.replace(/\D/g, '');
@@ -242,22 +294,69 @@ export function WebsiteSample({
     }
 
     setFormError('');
-    setBookingConfirmed(true);
+    setBookingSubmitting(true);
+
+    try {
+      const response = await fetch('/api/submissions', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          type: 'booking',
+          sampleId: sample.id,
+          brandName,
+          city,
+          service: draft.service,
+          preferredDate: draft.date,
+          preferredTime: draft.time,
+          area: draft.area,
+          customerName: cleanName,
+          customerPhone: customerPhone.trim(),
+          customerEmail: cleanEmail || undefined,
+          notes: draft.notes.trim() || undefined,
+          source: 'website-form',
+        }),
+      });
+
+      const data = (await response.json()) as {
+        ok?: boolean;
+        referenceId?: string;
+        status?: string;
+        message?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setFormError(data.message || 'Unable to submit booking request. Please verify your details.');
+        return;
+      }
+
+      setBookingRefId(data.referenceId || '');
+      setBookingStatus(data.status || 'requested');
+      setBookingConfirmed(true);
+    } catch {
+      setFormError('Network error while logging booking request. Please try again.');
+    } finally {
+      setBookingSubmitting(false);
+    }
   };
 
   const quoteSummaryText = [
-    `Demo Quotation Request Summary (${brandName} - ${city})`,
+    `Quote Request Summary (${brandName} - ${city})`,
+    ...(quoteRefId ? [`Reference ID: ${quoteRefId}`] : []),
+    `Status: ${quoteStatus}`,
     `Service: ${quoteService}`,
     `${applyCity(sample.quoteFormConfig.detailLabel, city)}: ${quoteDetail}`,
     `Requirement: ${quoteNotes.trim()}`,
     `Timeframe: ${quoteWhen}`,
     ...(sample.bookingSettings.requiresLocation ? [`Area: ${quoteArea}, ${city}`] : []),
+    `Pricing Policy: ${sample.pricingRule.summary}`,
     `Contact: ${quoteName.trim()} (${quoteContact.trim()})`,
     `Note: ${AGENCY_CONFIG.demoNotice}`,
   ].join('\n');
 
   const bookingSummaryText = [
-    `Demo Booking Request Summary (${brandName} - ${city})`,
+    `Booking Request Summary (${brandName} - ${city})`,
+    ...(bookingRefId ? [`Reference ID: ${bookingRefId}`] : []),
+    `Status: ${bookingStatus} (pending business confirmation)`,
     `Customer: ${customerName.trim()} (${customerPhone.trim()}${
       customerEmail.trim() ? `, ${customerEmail.trim()}` : ''
     })`,
@@ -265,7 +364,7 @@ export function WebsiteSample({
     `Preferred Date & Time: ${draft.date} · ${draft.time}`,
     `Location: ${draft.area}, ${city}`,
     ...(draft.notes.trim() ? [`Notes: ${draft.notes.trim()}`] : []),
-    `Note: Illustrative demo request only. No real appointment was booked.`,
+    `Note: Interactive sample request logged for demo validation. No real calendar appointment was confirmed.`,
   ].join('\n');
 
   const selectedServiceObj = sample.services.find((s) => s.title === draft.service);
@@ -623,7 +722,12 @@ export function WebsiteSample({
             >
               {sample.quoteFormConfig.heading}
             </h2>
-            <p className="text-sm text-slate-600 mb-6">{sample.quoteFormConfig.description}</p>
+            <p className="text-sm text-slate-600 mb-3">{sample.quoteFormConfig.description}</p>
+
+            <div className="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 mb-5 text-xs text-slate-700 space-y-1">
+              <p className="font-semibold text-slate-900">Pricing &amp; Estimate Policy</p>
+              <p>{sample.pricingRule.summary}</p>
+            </div>
 
             {quoteSubmitted ? (
               <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-4">
@@ -634,15 +738,22 @@ export function WebsiteSample({
                   />
                   <div>
                     <p className="text-sm font-bold text-slate-900">
-                      Demo Quotation Request Summary
+                      Quote Request Logged ({quoteRefId || 'Pending Review'})
                     </p>
                     <p className="text-xs text-slate-600 mt-0.5">
-                      Simulated summary only. No real price quote or email was dispatched.
+                      Status: <span className="font-semibold text-slate-900">{quoteStatus}</span>.{' '}
+                      Final pricing is reviewed by a team member; no automatic binding quote was issued.
                     </p>
                   </div>
                 </div>
 
                 <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5 text-xs space-y-1.5 text-slate-700">
+                  {quoteRefId && (
+                    <p>
+                      <span className="font-semibold text-slate-900">Reference ID:</span>{' '}
+                      <span className="font-mono">{quoteRefId}</span>
+                    </p>
+                  )}
                   <p>
                     <span className="font-semibold text-slate-900">Service:</span> {quoteService}
                   </p>
@@ -664,6 +775,16 @@ export function WebsiteSample({
                     <span className="font-semibold text-slate-900">Contact:</span>{' '}
                     {quoteName.trim()} ({quoteContact.trim()})
                   </p>
+                </div>
+
+                <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 space-y-1">
+                  <p className="font-semibold text-slate-800">How pricing is evaluated</p>
+                  <p>{sample.pricingRule.summary}</p>
+                  <ul className="list-disc pl-4 space-y-0.5">
+                    {sample.pricingRule.assumptions.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-2">
@@ -858,10 +979,11 @@ export function WebsiteSample({
 
                 <button
                   type="submit"
+                  disabled={quoteSubmitting}
                   style={{backgroundColor: sample.secondaryColor}}
-                  className="w-full h-11 text-sm font-semibold text-white rounded-lg hover:opacity-95 ios-transition ios-press cursor-pointer"
+                  className="w-full h-11 text-sm font-semibold text-white rounded-lg hover:opacity-95 disabled:opacity-60 ios-transition ios-press cursor-pointer"
                 >
-                  Generate Demo Quote Summary
+                  {quoteSubmitting ? 'Submitting Quote Request...' : 'Submit Quote Request'}
                 </button>
               </form>
             )}
@@ -898,11 +1020,12 @@ export function WebsiteSample({
                   />
                   <div>
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-1">
-                      Demo Booking Request Logged (Simulated)
+                      Booking Request Logged {bookingRefId ? `(${bookingRefId})` : ''}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-700">
-                      This is an interactive demo confirmation for {customerName} ({customerPhone}
-                      {customerEmail ? `, ${customerEmail}` : ''}). No real appointment was created.
+                      Status: <span className="font-semibold text-slate-900">{bookingStatus}</span>{' '}
+                      (pending business confirmation) for {customerName} ({customerPhone}
+                      {customerEmail ? `, ${customerEmail}` : ''}). No real calendar appointment was finalized.
                     </p>
                   </div>
                 </div>
@@ -1149,10 +1272,11 @@ export function WebsiteSample({
 
                 <button
                   type="submit"
+                  disabled={bookingSubmitting}
                   style={{backgroundColor: sample.primaryColor}}
-                  className="w-full h-12 text-sm font-semibold text-white rounded-lg hover:opacity-95 ios-transition ios-press cursor-pointer"
+                  className="w-full h-12 text-sm font-semibold text-white rounded-lg hover:opacity-95 disabled:opacity-60 ios-transition ios-press cursor-pointer"
                 >
-                  Submit Demo Booking Request
+                  {bookingSubmitting ? 'Logging Booking Request...' : 'Submit Booking Request'}
                 </button>
               </form>
             )}

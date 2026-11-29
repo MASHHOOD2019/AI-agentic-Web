@@ -21,7 +21,10 @@ export function AgencyContactSection() {
   ]);
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [referenceId, setReferenceId] = useState('');
+  const [storageInfo, setStorageInfo] = useState('');
   const [copiedBrief, setCopiedBrief] = useState(false);
 
   const toggleCapability = (cap: string) => {
@@ -31,7 +34,7 @@ export function AgencyContactSection() {
     );
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const cleanName = name.trim();
     const cleanEmail = email.trim();
@@ -60,11 +63,51 @@ export function AgencyContactSection() {
     }
 
     setError('');
-    setSubmitted(true);
+    setSubmitting(true);
+
+    try {
+      const response = await fetch('/api/submissions', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          type: 'inquiry',
+          name: cleanName,
+          email: cleanEmail,
+          businessType: cleanBiz,
+          capabilities: selectedCapabilities,
+          notes: cleanNotes,
+        }),
+      });
+      const data = (await response.json()) as {
+        ok?: boolean;
+        referenceId?: string;
+        storageBackend?: string;
+        webhookSent?: boolean;
+        message?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setError(data.message || 'Unable to log project inquiry right now.');
+        return;
+      }
+
+      setReferenceId(data.referenceId || '');
+      setStorageInfo(
+        data.webhookSent
+          ? 'Logged on server and forwarded via configured webhook.'
+          : `Logged on server (${data.storageBackend || 'backend store'}). You can also copy the brief below.`
+      );
+      setSubmitted(true);
+    } catch {
+      setError('Network error while submitting your inquiry. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inquiryBrief = [
     `Project Inquiry for ${AGENCY_CONFIG.brandName}`,
+    ...(referenceId ? [`Reference ID: ${referenceId}`] : []),
     `Name: ${name.trim()}`,
     `Email: ${email.trim()}`,
     `Business / Industry: ${businessType.trim()}`,
@@ -116,12 +159,11 @@ export function AgencyContactSection() {
                     <CheckCircle2 className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
                     <div>
                       <h3 className="font-display text-xl font-bold text-slate-900">
-                        Project Brief Prepared
+                        Project Inquiry Logged {referenceId ? `(${referenceId})` : ''}
                       </h3>
                       <p className="text-sm text-slate-600 mt-1">
-                        Your inquiry details have been validated and formatted below. Because this
-                        demo site does not store private form submissions in a database, copy your
-                        formatted brief below to share directly with Mashhood Ali.
+                        {storageInfo ||
+                          'Your inquiry has been validated and logged. Copy the brief below if you would like a local copy for your records.'}
                       </p>
                     </div>
                   </div>
@@ -269,10 +311,11 @@ export function AgencyContactSection() {
 
                   <button
                     type="submit"
-                    className="w-full h-11 rounded-lg bg-slate-900 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-slate-800 ios-transition ios-press cursor-pointer"
+                    disabled={submitting}
+                    className="w-full h-11 rounded-lg bg-slate-900 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-slate-800 disabled:opacity-60 ios-transition ios-press cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Prepare Custom Project Brief</span>
+                    <span>{submitting ? 'Submitting Inquiry...' : 'Submit Custom Build Request'}</span>
                   </button>
                 </form>
               )}

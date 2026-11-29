@@ -1,4 +1,5 @@
 import {SampleConfig} from '../types';
+import {CATEGORY_INTELLIGENCE, CategoryIntelligence} from './categoryIntelligence';
 import {CATEGORY_PROFILES, CategoryProfile} from './categoryProfiles';
 
 export const CITY_PRESETS = ['Austin', 'Denver', 'Seattle', 'Chicago', 'Miami', 'Boston'] as const;
@@ -32,7 +33,7 @@ export function applyCity(text: string, city: string): string {
   return text.replace(/\{CITY\}/g, city.trim() || 'Austin');
 }
 
-type RawSampleConfig = Omit<SampleConfig, keyof CategoryProfile>;
+type RawSampleConfig = Omit<SampleConfig, keyof CategoryProfile | keyof CategoryIntelligence>;
 
 const RAW_SAMPLES: RawSampleConfig[] = [
   {
@@ -2152,25 +2153,54 @@ const RAW_SAMPLES: RawSampleConfig[] = [
 
 export const SAMPLES: SampleConfig[] = RAW_SAMPLES.map((sample) => {
   const profile = CATEGORY_PROFILES[sample.id] || CATEGORY_PROFILES['home-services'];
+  const intelligence =
+    CATEGORY_INTELLIGENCE[sample.id] || CATEGORY_INTELLIGENCE['home-services'];
   return {
     ...sample,
     ...profile,
+    ...intelligence,
+    faqQuickAnswers: {
+      ...sample.faqQuickAnswers,
+      timing: profile.chatbotInstructions.hoursSummary,
+    },
   };
 });
 
+const CATEGORY_ALIASES: Record<string, string> = {
+  'real-estate': 'real-estate-agency',
+  restaurant: 'restaurant-cafe',
+  'legal-accounting': 'law-finance',
+  ecommerce: 'ecommerce-store',
+  'real-estate-agent': 'single-real-estate-agent',
+  'salon-medspa': 'salon-spa',
+  'fitness-wellness': 'gym-fitness',
+  automotive: 'car-auto',
+  'saas-b2b': 'saas-docs-audit',
+  'website-audit-dashboard': 'saas-docs-audit',
+};
+
+export function isValidSampleId(id: string | null): boolean {
+  if (!id) return false;
+  const resolved = CATEGORY_ALIASES[id] || id;
+  return SAMPLES.some((s) => s.id === resolved);
+}
+
 export function getSampleById(id: string | null): SampleConfig {
   if (!id) return SAMPLES[0];
-  return SAMPLES.find((s) => s.id === id) || SAMPLES[0];
+  const resolved = CATEGORY_ALIASES[id] || id;
+  return SAMPLES.find((s) => s.id === resolved) || SAMPLES[0];
 }
 
 export function getSampleByPathOrParam(pathname: string, catParam: string | null): SampleConfig {
   if (catParam) {
-    const matchedParam = SAMPLES.find((s) => s.id === catParam);
+    const resolvedParam = CATEGORY_ALIASES[catParam] || catParam;
+    const matchedParam = SAMPLES.find((s) => s.id === resolvedParam);
     if (matchedParam) return matchedParam;
   }
   const cleanSlug = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   if (cleanSlug) {
-    const matchedPath = SAMPLES.find((s) => s.id === cleanSlug);
+    const resolvedSlug = CATEGORY_ALIASES[cleanSlug] || cleanSlug;
+    const matchedPath = SAMPLES.find((s) => s.id === resolvedSlug);
     if (matchedPath) return matchedPath;
   }
   return SAMPLES[0];

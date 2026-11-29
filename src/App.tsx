@@ -266,6 +266,7 @@ export default function App() {
         isOpen={chatOpen}
         onOpenChange={setChatOpen}
         externalPrompt={externalPrompt}
+        onNavigate={scrollToId}
       />
 
       <SampleStudioDrawer
