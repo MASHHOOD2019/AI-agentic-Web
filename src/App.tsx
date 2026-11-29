@@ -3,16 +3,19 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {Phone, X} from 'lucide-react';
+import {AgencyContactSection} from './components/AgencyContactSection';
 import {AiAgentWidget} from './components/AiAgentWidget';
 import {AuditDashboardSample} from './components/AuditDashboardSample';
 import {Header} from './components/Header';
+import {MashhoodShowcase} from './components/MashhoodShowcase';
 import {SampleStudioDrawer} from './components/SampleStudioDrawer';
 import {WebsiteSample} from './components/WebsiteSample';
-import {applyCity, getSampleById} from './data/samples';
+import {AGENCY_CONFIG} from './config/siteConfig';
+import {getSampleByPathOrParam} from './data/samples';
 import {useNikeLenisMotion} from './hooks/useNikeLenisMotion';
-import {AuditFinding} from './types';
+import {AuditFinding, SampleConfig} from './types';
 
 function readInitialParam(key: string): string | null {
   if (typeof window === 'undefined') return null;
@@ -20,10 +23,16 @@ function readInitialParam(key: string): string | null {
 }
 
 export default function App() {
-  const [sampleId, setSampleId] = useState<string>(() => readInitialParam('cat') || 'home-services');
+  const [sampleId, setSampleId] = useState<string>(() => {
+    if (typeof window === 'undefined') return 'home-services';
+    return getSampleByPathOrParam(window.location.pathname, readInitialParam('cat')).id;
+  });
   const [city, setCity] = useState<string>(() => readInitialParam('city') || 'Austin');
   const [customBrandName, setCustomBrandName] = useState<string>(
     () => readInitialParam('brand') || ''
+  );
+  const [customPrimaryColor, setCustomPrimaryColor] = useState<string>(
+    () => readInitialParam('color') || ''
   );
   const [pitchMode, setPitchMode] = useState<boolean>(
     () => readInitialParam('pitch') === '1'
@@ -39,24 +48,57 @@ export default function App() {
 
   const bookingTargetRef = useRef<HTMLElement | null>(null);
 
-  const sample = getSampleById(sampleId);
+  const baseSample = getSampleByPathOrParam('', sampleId);
   const effectiveCity = city.trim() || 'Austin';
-  const effectiveBrand = customBrandName.trim() || sample.brandName;
+  const effectiveBrand = customBrandName.trim() || baseSample.brandName;
 
-  const {scrollToId} = useNikeLenisMotion(`${sample.id}-${effectiveCity}`);
+  const sample: SampleConfig = useMemo(() => {
+    if (!customPrimaryColor) return baseSample;
+    const preset = AGENCY_CONFIG.colorPresets.find((p) => p.primary === customPrimaryColor);
+    return {
+      ...baseSample,
+      primaryColor: customPrimaryColor,
+      secondaryColor: preset ? preset.secondary : baseSample.secondaryColor,
+      accentLightBg: preset ? preset.bg : baseSample.accentLightBg,
+    };
+  }, [baseSample, customPrimaryColor]);
+
+  const {scrollToId} = useNikeLenisMotion(`${sample.id}-${effectiveCity}-${pitchMode}`);
 
   useEffect(() => {
-    document.title = `${effectiveBrand} | ${sample.category} Demo`;
-  }, [effectiveBrand, sample.category]);
+    document.title = pitchMode
+      ? `${effectiveBrand} | ${sample.category} Demo (${AGENCY_CONFIG.brandName})`
+      : `${AGENCY_CONFIG.brandName} | ${AGENCY_CONFIG.positioning}`;
+  }, [effectiveBrand, sample.category, pitchMode]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const next = getSampleByPathOrParam(window.location.pathname, params.get('cat'));
+      setSampleId(next.id);
+      setPitchMode(params.get('pitch') === '1');
+      if (params.get('city')) setCity(params.get('city') || 'Austin');
+      setCustomBrandName(params.get('brand') || '');
+      setCustomPrimaryColor(params.get('color') || '');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    url.searchParams.set('cat', sample.id);
+    url.pathname = `/${sample.id}`;
+    url.searchParams.delete('cat');
     url.searchParams.set('city', effectiveCity);
     if (customBrandName.trim()) {
       url.searchParams.set('brand', customBrandName.trim());
     } else {
       url.searchParams.delete('brand');
+    }
+    if (customPrimaryColor) {
+      url.searchParams.set('color', customPrimaryColor);
+    } else {
+      url.searchParams.delete('color');
     }
     if (pitchMode) {
       url.searchParams.set('pitch', '1');
@@ -64,7 +106,7 @@ export default function App() {
       url.searchParams.delete('pitch');
     }
     window.history.replaceState({}, '', url.toString());
-  }, [sample.id, effectiveCity, customBrandName, pitchMode]);
+  }, [sample.id, effectiveCity, customBrandName, customPrimaryColor, pitchMode]);
 
   const handleBookClick = () => {
     if (sample.mode === 'dashboard') {
@@ -98,22 +140,38 @@ export default function App() {
   const handleSelectSample = (id: string) => {
     setSampleId(id);
     setCustomBrandName('');
+    setCustomPrimaryColor('');
     setCallBannerOpen(false);
-    scrollToId('#top');
+    if (pitchMode) {
+      scrollToId('#top');
+    } else {
+      scrollToId('#demo-workspace');
+    }
   };
 
   return (
     <div id="top" className="min-h-screen bg-white text-slate-900">
       <Header
         brandName={effectiveBrand}
-        tagline={applyCity(sample.tagline, effectiveCity)}
         primaryColor={sample.primaryColor}
         mode={sample.mode}
+        pitchMode={pitchMode}
         onBookClick={handleBookClick}
         onCallDemoClick={() => setCallBannerOpen(true)}
         onOpenChat={() => setChatOpen(true)}
         onNavigate={scrollToId}
       />
+
+      {!pitchMode && (
+        <MashhoodShowcase
+          activeSample={sample}
+          city={effectiveCity}
+          onSelectSample={handleSelectSample}
+          onChangeCity={setCity}
+          onNavigate={scrollToId}
+          onOpenChat={() => setChatOpen(true)}
+        />
+      )}
 
       {/* Non-blocking Demo Call Notification */}
       {callBannerOpen && (
@@ -130,10 +188,12 @@ export default function App() {
                 <Phone className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-xs font-bold text-slate-900">Demo Phone Line: 555-000-0000</p>
+                <p className="text-xs font-bold text-slate-900">
+                  Illustrative Demo Number: {sample.contactConfig.demoPhone}
+                </p>
                 <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                  This is a placeholder number for demo mode. Use online booking or the Agentic AI
-                  assistant to test an instant multi-step booking.
+                  Placeholder demo line only. Test the booking form, quotation workflow, or AI
+                  support assistant below.
                 </p>
                 <div className="mt-2.5 flex items-center gap-3">
                   <button
@@ -145,7 +205,7 @@ export default function App() {
                     style={{color: sample.primaryColor}}
                     className="text-xs font-semibold hover:underline cursor-pointer ios-transition ios-press"
                   >
-                    Open AI Assistant
+                    Open Support Assistant
                   </button>
                   {sample.mode === 'website' && (
                     <button
@@ -174,26 +234,30 @@ export default function App() {
         </div>
       )}
 
-      {sample.mode === 'website' ? (
-        <WebsiteSample
-          sample={sample}
-          city={effectiveCity}
-          brandName={effectiveBrand}
-          onOpenChatWithPrompt={handleOpenChatWithPrompt}
-          onCallDemoClick={() => setCallBannerOpen(true)}
-          onNavigate={scrollToId}
-          bookingTargetRef={bookingTargetRef}
-        />
-      ) : (
-        <AuditDashboardSample
-          sample={sample}
-          city={effectiveCity}
-          brandName={effectiveBrand}
-          onExplainFinding={handleExplainFinding}
-          onOpenChatWithPrompt={handleOpenChatWithPrompt}
-          onCallDemoClick={() => setCallBannerOpen(true)}
-        />
-      )}
+      <div id="demo-workspace" className="scroll-mt-16">
+        {sample.mode === 'website' ? (
+          <WebsiteSample
+            sample={sample}
+            city={effectiveCity}
+            brandName={effectiveBrand}
+            onOpenChatWithPrompt={handleOpenChatWithPrompt}
+            onCallDemoClick={() => setCallBannerOpen(true)}
+            onNavigate={scrollToId}
+            bookingTargetRef={bookingTargetRef}
+          />
+        ) : (
+          <AuditDashboardSample
+            sample={sample}
+            city={effectiveCity}
+            brandName={effectiveBrand}
+            onExplainFinding={handleExplainFinding}
+            onOpenChatWithPrompt={handleOpenChatWithPrompt}
+            onCallDemoClick={() => setCallBannerOpen(true)}
+          />
+        )}
+      </div>
+
+      {!pitchMode && <AgencyContactSection />}
 
       <AiAgentWidget
         sample={sample}
@@ -208,9 +272,11 @@ export default function App() {
         activeSample={sample}
         city={effectiveCity}
         customBrandName={customBrandName}
+        customPrimaryColor={customPrimaryColor}
         onSelectSample={handleSelectSample}
         onChangeCity={setCity}
         onChangeBrandName={setCustomBrandName}
+        onChangePrimaryColor={setCustomPrimaryColor}
         pitchMode={pitchMode}
         onEnablePitchMode={() => setPitchMode(true)}
       />

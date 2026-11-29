@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {Check, Copy, EyeOff, Layers, X} from 'lucide-react';
+import {AGENCY_CONFIG} from '../config/siteConfig';
 import {CITY_PRESETS, SAMPLES} from '../data/samples';
 import {SampleConfig} from '../types';
 
@@ -7,9 +8,11 @@ interface SampleStudioDrawerProps {
   activeSample: SampleConfig;
   city: string;
   customBrandName: string;
+  customPrimaryColor: string;
   onSelectSample: (id: string) => void;
   onChangeCity: (city: string) => void;
   onChangeBrandName: (name: string) => void;
+  onChangePrimaryColor: (color: string) => void;
   pitchMode: boolean;
   onEnablePitchMode: () => void;
 }
@@ -18,9 +21,11 @@ export function SampleStudioDrawer({
   activeSample,
   city,
   customBrandName,
+  customPrimaryColor,
   onSelectSample,
   onChangeCity,
   onChangeBrandName,
+  onChangePrimaryColor,
   pitchMode,
   onEnablePitchMode,
 }: SampleStudioDrawerProps) {
@@ -32,14 +37,14 @@ export function SampleStudioDrawer({
   }
 
   const buildShareUrl = () => {
-    const url = new URL(window.location.href);
-    url.searchParams.set('cat', activeSample.id);
+    const url = new URL(window.location.origin + '/' + activeSample.id);
     url.searchParams.set('city', city);
     url.searchParams.set('pitch', '1');
     if (customBrandName.trim()) {
       url.searchParams.set('brand', customBrandName.trim());
-    } else {
-      url.searchParams.delete('brand');
+    }
+    if (customPrimaryColor) {
+      url.searchParams.set('color', customPrimaryColor);
     }
     return url.toString();
   };
@@ -56,11 +61,11 @@ export function SampleStudioDrawer({
 
   const handleCopyPitchBrief = async () => {
     const brief = [
-      `Sample Category: ${activeSample.category} (${activeSample.brandName} in ${city})`,
-      `What changes for the owner: ${activeSample.ownerOneLiner}`,
-      `Agentic AI Role: ${activeSample.aiAgentJob}`,
-      `Website AI Automations: ${activeSample.agenticAutomations}`,
-      `Live Sample Link: ${buildShareUrl()}`,
+      `Built by Mashhood Ali | ${AGENCY_CONFIG.positioning}`,
+      `Sample Category: ${activeSample.category} (${customBrandName.trim() || activeSample.brandName} in ${city})`,
+      `Owner Value: ${activeSample.ownerOneLiner}`,
+      `AI Workflow Focus: ${activeSample.agenticAutomations}`,
+      `Client Demo Link: ${buildShareUrl()}`,
     ].join('\n');
     try {
       await navigator.clipboard.writeText(brief);
@@ -82,7 +87,7 @@ export function SampleStudioDrawer({
         >
           <Layers className="w-3.5 h-3.5 text-slate-300" />
           <span className="whitespace-nowrap">
-            Sample {activeSample.number}/15: {activeSample.category}
+            Customize Demo ({activeSample.number}/15)
           </span>
         </button>
       </div>
@@ -92,17 +97,17 @@ export function SampleStudioDrawer({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Universal Sample Switcher"
+          aria-label="Client Demo Customizer"
           className="fixed inset-0 z-50 flex justify-start bg-slate-950/40 backdrop-blur-[1px]"
         >
           <div className="w-full max-w-md bg-white h-full border-r border-slate-200 flex flex-col shadow-2xl">
             <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-base font-bold text-slate-900">
-                  Universal Sample Generator
+                  Demo Configurator ({AGENCY_CONFIG.brandName})
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Pick a category once and share the live link.
+                  Tailor category, city, brand name, and color before sharing.
                 </p>
               </div>
               <button
@@ -116,11 +121,10 @@ export function SampleStudioDrawer({
             </div>
 
             <div className="flex-1 overflow-y-auto p-5 space-y-6">
-              {/* Owner 1-Line Summary + Agentic AI Job & Automations */}
               <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
                 <div>
                   <p className="text-[11px] font-semibold text-slate-500 mb-0.5">
-                    What changes for the owner
+                    Business goal demonstrated
                   </p>
                   <p className="text-xs text-slate-800 leading-relaxed">
                     {activeSample.ownerOneLiner}
@@ -128,15 +132,7 @@ export function SampleStudioDrawer({
                 </div>
                 <div className="pt-2 border-t border-slate-200">
                   <p className="text-[11px] font-semibold text-slate-500 mb-0.5">
-                    Primary Agentic AI role
-                  </p>
-                  <p className="text-xs text-slate-700 leading-relaxed">
-                    {activeSample.aiAgentJob}
-                  </p>
-                </div>
-                <div className="pt-2 border-t border-slate-200">
-                  <p className="text-[11px] font-semibold text-slate-500 mb-0.5">
-                    Embedded website AI automations
+                    Configured workflows
                   </p>
                   <p className="text-xs text-slate-700 leading-relaxed">
                     {activeSample.agenticAutomations}
@@ -150,7 +146,7 @@ export function SampleStudioDrawer({
                   htmlFor="studio-city"
                   className="block text-xs font-semibold text-slate-700 mb-2"
                 >
-                  Generic US City
+                  Target City
                 </label>
                 <div className="flex flex-wrap gap-1.5 mb-2">
                   {CITY_PRESETS.map((preset) => (
@@ -173,6 +169,7 @@ export function SampleStudioDrawer({
                   type="text"
                   value={city}
                   onChange={(e) => onChangeCity(e.target.value)}
+                  maxLength={60}
                   placeholder="Enter any US city"
                   className="w-full h-9 px-3 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg"
                 />
@@ -184,22 +181,64 @@ export function SampleStudioDrawer({
                   htmlFor="studio-brand"
                   className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
-                  Generic Brand Name (optional override)
+                  Business Name Override (for live client preview)
                 </label>
                 <input
                   id="studio-brand"
                   type="text"
                   value={customBrandName}
                   onChange={(e) => onChangeBrandName(e.target.value)}
+                  maxLength={80}
                   placeholder={activeSample.brandName}
                   className="w-full h-9 px-3 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg"
                 />
               </div>
 
+              {/* Brand Color Preset */}
+              <div>
+                <span className="block text-xs font-semibold text-slate-700 mb-2">
+                  Brand Color Preset
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onChangePrimaryColor('')}
+                    className={`px-2.5 py-1.5 text-xs font-medium rounded-md border cursor-pointer ${
+                      !customPrimaryColor
+                        ? 'bg-slate-900 text-white border-slate-900'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+                    }`}
+                  >
+                    Category Default
+                  </button>
+                  {AGENCY_CONFIG.colorPresets.map((preset) => {
+                    const active = customPrimaryColor === preset.primary;
+                    return (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => onChangePrimaryColor(preset.primary)}
+                        className={`px-2.5 py-1.5 text-xs font-medium rounded-md border inline-flex items-center gap-1.5 cursor-pointer ${
+                          active
+                            ? 'bg-slate-900 text-white border-slate-900'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+                        }`}
+                      >
+                        <span
+                          className="w-2.5 h-2.5 rounded-full"
+                          style={{backgroundColor: preset.primary}}
+                        />
+                        <span>{preset.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Category List (1 to 15) */}
               <div>
                 <p className="text-xs font-semibold text-slate-700 mb-2">
-                  All 15 Category Samples
+                  All 15 Category Demos
                 </p>
                 <div className="space-y-1.5">
                   {[...SAMPLES]
@@ -256,7 +295,7 @@ export function SampleStudioDrawer({
                   className="h-10 px-3 rounded-lg bg-slate-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-800 ios-transition ios-press cursor-pointer"
                 >
                   {copied === 'link' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied === 'link' ? 'Link copied' : 'Copy Pitch Link'}</span>
+                  <span>{copied === 'link' ? 'Link copied' : 'Copy Client Link'}</span>
                 </button>
                 <button
                   type="button"
@@ -276,7 +315,7 @@ export function SampleStudioDrawer({
                 className="w-full h-9 px-4 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-slate-100 ios-transition ios-press cursor-pointer"
               >
                 <EyeOff className="w-3.5 h-3.5" />
-                <span>Hide switcher for clean client view</span>
+                <span>Preview isolated client view</span>
               </button>
             </div>
           </div>

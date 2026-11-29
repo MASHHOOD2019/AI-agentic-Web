@@ -29,6 +29,8 @@ export interface ServiceItem {
   automationTag: string;
   icon: ServiceIconKey;
   jobHint: string;
+  durationNote?: string;
+  pricingNote?: string;
 }
 
 export interface FaqItem {
@@ -66,6 +68,34 @@ export interface AutomationSimulation {
   handoffSummary: string;
 }
 
+export interface QuoteFormConfig {
+  heading: string;
+  description: string;
+  detailLabel: string;
+  detailOptions: string[];
+  notesLabel: string;
+  notesPlaceholder: string;
+}
+
+export interface BookingSettings {
+  timeWindows: string[];
+  locationLabel: string;
+  requiresLocation: boolean;
+}
+
+export interface ChatbotInstructions {
+  scopePolicy: string;
+  pricingPolicy: string;
+  handoffPolicy: string;
+  hoursSummary: string;
+}
+
+export interface ContactConfig {
+  demoPhone: string;
+  demoEmail: string;
+  addressNote: string;
+}
+
 export interface SampleConfig {
   id: string;
   number: number;
@@ -73,6 +103,7 @@ export interface SampleConfig {
   category: string;
   businessType: string;
   brandName: string;
+  logoInitials: string;
   tagline: string;
   aiAgentJob: string;
   agenticAutomations: string;
@@ -83,10 +114,17 @@ export interface SampleConfig {
   heroSubheadline: string;
   heroImage?: string;
   heroVisualKind: 'photo' | 'auto' | 'fitness' | 'legal' | 'retail' | 'ecommerce';
+  hours: string;
+  serviceAreaSummary: string;
+  trustHighlights: string[];
   todaySlots: string[];
   services: ServiceItem[];
   simulation: AutomationSimulation;
-  reviews: string[];
+  illustrativeScenarios: string[];
+  quoteFormConfig: QuoteFormConfig;
+  bookingSettings: BookingSettings;
+  chatbotInstructions: ChatbotInstructions;
+  contactConfig: ContactConfig;
   faqQuickAnswers: {
     price: string;
     timing: string;
@@ -119,6 +157,8 @@ export interface ChatMessage {
   sender: 'agent' | 'user';
   text: string;
   stepBadge?: string;
+  responseMode?: 'live-ai' | 'demo-scripted' | 'handoff';
+  needsHumanHandoff?: boolean;
   quickReplies?: string[];
   timestamp: string;
 }

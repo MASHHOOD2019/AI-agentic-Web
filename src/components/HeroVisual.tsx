@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {CalendarCheck, Car, CheckCircle2, Dumbbell, FileCheck2, ShoppingBag, Store} from 'lucide-react';
 import {SampleConfig} from '../types';
 
@@ -12,13 +12,17 @@ interface HeroVisualProps {
 export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualProps) {
   const [imgError, setImgError] = useState(false);
 
+  useEffect(() => {
+    setImgError(false);
+  }, [sample.id, sample.heroImage]);
+
   if (sample.heroVisualKind === 'photo' && sample.heroImage && !imgError) {
     return (
       <div className="relative w-full h-full min-h-[300px] lg:min-h-[420px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
         <img
           data-hero-media
           src={sample.heroImage}
-          alt={`${brandName} serving customers in ${city}`}
+          alt={`${brandName} illustrative sample serving ${city}`}
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
           className="w-full h-full object-cover object-center will-change-transform"
@@ -29,7 +33,7 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
         />
         <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 text-white">
           <div className="min-w-0">
-            <p className="text-xs text-white/85 truncate">{sample.category}</p>
+            <p className="text-xs text-white/85 truncate">{sample.category} (Illustrative Sample)</p>
             <p className="text-sm font-semibold truncate">{brandName} in {city}</p>
           </div>
           <span className="shrink-0 text-xs font-medium bg-white/95 text-slate-900 px-3 py-1.5 rounded-lg">
@@ -40,7 +44,6 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
     );
   }
 
-  // Domain-native clean visual showcase for Auto, Fitness, Legal/Finance, Retail, E-commerce
   const renderDomainPreview = () => {
     switch (sample.heroVisualKind) {
       case 'auto':
@@ -56,10 +59,10 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
                 </div>
                 <div>
                   <p className="text-sm font-semibold">{brandName} Service Bay</p>
-                  <p className="text-xs text-slate-300">{city} Workshop & Showroom</p>
+                  <p className="text-xs text-slate-300">{city} Sample Workshop</p>
                 </div>
               </div>
-              <span className="text-xs font-medium text-slate-200">Same-Day Bays</span>
+              <span className="text-xs font-medium text-slate-200">Example Bay Flow</span>
             </div>
 
             <div className="my-6 space-y-3">
@@ -78,8 +81,8 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
             </div>
 
             <div className="flex items-center justify-between pt-4 border-t border-white/15 text-xs text-slate-200">
-              <span>Selected window: {selectedSlot}</span>
-              <span className="font-medium text-white">Confirmed in minutes</span>
+              <span>Example window: {selectedSlot}</span>
+              <span className="font-medium text-white">Illustrative slot preview</span>
             </div>
           </div>
         );
@@ -97,10 +100,10 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
                 </div>
                 <div>
                   <p className="text-sm font-semibold">{brandName}</p>
-                  <p className="text-xs text-slate-400">{city} Training Schedule</p>
+                  <p className="text-xs text-slate-400">{city} Sample Schedule</p>
                 </div>
               </div>
-              <span className="text-xs font-medium text-lime-400">First Class Free</span>
+              <span className="text-xs font-medium text-lime-400">Example Trial Flow</span>
             </div>
 
             <div className="my-6 space-y-3">
@@ -113,14 +116,14 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
                     <p className="text-sm font-medium text-white truncate">{srv.title}</p>
                     <p className="text-xs text-slate-400 truncate">{srv.benefit}</p>
                   </div>
-                  <span className="text-xs font-medium text-lime-400 shrink-0">Open Spot</span>
+                  <span className="text-xs font-medium text-lime-400 shrink-0">Demo Slot</span>
                 </div>
               ))}
             </div>
 
             <div className="flex items-center justify-between pt-4 border-t border-white/12 text-xs text-slate-300">
-              <span>Next session: {selectedSlot}</span>
-              <span className="text-white font-medium">No commitment required</span>
+              <span>Example session: {selectedSlot}</span>
+              <span className="text-white font-medium">Illustrative preview</span>
             </div>
           </div>
         );
@@ -135,7 +138,7 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
                 </div>
                 <div>
                   <p className="text-sm font-semibold">{brandName}</p>
-                  <p className="text-xs text-slate-300">{city} Private Consultations</p>
+                  <p className="text-xs text-slate-300">{city} Sample Consults</p>
                 </div>
               </div>
               <span className="text-xs text-slate-300">In-Person or Video</span>
@@ -157,8 +160,8 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
             </div>
 
             <div className="flex items-center justify-between pt-4 border-t border-white/15 text-xs text-slate-300">
-              <span>Next consult: {selectedSlot}</span>
-              <span className="text-white font-medium">Confidential intake</span>
+              <span>Example consult: {selectedSlot}</span>
+              <span className="text-white font-medium">Structured intake demo</span>
             </div>
           </div>
         );
@@ -182,10 +185,10 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-slate-900">{brandName}</p>
-                  <p className="text-xs text-slate-500">{city} Local Dispatch & Pickup</p>
+                  <p className="text-xs text-slate-500">{city} Sample Dispatch & Pickup</p>
                 </div>
               </div>
-              <span className="text-xs font-medium text-slate-600">Same-Day Ready</span>
+              <span className="text-xs font-medium text-slate-600">Demo Workflow</span>
             </div>
 
             <div className="my-6 space-y-3">
@@ -207,8 +210,8 @@ export function HeroVisual({sample, city, brandName, selectedSlot}: HeroVisualPr
             </div>
 
             <div className="flex items-center justify-between pt-4 border-t border-slate-200 text-xs text-slate-600">
-              <span>Next window: {selectedSlot}</span>
-              <span className="font-semibold text-slate-900">Instant confirmation</span>
+              <span>Example window: {selectedSlot}</span>
+              <span className="font-semibold text-slate-900">Illustrative intake flow</span>
             </div>
           </div>
         );

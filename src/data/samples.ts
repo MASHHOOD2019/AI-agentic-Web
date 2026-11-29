@@ -1,4 +1,5 @@
 import {SampleConfig} from '../types';
+import {CATEGORY_PROFILES, CategoryProfile} from './categoryProfiles';
 
 export const CITY_PRESETS = ['Austin', 'Denver', 'Seattle', 'Chicago', 'Miami', 'Boston'] as const;
 
@@ -31,7 +32,9 @@ export function applyCity(text: string, city: string): string {
   return text.replace(/\{CITY\}/g, city.trim() || 'Austin');
 }
 
-export const SAMPLES: SampleConfig[] = [
+type RawSampleConfig = Omit<SampleConfig, keyof CategoryProfile>;
+
+const RAW_SAMPLES: RawSampleConfig[] = [
   {
     id: 'home-services',
     number: 8,
@@ -115,7 +118,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Structured dispatch brief created with issue notes and sent for technician approval.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'Booked a leak repair at 9pm on a Sunday and the AI assistant locked a morning slot in seconds. The technician arrived on time with full notes.',
       'No phone tag or waiting around all day. I picked a two-hour window online, got an automatic reminder, and the AC was cooling the same afternoon.',
       'Clear communication from start to finish. I knew when the crew was arriving and received a clear quote check before any work started.',
@@ -247,7 +250,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Front-desk brief prepared with symptom notes for dentist review before arrival.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'I messaged about a sudden toothache late at night and locked an 8:30 morning slot immediately. The clinic already had my notes ready.',
       'Scheduling for my kids used to mean three phone calls. Here the assistant paired two afternoon slots in less than a minute.',
       'Everything was explained clearly before my cleaning started, and the automated reminder kept me right on schedule.',
@@ -379,7 +382,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Qualified buyer profile routed to local advisor with preferred neighborhoods attached.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'We booked three neighborhood viewings on a Friday night and had a full tour schedule ready before breakfast.',
       'Getting a local valuation was simple and pressure-free. The AI collected our home details before our advisor even called.',
       'Scheduling a private walkthrough took three taps on my phone. Automatic reminders kept everyone coordinated.',
@@ -510,7 +513,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Order summary routed to store picker queue with substitution preferences attached.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'Reserved a curbside pickup window on my lunch break and my groceries were loaded into the trunk promptly.',
       'I asked the AI assistant if an item was stocked before driving over, got an instant check, and booked pickup.',
       'Same-day delivery arrived right inside the afternoon window with fresh produce packed neatly.',
@@ -642,7 +645,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Host stand & kitchen note generated with party size and gluten-free flag.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'Booked a table on a busy Friday evening in under a minute. Our seats were ready the moment we walked in.',
       'Used the AI assistant to check gluten-free brunch options and reserve a morning table. Fast, clear, and helpful.',
       'Ordered office catering online without playing phone tag during lunch prep. Everything arrived hot and right on time.',
@@ -771,9 +774,9 @@ export const SAMPLES: SampleConfig[] = [
       reminderSummary:
         'Consult confirmation queued with document checklist reminder ahead of meeting.',
       handoffSummary:
-        'Confidential intake brief routed to licensed advisor for human review and approval.',
+        'Confidential intake brief routed to senior advisor for human review and approval.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'Booked an initial consult online late Tuesday evening and had a clear plan in hand by Wednesday afternoon.',
       'No confusing jargon or weeks waiting for a callback. The AI intake collected our background details and document list before we met.',
       'Having an automatic reminder and checklist ahead of our tax review saved us hours of back-and-forth emails.',
@@ -840,7 +843,6 @@ export const SAMPLES: SampleConfig[] = [
     heroHeadline: 'Find it today. Pick it up today.',
     heroSubheadline:
       'Thoughtful everyday goods, custom orders, and local repair care in {CITY}. Our AI assistant checks item fit, logs counter holds, and tracks pickup readiness 24/7.',
-    heroImage: '/src/assets/images/hero_restaurant_table_1795797274492.jpg',
     heroVisualKind: 'retail',
     todaySlots: ['Pickup Today, 1:00 PM', 'Pickup Today, 4:30 PM', 'Tomorrow, 10:00 AM'],
     services: [
@@ -905,7 +907,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Counter prep ticket created with gift note and wrapping request for staff.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'Asked the AI if a gift set was on the shelf, reserved it in seconds, and picked it up wrapped on my way home.',
       'Love supporting a local shop that feels this effortless to coordinate with. Zero unanswered voicemails.',
       'Booked a quick drop-off for a repair and got an automated pickup notice the moment it was ready.',
@@ -1036,7 +1038,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Fulfillment ticket drafted with chosen size spec and routed to local dispatch.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'Asked the AI assistant for sizing help at midnight, got a clear answer in seconds, and my order fit right out of the box.',
       'Needed to swap a delivery window while traveling and handled the whole update inside the chat without waiting on email.',
       'Fast dispatch and clear automated updates from confirmation to doorstep delivery.',
@@ -1168,7 +1170,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Lead dossier created with relocation timeline and preferred pockets for personal follow-up.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'Working with a single dedicated agent whose AI assistant responded in minutes made relocating to {CITY} stress-free.',
       'I booked a neighborhood tour from my phone while at work and walked through matched homes the next morning.',
       'Clear updates at every step, automatic viewing reminders, and honest advice on every property we toured.',
@@ -1300,7 +1302,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Stylist brief prepared with service combo and gloss request before guest arrival.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'Booked a Friday afternoon facial while waiting for coffee. The AI matched the right skin treatment and locked my slot.',
       'The assistant helped me match the right color service and locked my Saturday slot in under a minute.',
       'Clean studio, friendly stylists, and automated reminders made rescheduling effortless once when work ran late.',
@@ -1374,7 +1376,7 @@ export const SAMPLES: SampleConfig[] = [
         id: 'personal-training',
         title: 'Personal Training',
         benefit: 'Structured 1-on-1 coaching built around your strength and mobility.',
-        automationTag: 'Matches goal profile to certified coach slot',
+        automationTag: 'Matches goal profile to coach intro slot',
         icon: 'dumbbell',
         jobHint: 'Want a 1-on-1 coaching intro and movement check.',
       },
@@ -1431,7 +1433,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Coach onboarding card created so trainer greets the member with beginner notes.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'Claimed my intro class at 10pm after work and walked into a welcoming, well-organized session the next afternoon.',
       'The AI answered my beginner questions right away without pushy sales calls, so I actually showed up.',
       'Clean equipment, supportive coaches, and automated reminders that keep my training week consistent.',
@@ -1562,7 +1564,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Service advisor brief created with brake symptom notes before keys are handed over.',
     },
-    reviews: [
+    illustrativeScenarios: [
       'Booked a brake check on my phone when a warning light came on, dropped the car off at 1pm, and drove home before dinner.',
       'No endless hold music just to schedule an oil change. Got a clear quote check and an exact pickup notice.',
       'Booked a test drive and trade-in check together in one slot. Straightforward team from arrival to handoff.',
@@ -1645,7 +1647,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Prepared step-by-step fix queue for store catalog manager approval.',
     },
-    reviews: [],
+    illustrativeScenarios: [],
     faqQuickAnswers: {
       price:
         'Click any finding row to inspect root cause, automated agent action, and step-by-step remediation.',
@@ -1821,7 +1823,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Ready-to-review fix summary prepared with reproduction steps for engineering approval.',
     },
-    reviews: [],
+    illustrativeScenarios: [],
     faqQuickAnswers: {
       price:
         'Click any finding row to inspect reproduction steps, automated agent action, and recommended fix.',
@@ -2003,7 +2005,7 @@ export const SAMPLES: SampleConfig[] = [
       handoffSummary:
         'Warehouse manager approval card prepared with PO draft and van reassignment.',
     },
-    reviews: [],
+    illustrativeScenarios: [],
     faqQuickAnswers: {
       price:
         'Click any watchlist or delay row to inspect automated agent actions, reorder steps, and prevention rules.',
@@ -2148,7 +2150,28 @@ export const SAMPLES: SampleConfig[] = [
   },
 ];
 
+export const SAMPLES: SampleConfig[] = RAW_SAMPLES.map((sample) => {
+  const profile = CATEGORY_PROFILES[sample.id] || CATEGORY_PROFILES['home-services'];
+  return {
+    ...sample,
+    ...profile,
+  };
+});
+
 export function getSampleById(id: string | null): SampleConfig {
   if (!id) return SAMPLES[0];
   return SAMPLES.find((s) => s.id === id) || SAMPLES[0];
+}
+
+export function getSampleByPathOrParam(pathname: string, catParam: string | null): SampleConfig {
+  if (catParam) {
+    const matchedParam = SAMPLES.find((s) => s.id === catParam);
+    if (matchedParam) return matchedParam;
+  }
+  const cleanSlug = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (cleanSlug) {
+    const matchedPath = SAMPLES.find((s) => s.id === cleanSlug);
+    if (matchedPath) return matchedPath;
+  }
+  return SAMPLES[0];
 }

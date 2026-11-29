@@ -7,11 +7,14 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  Copy,
+  Info,
   MapPin,
   MessageSquare,
   Phone,
   ShieldCheck,
 } from 'lucide-react';
+import {AGENCY_CONFIG} from '../config/siteConfig';
 import {applyCity, getCityAreas} from '../data/samples';
 import {BookingDraft, SampleConfig} from '../types';
 import {AgenticAutomationsSection} from './AgenticAutomationsSection';
@@ -30,15 +33,12 @@ interface WebsiteSampleProps {
 
 const TIMING_OPTIONS = ['Today', 'This Week', 'Flexible'];
 
-const TIME_WINDOWS = [
-  'Morning (8:00 AM - 12:00 PM)',
-  'Afternoon (12:00 PM - 4:00 PM)',
-  'Late Afternoon (4:00 PM - 6:00 PM)',
-];
-
 function getTodayIsoDate(): string {
   const d = new Date();
-  return d.toISOString().split('T')[0];
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 export function WebsiteSample({
@@ -51,27 +51,38 @@ export function WebsiteSample({
   bookingTargetRef,
 }: WebsiteSampleProps) {
   const areas = getCityAreas(city);
+  const timeWindows = sample.bookingSettings.timeWindows;
 
   const [selectedSlot, setSelectedSlot] = useState<string>(sample.todaySlots[0] || 'Today, 1:30 PM');
 
-  // Instant Quote Tool state
+  // Quotation Request Tool state
   const [quoteService, setQuoteService] = useState<string>(sample.services[0]?.title || '');
+  const [quoteDetail, setQuoteDetail] = useState<string>(
+    sample.quoteFormConfig.detailOptions[0] || ''
+  );
   const [quoteWhen, setQuoteWhen] = useState<string>(TIMING_OPTIONS[0]);
   const [quoteArea, setQuoteArea] = useState<string>(areas[0] || city);
+  const [quoteNotes, setQuoteNotes] = useState<string>('');
+  const [quoteName, setQuoteName] = useState<string>('');
+  const [quoteContact, setQuoteContact] = useState<string>('');
+  const [quoteError, setQuoteError] = useState<string>('');
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
+  const [copiedQuote, setCopiedQuote] = useState(false);
 
   // Booking Form state
   const [draft, setDraft] = useState<BookingDraft>({
     service: sample.services[0]?.title || '',
     date: getTodayIsoDate(),
-    time: TIME_WINDOWS[0],
+    time: timeWindows[0] || 'Morning (9:00 AM - 12:00 PM)',
     area: areas[0] || city,
     notes: '',
   });
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
+  const [customerEmail, setCustomerEmail] = useState('');
   const [formError, setFormError] = useState('');
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [copiedBooking, setCopiedBooking] = useState(false);
 
   // Service Area interactive check state
   const [checkedArea, setCheckedArea] = useState<string | null>(null);
@@ -82,19 +93,22 @@ export function WebsiteSample({
   // How It Works image fallback
   const [howImgError, setHowImgError] = useState(false);
 
-  // Reset per-sample state cleanly when switching category or city
   useEffect(() => {
     const firstService = sample.services[0]?.title || '';
     const updatedAreas = getCityAreas(city);
+    const firstTimeWindow = sample.bookingSettings.timeWindows[0] || 'Morning (9:00 AM - 12:00 PM)';
     setSelectedSlot(sample.todaySlots[0] || 'Today, 1:30 PM');
     setQuoteService(firstService);
+    setQuoteDetail(sample.quoteFormConfig.detailOptions[0] || '');
     setQuoteWhen(TIMING_OPTIONS[0]);
     setQuoteArea(updatedAreas[0] || city);
+    setQuoteNotes('');
+    setQuoteError('');
     setQuoteSubmitted(false);
     setDraft({
       service: firstService,
       date: getTodayIsoDate(),
-      time: TIME_WINDOWS[0],
+      time: firstTimeWindow,
       area: updatedAreas[0] || city,
       notes: '',
     });
@@ -102,6 +116,7 @@ export function WebsiteSample({
     setBookingConfirmed(false);
     setCheckedArea(null);
     setOpenFaqIndex(0);
+    setHowImgError(false);
   }, [sample.id, city]);
 
   const handleSelectHeroSlot = (slot: string) => {
@@ -111,18 +126,26 @@ export function WebsiteSample({
     if (isTomorrow) {
       targetDate.setDate(targetDate.getDate() + 1);
     }
-    const mappedWindow = slot.toLowerCase().includes('am')
-      ? TIME_WINDOWS[0]
-      : slot.toLowerCase().includes('4:') ||
-        slot.toLowerCase().includes('5:') ||
-        slot.toLowerCase().includes('6:')
-      ? TIME_WINDOWS[2]
-      : TIME_WINDOWS[1];
+    const lowerSlot = slot.toLowerCase();
+    const mappedWindow =
+      lowerSlot.includes('am') || lowerSlot.includes('morning')
+        ? timeWindows[0]
+        : lowerSlot.includes('4:') ||
+          lowerSlot.includes('5:') ||
+          lowerSlot.includes('6:') ||
+          lowerSlot.includes('7:') ||
+          lowerSlot.includes('evening')
+        ? timeWindows[timeWindows.length - 1]
+        : timeWindows[Math.min(1, timeWindows.length - 1)];
+
+    const year = targetDate.getFullYear();
+    const month = String(targetDate.getMonth() + 1).padStart(2, '0');
+    const day = String(targetDate.getDate()).padStart(2, '0');
 
     setDraft((prev) => ({
       ...prev,
-      date: targetDate.toISOString().split('T')[0],
-      time: mappedWindow,
+      date: `${year}-${month}-${day}`,
+      time: mappedWindow || prev.time,
     }));
     setBookingConfirmed(false);
     onNavigate('#book');
@@ -137,47 +160,131 @@ export function WebsiteSample({
 
   const handleQuoteSubmit = (e: FormEvent) => {
     e.preventDefault();
+    const cleanNotes = quoteNotes.trim();
+    const cleanName = quoteName.trim();
+    const cleanContact = quoteContact.trim();
+    const digits = cleanContact.replace(/\D/g, '');
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanContact);
+
+    if (cleanNotes.length < 8) {
+      setQuoteError('Please describe your requirement in at least 8 characters.');
+      return;
+    }
+    if (cleanName.length < 2) {
+      setQuoteError('Please enter your name for the quotation summary.');
+      return;
+    }
+    if (!isEmail && digits.length < 7) {
+      setQuoteError('Please enter a valid phone number (7+ digits) or email address.');
+      return;
+    }
+
+    setQuoteError('');
     setQuoteSubmitted(true);
   };
 
   const handleLockSlotFromQuote = () => {
-    const mappedWindow = quoteWhen.includes('Today') ? TIME_WINDOWS[1] : TIME_WINDOWS[0];
+    const mappedWindow = quoteWhen.includes('Today')
+      ? timeWindows[Math.min(1, timeWindows.length - 1)]
+      : timeWindows[0];
     const targetDate = new Date();
     if (quoteWhen === 'This Week') {
       targetDate.setDate(targetDate.getDate() + 1);
     }
+    const year = targetDate.getFullYear();
+    const month = String(targetDate.getMonth() + 1).padStart(2, '0');
+    const day = String(targetDate.getDate()).padStart(2, '0');
 
     setDraft((prev) => ({
       ...prev,
       service: quoteService,
-      date: targetDate.toISOString().split('T')[0],
-      time: mappedWindow,
+      date: `${year}-${month}-${day}`,
+      time: mappedWindow || prev.time,
       area: quoteArea,
-      notes: prev.notes || `AI quote intake for ${quoteService} in ${quoteArea} (${quoteWhen}).`,
+      notes: quoteNotes.trim() || `${quoteDetail} - ${quoteService}`,
     }));
+    if (quoteName.trim() && !customerName.trim()) {
+      setCustomerName(quoteName.trim());
+    }
+    if (quoteContact.trim()) {
+      if (quoteContact.includes('@') && !customerEmail.trim()) {
+        setCustomerEmail(quoteContact.trim());
+      } else if (!customerPhone.trim()) {
+        setCustomerPhone(quoteContact.trim());
+      }
+    }
     setBookingConfirmed(false);
     onNavigate('#book');
   };
 
   const handleBookingSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!customerName.trim()) {
-      setFormError('Please enter your full name so we know who to ask for.');
-      return;
-    }
+    const cleanName = customerName.trim();
     const digits = customerPhone.replace(/\D/g, '');
-    if (digits.length < 7) {
-      setFormError('Please enter a valid phone number for your confirmation notice.');
+    const cleanEmail = customerEmail.trim();
+    const todayStr = getTodayIsoDate();
+
+    if (cleanName.length < 2) {
+      setFormError('Please enter your full name (at least 2 characters).');
       return;
     }
+    if (digits.length < 7) {
+      setFormError('Please enter a valid phone number (at least 7 digits).');
+      return;
+    }
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setFormError('Please enter a valid email address or leave email blank.');
+      return;
+    }
+    if (!draft.date || draft.date < todayStr) {
+      setFormError('Please choose today or a future preferred date.');
+      return;
+    }
+
     setFormError('');
     setBookingConfirmed(true);
   };
 
+  const quoteSummaryText = [
+    `Demo Quotation Request Summary (${brandName} - ${city})`,
+    `Service: ${quoteService}`,
+    `${applyCity(sample.quoteFormConfig.detailLabel, city)}: ${quoteDetail}`,
+    `Requirement: ${quoteNotes.trim()}`,
+    `Timeframe: ${quoteWhen}`,
+    ...(sample.bookingSettings.requiresLocation ? [`Area: ${quoteArea}, ${city}`] : []),
+    `Contact: ${quoteName.trim()} (${quoteContact.trim()})`,
+    `Note: ${AGENCY_CONFIG.demoNotice}`,
+  ].join('\n');
+
+  const bookingSummaryText = [
+    `Demo Booking Request Summary (${brandName} - ${city})`,
+    `Customer: ${customerName.trim()} (${customerPhone.trim()}${
+      customerEmail.trim() ? `, ${customerEmail.trim()}` : ''
+    })`,
+    `Service: ${draft.service}`,
+    `Preferred Date & Time: ${draft.date} · ${draft.time}`,
+    `Location: ${draft.area}, ${city}`,
+    ...(draft.notes.trim() ? [`Notes: ${draft.notes.trim()}`] : []),
+    `Note: Illustrative demo request only. No real appointment was booked.`,
+  ].join('\n');
+
   const selectedServiceObj = sample.services.find((s) => s.title === draft.service);
 
   return (
-    <main id="top" className="pb-20 md:pb-0">
+    <main className="pb-20 md:pb-0">
+      {/* 1. ILLUSTRATIVE SAMPLE NOTICE BANNER */}
+      <div className="bg-amber-50 border-b border-amber-200">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950">
+          <p className="font-medium flex items-center gap-2">
+            <Info className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
+            <span>{AGENCY_CONFIG.demoNotice}</span>
+          </p>
+          <span className="text-amber-800 font-medium whitespace-nowrap">
+            Category {sample.number}/15 · {AGENCY_CONFIG.builtByLine}
+          </span>
+        </div>
+      </div>
+
       {/* 2. HERO SECTION */}
       <section className="bg-white border-b border-slate-200">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
@@ -186,7 +293,7 @@ export function WebsiteSample({
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
                 <p data-hero-enter className="text-xs sm:text-sm font-medium text-slate-500 mb-3">
-                  {sample.category} · {city} · Agentic AI Enabled
+                  {sample.category} · {city} · Illustrative Sample
                 </p>
                 <h1
                   data-hero-enter
@@ -209,19 +316,19 @@ export function WebsiteSample({
                     style={{backgroundColor: sample.primaryColor}}
                     className="px-5 py-3 text-sm font-semibold text-white rounded-lg hover:opacity-95 ios-transition ios-press cursor-pointer whitespace-nowrap"
                   >
-                    Get Instant Quote
+                    Request Demo Quote
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('#book')}
                     className="px-5 py-3 text-sm font-semibold text-slate-900 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 ios-transition ios-press cursor-pointer whitespace-nowrap"
                   >
-                    Book a Visit
+                    Try Booking Flow
                   </button>
                 </div>
 
                 <p data-hero-enter className="text-xs sm:text-sm text-slate-500 mb-8">
-                  Licensed &amp; insured · 24/7 AI intake · No waiting on hold
+                  {applyCity(sample.hours, city)}
                 </p>
               </div>
 
@@ -233,9 +340,9 @@ export function WebsiteSample({
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
                     <Clock className="w-4 h-4" style={{color: sample.secondaryColor}} />
-                    Next available slot: Today
+                    Example available times
                   </span>
-                  <span className="text-xs text-slate-500">Tap a time to lock AI slot</span>
+                  <span className="text-xs text-slate-500">Tap to prefill booking form</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {sample.todaySlots.map((slot) => {
@@ -281,16 +388,11 @@ export function WebsiteSample({
         </div>
       </section>
 
-      {/* 3. TRUST BAR */}
+      {/* 3. OPERATIONAL HIGHLIGHTS BAR (HONEST DEMO CAPABILITIES) */}
       <section className="bg-slate-50 border-b border-slate-200">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            {[
-              'Licensed & Insured',
-              '24/7 AI Response',
-              'Automated Follow-Up',
-              `Serving ${city}`,
-            ].map((item) => (
+            {sample.trustHighlights.map((item) => (
               <div
                 key={item}
                 className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-800"
@@ -300,37 +402,37 @@ export function WebsiteSample({
                   style={{color: sample.primaryColor}}
                   aria-hidden="true"
                 />
-                <span>{item}</span>
+                <span>{applyCity(item, city)}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. THE REVENUE LEAK SECTION */}
+      {/* 4. WHY VISITORS LEAVE */}
       <section className="bg-white py-14 sm:py-16 border-b border-slate-200">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div data-reveal className="max-w-2xl mb-9">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight text-balance">
-              Most customers move on in 60 seconds when nobody answers.
+              Why structured intake and instant answers help {sample.businessType.toLowerCase()}
             </h2>
           </div>
           <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
-                title: 'Missed Call = Lost Inquiry',
+                title: 'Unanswered Questions',
                 detail:
-                  'When you are busy with a customer, callers rarely leave a voicemail. They call the next listing right away.',
+                  'Visitors checking hours, service area, or basic policies leave quickly when answers are buried or slow.',
               },
               {
-                title: 'Slow Form Reply = Lost Deal',
+                title: 'Unclear Next Steps',
                 detail:
-                  'Waiting hours for a callback leaves customers guessing. Instant answers keep them from looking elsewhere.',
+                  'Generic contact forms without service selection or preferred timing create unnecessary back-and-forth.',
               },
               {
-                title: 'Manual Follow-Up = Forgotten Revenue',
+                title: 'Missed Follow-Up',
                 detail:
-                  'Scattered notes and late reminders cause qualified buyers to drift away before a slot is ever confirmed.',
+                  'Capturing structured contact info and handing off edge cases to a person keeps warm inquiries from slipping.',
               },
             ].map((item, idx) => (
               <div
@@ -356,7 +458,7 @@ export function WebsiteSample({
         </div>
       </section>
 
-      {/* 5. SERVICES GRID (6 SERVICES) */}
+      {/* 5. SERVICES GRID (6 CATEGORY SERVICES) */}
       <section
         id="services"
         className="bg-slate-50 py-14 sm:py-16 border-b border-slate-200 scroll-mt-16"
@@ -367,7 +469,7 @@ export function WebsiteSample({
             className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9"
           >
             <div>
-              <p className="text-xs font-semibold text-slate-500 mb-1.5">What we handle</p>
+              <p className="text-xs font-semibold text-slate-500 mb-1.5">Example service catalog</p>
               <h2
                 style={{color: sample.primaryColor}}
                 className="font-display text-2xl sm:text-3xl font-bold tracking-tight"
@@ -376,8 +478,7 @@ export function WebsiteSample({
               </h2>
             </div>
             <p className="text-sm text-slate-600 max-w-md">
-              Every service connects straight to our AI qualification, quote preview, and booking
-              flow.
+              Select any service below to prefill the interactive booking and quotation forms.
             </p>
           </div>
 
@@ -412,7 +513,7 @@ export function WebsiteSample({
                   style={{color: sample.primaryColor}}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline ios-transition ios-press cursor-pointer self-start"
                 >
-                  <span>Book this service</span>
+                  <span>Select for demo booking</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </article>
@@ -428,7 +529,7 @@ export function WebsiteSample({
         onOpenChatWithPrompt={onOpenChatWithPrompt}
       />
 
-      {/* 7. HOW IT WORKS (3 SIMPLE STEPS) */}
+      {/* 7. HOW IT WORKS */}
       <section
         id="how-it-works"
         className="bg-slate-50 py-14 sm:py-16 border-b border-slate-200 scroll-mt-16"
@@ -436,30 +537,30 @@ export function WebsiteSample({
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div data-reveal className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-xs font-semibold text-slate-500 mb-1.5">Simple process</p>
+              <p className="text-xs font-semibold text-slate-500 mb-1.5">Customer journey</p>
               <h2
                 style={{color: sample.primaryColor}}
                 className="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-8"
               >
-                How booking works
+                How the intake workflow runs
               </h2>
 
               <div className="space-y-6">
                 {[
                   {
                     step: '01',
-                    title: 'Tell the AI or form what you need in 30 seconds',
-                    desc: 'Select your service or describe your request in plain words on phone or desktop.',
+                    title: 'Visitor selects a service or asks a question',
+                    desc: 'Customers can use the structured quote/booking forms or open the AI assistant on phone or desktop.',
                   },
                   {
                     step: '02',
-                    title: 'AI qualifies details and matches an open slot',
-                    desc: `Checks service fit, ${city} area coverage, and available timing without waiting on hold.`,
+                    title: 'Workflow gathers required context & contact details',
+                    desc: `Checks service fit, ${city} area details, and preferred timing while keeping pricing expectations transparent.`,
                   },
                   {
                     step: '03',
-                    title: 'Get fast confirmation, reminders, and clear next steps',
-                    desc: 'Your booking summary and reminder schedule are queued cleanly with human oversight.',
+                    title: 'Clean request summary ready for human confirmation',
+                    desc: 'Generates a structured booking or quote summary that the business team reviews and confirms.',
                   },
                 ].map((item) => (
                   <div
@@ -489,7 +590,7 @@ export function WebsiteSample({
                   <img
                     data-hero-media
                     src="/src/assets/images/how_it_works_mobile_1795797275496.jpg"
-                    alt={`Customer booking ${brandName} on a smartphone in ${city}`}
+                    alt={`Mobile booking experience demo for ${brandName}`}
                     referrerPolicy="no-referrer"
                     onError={() => setHowImgError(true)}
                     className="w-full h-full object-cover object-center will-change-transform"
@@ -497,7 +598,7 @@ export function WebsiteSample({
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-50">
                     <Calendar className="w-10 h-10 text-slate-400 mb-3" />
-                    <p className="text-sm font-semibold text-slate-700">3-Tap Mobile Booking</p>
+                    <p className="text-sm font-semibold text-slate-700">Mobile Booking Demo</p>
                   </div>
                 )}
               </div>
@@ -506,160 +607,283 @@ export function WebsiteSample({
         </div>
       </section>
 
-      {/* 8. INSTANT QUOTE TOOL + 9. BOOKING FORM */}
+      {/* 8. QUOTATION WORKFLOW + 9. BOOKING WORKFLOW */}
       <section className="bg-white py-14 sm:py-16 border-b border-slate-200">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* 8. INSTANT QUOTE TOOL */}
+          {/* 8. QUOTATION REQUEST WORKFLOW */}
           <div
             id="quote"
             data-reveal
             className="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/70 p-6 sm:p-7 scroll-mt-20"
           >
-            <p className="text-xs font-semibold text-slate-500 mb-1.5">3 quick questions</p>
+            <p className="text-xs font-semibold text-slate-500 mb-1.5">Interactive quote intake</p>
             <h2
               style={{color: sample.primaryColor}}
               className="font-display text-2xl font-bold tracking-tight mb-2"
             >
-              Get Instant Quote
+              {sample.quoteFormConfig.heading}
             </h2>
-            <p className="text-sm text-slate-600 mb-6">
-              Answer three short questions to run our AI quote-range prep workflow.
-            </p>
+            <p className="text-sm text-slate-600 mb-6">{sample.quoteFormConfig.description}</p>
 
-            <form onSubmit={handleQuoteSubmit} className="space-y-4">
-              <div>
-                <label
-                  htmlFor="quote-service"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  1. Service needed
-                </label>
-                <select
-                  id="quote-service"
-                  value={quoteService}
-                  onChange={(e) => {
-                    setQuoteService(e.target.value);
-                    setQuoteSubmitted(false);
-                  }}
-                  className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-2 focus:outline-offset-0"
-                >
-                  {sample.services.map((s) => (
-                    <option key={s.id} value={s.title}>
-                      {s.title}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            {quoteSubmitted ? (
+              <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-4">
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2
+                    className="w-5 h-5 shrink-0 mt-0.5"
+                    style={{color: sample.primaryColor}}
+                  />
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">
+                      Demo Quotation Request Summary
+                    </p>
+                    <p className="text-xs text-slate-600 mt-0.5">
+                      Simulated summary only. No real price quote or email was dispatched.
+                    </p>
+                  </div>
+                </div>
 
-              <div>
-                <label
-                  htmlFor="quote-when"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  2. Preferred timeframe
-                </label>
-                <select
-                  id="quote-when"
-                  value={quoteWhen}
-                  onChange={(e) => {
-                    setQuoteWhen(e.target.value);
-                    setQuoteSubmitted(false);
-                  }}
-                  className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-2 focus:outline-offset-0"
-                >
-                  {TIMING_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="quote-area"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  3. Area / neighborhood in {city}
-                </label>
-                <select
-                  id="quote-area"
-                  value={quoteArea}
-                  onChange={(e) => {
-                    setQuoteArea(e.target.value);
-                    setQuoteSubmitted(false);
-                  }}
-                  className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-2 focus:outline-offset-0"
-                >
-                  {areas.map((area) => (
-                    <option key={area} value={area}>
-                      {area}
-                    </option>
-                  ))}
-                  <option value={`Other ${city} area`}>Other {city} area</option>
-                </select>
-              </div>
-
-              <button
-                type="submit"
-                style={{backgroundColor: sample.secondaryColor}}
-                className="w-full h-11 text-sm font-semibold text-white rounded-lg hover:opacity-95 ios-transition ios-press cursor-pointer"
-              >
-                Run Quote Workflow
-              </button>
-            </form>
-
-            {quoteSubmitted && (
-              <div className="mt-5 p-4 rounded-lg border border-slate-200 bg-white space-y-3">
-                <p className="text-sm font-medium text-slate-900">
-                  Your personalized quote range will be confirmed after a quick check. Lock in your
-                  preferred slot below.
-                </p>
-
-                <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs space-y-1">
-                  <p className="font-mono font-semibold text-slate-700">AI Workflow Log</p>
-                  <p className="text-slate-600">
-                    Service: <span className="font-semibold text-slate-900">{quoteService}</span> ·
-                    Urgency:{' '}
-                    <span className="font-semibold text-slate-900">
-                      {quoteWhen === 'Today' ? 'Priority Same-Day' : quoteWhen}
-                    </span>
+                <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5 text-xs space-y-1.5 text-slate-700">
+                  <p>
+                    <span className="font-semibold text-slate-900">Service:</span> {quoteService}
                   </p>
-                  <p className="text-slate-600">
-                    Zone: <span className="font-semibold text-slate-900">{quoteArea}, {city}</span> ·
-                    Next Action: <span className="font-semibold text-slate-900">Ready for Slot Lock</span>
+                  <p>
+                    <span className="font-semibold text-slate-900">
+                      {applyCity(sample.quoteFormConfig.detailLabel, city)}:
+                    </span>{' '}
+                    {quoteDetail}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-slate-900">Requirement:</span>{' '}
+                    {quoteNotes.trim()}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-slate-900">Timeframe:</span> {quoteWhen}
+                    {sample.bookingSettings.requiresLocation ? ` · ${quoteArea}, ${city}` : ''}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-slate-900">Contact:</span>{' '}
+                    {quoteName.trim()} ({quoteContact.trim()})
                   </p>
                 </div>
 
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <button
+                    type="button"
+                    onClick={handleLockSlotFromQuote}
+                    style={{backgroundColor: sample.primaryColor}}
+                    className="flex-1 h-10 px-3 text-xs font-semibold text-white rounded-lg hover:opacity-95 ios-transition ios-press cursor-pointer"
+                  >
+                    Copy Into Booking Form
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(quoteSummaryText);
+                        setCopiedQuote(true);
+                        setTimeout(() => setCopiedQuote(false), 2000);
+                      } catch {
+                        setCopiedQuote(false);
+                      }
+                    }}
+                    className="h-10 px-3 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 inline-flex items-center justify-center gap-1.5 ios-transition ios-press cursor-pointer"
+                  >
+                    {copiedQuote ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedQuote ? 'Copied' : 'Copy Summary'}</span>
+                  </button>
+                </div>
                 <button
                   type="button"
-                  onClick={handleLockSlotFromQuote}
-                  style={{backgroundColor: sample.primaryColor}}
-                  className="w-full h-10 text-sm font-semibold text-white rounded-lg hover:opacity-95 ios-transition ios-press cursor-pointer"
+                  onClick={() => setQuoteSubmitted(false)}
+                  className="text-xs font-semibold text-slate-600 hover:text-slate-900 underline cursor-pointer"
                 >
-                  Book My Slot
+                  Edit quotation request
                 </button>
               </div>
+            ) : (
+              <form onSubmit={handleQuoteSubmit} noValidate className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="quote-service"
+                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  >
+                    1. Service needed
+                  </label>
+                  <select
+                    id="quote-service"
+                    value={quoteService}
+                    onChange={(e) => setQuoteService(e.target.value)}
+                    className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
+                  >
+                    {sample.services.map((s) => (
+                      <option key={s.id} value={s.title}>
+                        {s.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="quote-detail"
+                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  >
+                    2. {applyCity(sample.quoteFormConfig.detailLabel, city)}
+                  </label>
+                  <select
+                    id="quote-detail"
+                    value={quoteDetail}
+                    onChange={(e) => setQuoteDetail(e.target.value)}
+                    className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
+                  >
+                    {sample.quoteFormConfig.detailOptions.map((opt) => (
+                      <option key={opt} value={applyCity(opt, city)}>
+                        {applyCity(opt, city)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="quote-notes"
+                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  >
+                    3. {sample.quoteFormConfig.notesLabel}
+                  </label>
+                  <textarea
+                    id="quote-notes"
+                    rows={3}
+                    value={quoteNotes}
+                    onChange={(e) => setQuoteNotes(e.target.value)}
+                    maxLength={600}
+                    placeholder={applyCity(sample.quoteFormConfig.notesPlaceholder, city)}
+                    className="w-full p-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg resize-none"
+                  />
+                </div>
+
+                <div
+                  className={`grid grid-cols-1 ${
+                    sample.bookingSettings.requiresLocation ? 'sm:grid-cols-2' : ''
+                  } gap-3`}
+                >
+                  <div>
+                    <label
+                      htmlFor="quote-when"
+                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    >
+                      4. Preferred timeframe
+                    </label>
+                    <select
+                      id="quote-when"
+                      value={quoteWhen}
+                      onChange={(e) => setQuoteWhen(e.target.value)}
+                      className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
+                    >
+                      {TIMING_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {sample.bookingSettings.requiresLocation && (
+                    <div>
+                      <label
+                        htmlFor="quote-area"
+                        className="block text-xs font-semibold text-slate-700 mb-1.5"
+                      >
+                        Area in {city}
+                      </label>
+                      <select
+                        id="quote-area"
+                        value={quoteArea}
+                        onChange={(e) => setQuoteArea(e.target.value)}
+                        className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
+                      >
+                        {areas.map((area) => (
+                          <option key={area} value={area}>
+                            {area}
+                          </option>
+                        ))}
+                        <option value={`Other ${city} area`}>Other {city} area</option>
+                      </select>
+                    </div>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label
+                      htmlFor="quote-name"
+                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    >
+                      5. Your Name
+                    </label>
+                    <input
+                      id="quote-name"
+                      type="text"
+                      value={quoteName}
+                      onChange={(e) => setQuoteName(e.target.value)}
+                      maxLength={80}
+                      placeholder="Full name"
+                      className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="quote-contact"
+                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    >
+                      Phone or Email
+                    </label>
+                    <input
+                      id="quote-contact"
+                      type="text"
+                      value={quoteContact}
+                      onChange={(e) => setQuoteContact(e.target.value)}
+                      maxLength={100}
+                      placeholder="555-000-0000 or email"
+                      className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
+                    />
+                  </div>
+                </div>
+
+                {quoteError && (
+                  <p role="alert" className="text-xs font-medium text-red-700">
+                    {quoteError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  style={{backgroundColor: sample.secondaryColor}}
+                  className="w-full h-11 text-sm font-semibold text-white rounded-lg hover:opacity-95 ios-transition ios-press cursor-pointer"
+                >
+                  Generate Demo Quote Summary
+                </button>
+              </form>
             )}
           </div>
 
-          {/* 9. BOOKING FORM */}
+          {/* 9. BOOKING WORKFLOW */}
           <div
             id="book"
             data-reveal
             ref={bookingTargetRef as React.RefObject<HTMLDivElement>}
             className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-6 sm:p-7 scroll-mt-20"
           >
-            <p className="text-xs font-semibold text-slate-500 mb-1.5">Instant scheduling</p>
+            <p className="text-xs font-semibold text-slate-500 mb-1.5">Interactive scheduling</p>
             <h2
               style={{color: sample.primaryColor}}
               className="font-display text-2xl font-bold tracking-tight mb-2"
             >
-              Book a Visit
+              Book a Demo Slot
             </h2>
             <p className="text-sm text-slate-600 mb-6">
-              Reserve your slot online and preview the automated handoff summary. No payment is
-              taken in this demo.
+              Test the complete booking validation and confirmation flow. No real appointment is
+              scheduled and no payment is collected.
             </p>
 
             {bookingConfirmed ? (
@@ -674,10 +898,11 @@ export function WebsiteSample({
                   />
                   <div>
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-1">
-                      Booked in demo mode. Your AI handoff summary and reminder schedule are ready.
+                      Demo Booking Request Logged (Simulated)
                     </h3>
-                    <p className="text-sm text-slate-600">
-                      Summary for {customerName} ({customerPhone})
+                    <p className="text-xs sm:text-sm text-slate-700">
+                      This is an interactive demo confirmation for {customerName} ({customerPhone}
+                      {customerEmail ? `, ${customerEmail}` : ''}). No real appointment was created.
                     </p>
                   </div>
                 </div>
@@ -688,7 +913,7 @@ export function WebsiteSample({
                     <span className="font-semibold text-slate-900">{draft.service}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block">Area</span>
+                    <span className="text-slate-500 block">Location / Preference</span>
                     <span className="font-semibold text-slate-900">
                       {draft.area}, {city}
                     </span>
@@ -701,50 +926,76 @@ export function WebsiteSample({
                     <span className="text-slate-500 block">Preferred Time</span>
                     <span className="font-semibold text-slate-900">{draft.time}</span>
                   </div>
+                  {draft.notes.trim() && (
+                    <div className="sm:col-span-2 pt-2 border-t border-slate-100">
+                      <span className="text-slate-500 block">Submitted Notes</span>
+                      <span className="text-slate-800">{draft.notes}</span>
+                    </div>
+                  )}
                 </div>
 
-                {/* AI Automation Summary */}
                 <div className="bg-white rounded-lg border border-slate-200 p-4 mb-5 space-y-2">
-                  <p className="text-xs font-semibold text-slate-900">AI Automation Summary</p>
+                  <p className="text-xs font-semibold text-slate-900">
+                    What happens in a live client integration
+                  </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-700">
                     <div className="flex items-center gap-1.5">
                       <Check className="w-3.5 h-3.5 shrink-0" style={{color: sample.primaryColor}} />
-                      <span>1. Booking logged</span>
+                      <span>1. Request logged to CRM/calendar</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <Check className="w-3.5 h-3.5 shrink-0" style={{color: sample.primaryColor}} />
-                      <span>2. Reminder scheduled</span>
+                      <span>2. Confirmation notice queued</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <Check className="w-3.5 h-3.5 shrink-0" style={{color: sample.primaryColor}} />
-                      <span>3. Staff handoff brief generated</span>
+                      <span>3. Staff brief prepared</span>
                     </div>
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setBookingConfirmed(false)}
-                  className="px-4 py-2.5 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 ios-transition ios-press cursor-pointer"
-                >
-                  Book another slot
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(bookingSummaryText);
+                        setCopiedBooking(true);
+                        setTimeout(() => setCopiedBooking(false), 2000);
+                      } catch {
+                        setCopiedBooking(false);
+                      }
+                    }}
+                    className="px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 inline-flex items-center gap-1.5 ios-transition ios-press cursor-pointer"
+                  >
+                    {copiedBooking ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    <span>{copiedBooking ? 'Summary Copied' : 'Copy Demo Summary'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBookingConfirmed(false)}
+                    className="px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 ios-transition ios-press cursor-pointer"
+                  >
+                    Test another booking
+                  </button>
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleBookingSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <form onSubmit={handleBookingSubmit} noValidate className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label
                       htmlFor="book-name"
                       className="block text-xs font-semibold text-slate-700 mb-1.5"
                     >
-                      Full Name
+                      Full Name *
                     </label>
                     <input
                       id="book-name"
                       type="text"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
+                      maxLength={80}
                       placeholder="Your full name"
                       className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
                     />
@@ -754,15 +1005,33 @@ export function WebsiteSample({
                       htmlFor="book-phone"
                       className="block text-xs font-semibold text-slate-700 mb-1.5"
                     >
-                      Phone Number
+                      Phone Number *
                     </label>
                     <input
                       id="book-phone"
                       type="tel"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
+                      maxLength={30}
                       placeholder="555-000-0000"
                       className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg tabular-nums"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="book-email"
+                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    >
+                      Email (optional)
+                    </label>
+                    <input
+                      id="book-email"
+                      type="email"
+                      value={customerEmail}
+                      onChange={(e) => setCustomerEmail(e.target.value)}
+                      maxLength={100}
+                      placeholder="you@example.com"
+                      className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
                     />
                   </div>
                 </div>
@@ -793,7 +1062,7 @@ export function WebsiteSample({
                       htmlFor="book-area"
                       className="block text-xs font-semibold text-slate-700 mb-1.5"
                     >
-                      Neighborhood in {city}
+                      {applyCity(sample.bookingSettings.locationLabel, city)}
                     </label>
                     <select
                       id="book-area"
@@ -841,7 +1110,7 @@ export function WebsiteSample({
                       onChange={(e) => setDraft({...draft, time: e.target.value})}
                       className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
                     >
-                      {TIME_WINDOWS.map((win) => (
+                      {timeWindows.map((win) => (
                         <option key={win} value={win}>
                           {win}
                         </option>
@@ -862,6 +1131,7 @@ export function WebsiteSample({
                     rows={3}
                     value={draft.notes}
                     onChange={(e) => setDraft({...draft, notes: e.target.value})}
+                    maxLength={600}
                     placeholder={
                       selectedServiceObj
                         ? applyCity(selectedServiceObj.jobHint, city)
@@ -872,7 +1142,7 @@ export function WebsiteSample({
                 </div>
 
                 {formError && (
-                  <p role="alert" className="text-xs font-medium text-red-600">
+                  <p role="alert" className="text-xs font-medium text-red-700">
                     {formError}
                   </p>
                 )}
@@ -882,7 +1152,7 @@ export function WebsiteSample({
                   style={{backgroundColor: sample.primaryColor}}
                   className="w-full h-12 text-sm font-semibold text-white rounded-lg hover:opacity-95 ios-transition ios-press cursor-pointer"
                 >
-                  Confirm Booking &amp; Run AI Handoff
+                  Submit Demo Booking Request
                 </button>
               </form>
             )}
@@ -890,31 +1160,31 @@ export function WebsiteSample({
         </div>
       </section>
 
-      {/* 11. BEFORE / AFTER COMPARISON SECTION */}
+      {/* 11. BEFORE / AFTER COMPARISON */}
       <section className="bg-slate-50 py-14 sm:py-16 border-b border-slate-200">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div data-reveal className="max-w-2xl mb-9">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight text-balance">
-              What changes with AI automations and an agentic website
+              Manual process vs. structured website &amp; AI intake
             </h2>
           </div>
 
           <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
-                topic: 'Missed Calls & Intake',
-                before: 'Missed calls go to voicemail and slow manual replies lose ready buyers.',
-                after: 'Instant 24/7 AI intake captures every inquiry and qualifies details right away.',
+                topic: 'After-Hours Inquiries',
+                before: 'Visitors hit voicemail or a bare contact form with no timeline clarity.',
+                after: 'Interactive intake captures service, timing, and contact info cleanly 24/7.',
               },
               {
-                topic: 'Scheduling & Routing',
-                before: 'Scattered notes and manual back-and-forth stall simple slot bookings.',
-                after: 'Automatic lead qualification, slot matching, and clean structured team handoffs.',
+                topic: 'Qualification & Routing',
+                before: 'Staff spend extra calls asking basic neighborhood, size, or urgency details.',
+                after: 'Structured forms and AI triage prepare a clear summary before the callback.',
               },
               {
-                topic: 'Reminders & Follow-Ups',
-                before: 'Forgotten follow-ups and unconfirmed slots leave gaps in your daily calendar.',
-                after: 'Scheduled reminders and automated check-ins keep visits confirmed.',
+                topic: 'Policy & FAQ Clarity',
+                before: 'Customers leave when hours, service areas, or next steps are hard to find.',
+                after: 'Grounded FAQs answer policy questions and escalate edge cases to a person.',
               },
             ].map((col) => (
               <div
@@ -932,7 +1202,7 @@ export function WebsiteSample({
                     className="text-xs font-semibold block mb-1"
                     style={{color: sample.primaryColor}}
                   >
-                    After
+                    With Structured Automation
                   </span>
                   <p className="text-sm font-medium text-slate-900 leading-relaxed">{col.after}</p>
                 </div>
@@ -942,34 +1212,36 @@ export function WebsiteSample({
         </div>
       </section>
 
-      {/* 12. VERIFIED-STYLE CUSTOMER NOTES */}
+      {/* 12. ILLUSTRATIVE CUSTOMER SCENARIOS (CLEARLY LABELED) */}
       <section
         id="reviews"
         className="bg-white py-14 sm:py-16 border-b border-slate-200 scroll-mt-16"
       >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div data-reveal className="mb-9">
-            <p className="text-xs font-semibold text-slate-500 mb-1.5">Verified feedback</p>
+          <div data-reveal className="mb-9 max-w-2xl">
+            <p className="text-xs font-semibold text-slate-500 mb-1.5">
+              Illustrative demo examples (not real customer reviews)
+            </p>
             <h2
               style={{color: sample.primaryColor}}
               className="font-display text-2xl sm:text-3xl font-bold tracking-tight"
             >
-              What local customers say
+              Example customer journeys in {city}
             </h2>
           </div>
 
           <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {sample.reviews.map((review, index) => (
+            {sample.illustrativeScenarios.map((scenario, index) => (
               <article
                 key={index}
                 data-stagger-item
                 className="rounded-xl border border-slate-200 bg-slate-50/70 p-6 flex flex-col justify-between gap-4"
               >
                 <p className="text-sm text-slate-700 leading-relaxed">
-                  &ldquo;{applyCity(review, city)}&rdquo;
+                  &ldquo;{applyCity(scenario, city)}&rdquo;
                 </p>
                 <p className="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-200/80">
-                  Verified customer, {city}
+                  Illustrative scenario {index + 1} · {city}
                 </p>
               </article>
             ))}
@@ -987,20 +1259,22 @@ export function WebsiteSample({
             <div className="max-w-xl">
               <div className="flex items-center gap-2 mb-2">
                 <MapPin className="w-4 h-4" style={{color: sample.primaryColor}} />
-                <span className="text-xs font-semibold text-slate-600">Service Coverage</span>
+                <span className="text-xs font-semibold text-slate-600">
+                  {applyCity(sample.serviceAreaSummary, city)}
+                </span>
               </div>
               <h2 className="font-display text-2xl font-bold text-slate-900 mb-2">
                 Serving neighborhoods across {city}
               </h2>
               <p className="text-sm text-slate-600">
-                Checking a spot near {city}? Ask the AI assistant to check service coverage and next
-                steps right away.
+                Select an example zone below to prefill your location across the quote and booking
+                forms.
               </p>
               {checkedArea && (
                 <p className="mt-3 text-xs sm:text-sm font-medium text-slate-900 flex items-center gap-1.5">
                   <Check className="w-4 h-4" style={{color: sample.primaryColor}} />
                   <span>
-                    Yes, {checkedArea} in {city} is covered for fast scheduling and AI intake.
+                    Example coverage selected: {checkedArea} in {city}.
                   </span>
                 </p>
               )}
@@ -1042,7 +1316,7 @@ export function WebsiteSample({
                 className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline ios-transition ios-press cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>Ask the AI assistant about your area</span>
+                <span>Ask the AI assistant about service area</span>
               </button>
             </div>
           </div>
@@ -1100,7 +1374,7 @@ export function WebsiteSample({
         </div>
       </section>
 
-      {/* 15. FOOTER & CONTACT BLOCK */}
+      {/* 15. DEMO FOOTER & CONTACT BLOCK */}
       <footer id="contact" className="bg-slate-900 text-white py-12 sm:py-14 scroll-mt-16">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
@@ -1109,18 +1383,15 @@ export function WebsiteSample({
               <p className="text-sm text-slate-300 leading-relaxed mb-4 max-w-sm">
                 {applyCity(sample.contactSummary, city)}
               </p>
-              <p className="text-xs text-slate-400 mb-5 max-w-sm">
-                Core AI workflows: {applyCity(sample.agenticAutomations, city)}
-              </p>
               <div className="text-xs text-slate-300 space-y-1">
-                <p className="font-semibold text-white">Hours</p>
-                <p>Mon to Sat, 8am to 6pm</p>
-                <p>AI agent &amp; automations active 24/7</p>
+                <p className="font-semibold text-white">Example Hours &amp; Area</p>
+                <p>{applyCity(sample.hours, city)}</p>
+                <p>{applyCity(sample.contactConfig.addressNote, city)}</p>
               </div>
             </div>
 
             <div className="md:col-span-4">
-              <p className="text-xs font-semibold text-slate-400 mb-3">Services</p>
+              <p className="text-xs font-semibold text-slate-400 mb-3">Example Services</p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-200">
                 {sample.services.map((s) => (
                   <li key={s.id}>
@@ -1137,21 +1408,21 @@ export function WebsiteSample({
             </div>
 
             <div className="md:col-span-3 flex flex-col gap-2.5">
-              <p className="text-xs font-semibold text-slate-400 mb-1">Get Started</p>
+              <p className="text-xs font-semibold text-slate-400 mb-1">Test Demo Flows</p>
               <button
                 type="button"
                 onClick={() => onNavigate('#book')}
                 style={{backgroundColor: sample.primaryColor}}
                 className="h-10 px-4 text-sm font-semibold text-white rounded-lg hover:opacity-95 ios-transition ios-press cursor-pointer"
               >
-                Book Now
+                Try Booking Form
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('#quote')}
                 className="h-10 px-4 text-sm font-semibold text-white bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 ios-transition ios-press cursor-pointer"
               >
-                Get Instant Quote
+                Try Quote Form
               </button>
               <button
                 type="button"
@@ -1159,22 +1430,16 @@ export function WebsiteSample({
                 className="h-10 px-4 text-sm font-semibold text-slate-200 border border-slate-700 rounded-lg hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 ios-transition ios-press cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5" />
-                <span>Demo Call: 555-000-0000</span>
+                <span>Demo Phone: {sample.contactConfig.demoPhone}</span>
               </button>
             </div>
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
-            <p>
-              Universal demo sample. Built to show website design, AI automations, and agentic
-              workflows for {sample.category}.
-              Built by Mashhood Ali
-            </p>
-          
-          
+            <p>{AGENCY_CONFIG.demoNotice}</p>
             <p className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Demo mode active</span>
+              <span>{AGENCY_CONFIG.builtByLine}</span>
             </p>
           </div>
         </div>
